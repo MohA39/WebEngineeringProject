@@ -3,196 +3,217 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse movies and search by ID, title, genre, year or director.">
-  <title>Browse movies - review book</title>
+  <title>Movies - Detention Reel</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="movies.css">
 </head>
-<body class="movie-page">
-<header class="navbar">
-  <nav class="navbar__inner" aria-label="Main navigation">
-    <a class="navbar__brand">review book</a>
-    <input type="checkbox" id="nav-toggle" class="navbar__toggle" aria-label="Toggle menu">
-    <label for="nav-toggle" class="navbar__burger" aria-hidden="true">&#9776;</label>
-    <ul class="navbar__links">
-      <li><a href="movies.html" aria-current="page">Movies</a></li>
-      <li><a href="login.html">Login</a></li>
-      <li><a class="btn btn--small" href="signup.html">Sign up</a></li>
-    </ul>
-  </nav>
-</header>
-<main id="main-content">
-  <section class="movie-hero" aria-labelledby="browse-heading">
-    <div class="container movie-hero__grid">
-      <div class="movie-hero__copy">
-        <span class="movie-hero__eyebrow">YOUR MOVIE DIARY STARTS HERE</span>
-        <h1 id="browse-heading">STORIES WORTH<br><span>REWATCHING.</span></h1>
-        <p class="movie-hero__intro">Find your next favourite film, revisit the classics, and explore the stories everyone's talking about.</p>
-        <div class="movie-hero__actions">
+<body>
+  <!-- navbar -->
+  <header class="navbar">
+    <nav class="navbar__inner" aria-label="Main">
+      <a class="navbar__brand" href="index.html">Detention <span>Reel</span></a>
+
+      <input type="checkbox" id="nav-toggle" class="navbar__toggle" aria-label="Toggle menu">
+      <label for="nav-toggle" class="navbar__burger">&#9776;</label>
+
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html" aria-current="page">Movies</a></li>
+        <li><a href="login.html">Log in</a></li>
+        <li><a class="btn btn--small" href="signup.html">Sign up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero section -->
+    <section class="hero">
+      <div class="container">
+        <p class="tag tag--sand">Your movie diary starts here</p>
+        <h1>Stories worth<br>rewatching</h1>
+        <p class="lead">Find your next favourite film, revisit the classics, and explore the stories everyone's talking about.</p>
+        <div class="hero__actions">
           <a class="btn" href="#movie-list">Browse movies</a>
-          <a class="btn btn--light" href="#movie-search">Search by details</a>
+          <a class="btn btn--light" href="#movie-search">Search movies</a>
         </div>
       </div>
+    </section>
+
+    <!-- Color swatches -->
+    <div class="swatches">
+      <span style="background:var(--sand)"></span>
+      <span style="background:var(--blue)"></span>
+      <span style="background:var(--brown)"></span>
+      <span style="background:var(--mint)"></span>
+      <span style="background:var(--red)"></span>
+      <span style="background:var(--navy)"></span>
     </div>
-  </section>
-  <div class="swatches" aria-hidden="true">
-    <span style="background:var(--sand)"></span>
-    <span style="background:var(--blue)"></span>
-    <span style="background:var(--brown)"></span>
-    <span style="background:var(--mint)"></span>
-    <span style="background:var(--red)"></span>
-    <span style="background:var(--navy)"></span>
-  </div>
-  <section class="movie-section" id="movie-search" aria-label="Movie search">
-    <div class="container">
-<form class="movie-search" action="search-results.html" method="get" role="search">
-  <div class="movie-search__heading">
-    <div>
-      <span class="movie-eyebrow">The movie finder</span>
-      <h2>Search the collection</h2>
-    </div>
-    <p>Know what you're looking for? Find it by title, ID, genre, year, or director.</p>
-  </div>
-  <div class="movie-search__fields">
-    <div class="movie-field movie-field--wide">
-      <label for="search-title">Movie title</label>
-      <input id="search-title" name="title" type="search" placeholder="e.g. The Breakfast Club" maxlength="150">
-    </div>
-    <div class="movie-field">
-      <label for="search-id">Movie ID</label>
-      <input id="search-id" name="id" type="number" min="1" step="1" placeholder="e.g. 101">
-    </div>
-    <div class="movie-field">
-      <label for="search-genre">Genre</label>
-      <select id="search-genre" name="genre">
-        <option value="">All genres</option>
-        <option value="comedy">Comedy</option>
-        <option value="drama">Drama</option>
-        <option value="romance">Romance</option>
-        <option value="family">Family</option>
-        <option value="thriller">Thriller</option>
-        <option value="documentary">Documentary</option>
-        <option value="science-fiction">Science fiction</option>
-      </select>
-    </div>
-    <div class="movie-field">
-      <label for="search-year">Release year</label>
-      <input id="search-year" name="release_year" type="number" min="1888" max="2100" step="1" placeholder="e.g. 1999">
-    </div>
-    <div class="movie-field movie-field--wide">
-      <label for="search-director">Director</label>
-      <input id="search-director" name="director" type="search" placeholder="e.g. John Hughes" maxlength="120">
-    </div>
-  </div>
-  <div class="movie-search__actions">
-    <button type="submit" class="btn">Find movies <span aria-hidden="true">&#8594;</span></button>
-    <a href="movies.html#movie-list" class="movie-reset">Browse all instead</a>
-  </div>
-</form>
-    </div>
-  </section>
-  <section class="movie-section movie-section--soft" id="movie-list" aria-labelledby="all-movies-title">
-    <div class="container">
-      <div class="movie-section__heading">
-        <div>
-          <span class="movie-eyebrow">Your watchlist starts here</span>
-          <h2 id="all-movies-title">All movies</h2>
-          <p>Explore our featured selection. Each movie has its own details page section.</p>
+
+    <!-- Search section -->
+    <section class="section" id="movie-search">
+      <div class="container">
+        <div class="search-box">
+          <div class="section-head">
+            <div>
+              <span class="tag tag--sand">The movie finder</span>
+              <h2>Search the collection</h2>
+            </div>
+            <p class="lead">Find movies by title, ID, genre, year, or director.</p>
+          </div>
+
+          <form action="search-results.html" method="get">
+            <div class="search-grid">
+              <div>
+                <label for="search-title">Movie title</label>
+                <input type="text" id="search-title" name="title" placeholder="e.g. The Breakfast Club">
+              </div>
+              <div>
+                <label for="search-id">Movie ID</label>
+                <input type="number" id="search-id" name="id" placeholder="e.g. 101">
+              </div>
+              <div>
+                <label for="search-genre">Genre</label>
+                <select id="search-genre" name="genre">
+                  <option value="">All genres</option>
+                  <option value="comedy">Comedy</option>
+                  <option value="drama">Drama</option>
+                  <option value="romance">Romance</option>
+                  <option value="family">Family</option>
+                  <option value="thriller">Thriller</option>
+                  <option value="documentary">Documentary</option>
+                  <option value="science-fiction">Science fiction</option>
+                </select>
+              </div>
+              <div>
+                <label for="search-year">Release year</label>
+                <input type="number" id="search-year" name="release_year" placeholder="e.g. 1999">
+              </div>
+              <div>
+                <label for="search-director">Director</label>
+                <input type="text" id="search-director" name="director" placeholder="e.g. John Hughes">
+              </div>
+            </div>
+
+            <div class="search-actions">
+              <button type="submit" class="btn">Find movies</button>
+              <a href="movies.html#movie-list" class="btn btn--light">Show all movies</a>
+            </div>
+          </form>
         </div>
-        <span class="movie-count">04 FILMS</span>
       </div>
-      <div class="movie-cards">
-        <article class="movie-card">
-  <a class="movie-card__image" href="movie-details.html#film-breakfast-club" aria-label="Read details for The Breakfast Club">
-    <img src="assets/The breakfast club.jpg" alt="Poster for The Breakfast Club" loading="lazy">
-    <span class="movie-card__sticker">#101</span>
-  </a>
-  <div class="movie-card__info">
-    <span class="tag tag--sky">The classic</span>
-    <h3>The Breakfast Club</h3>
-    <p class="movie-card__meta">1985 <span aria-hidden="true">&middot;</span> Comedy / Drama</p>
-    <p class="movie-card__synopsis">Five strangers. One Saturday detention. A lot more in common than they expected.</p>
-    <p class="movie-card__director">Directed by <strong>John Hughes</strong></p>
-    <a class="movie-inline-link" href="movie-details.html#film-breakfast-club">See movie details <span aria-hidden="true">&#8594;</span></a>
-  </div>
-</article><article class="movie-card">
-  <a class="movie-card__image" href="movie-details.html#film-ten-things" aria-label="Read details for 10 Things I Hate About You">
-    <img src="assets/10 things i hate about you.jpg" alt="Poster for 10 Things I Hate About You" loading="lazy">
-    <span class="movie-card__sticker">#102</span>
-  </a>
-  <div class="movie-card__info">
-    <span class="tag tag--pink">Fan favorite</span>
-    <h3>10 Things I Hate About You</h3>
-    <p class="movie-card__meta">1999 <span aria-hidden="true">&middot;</span> Romance / Comedy</p>
-    <p class="movie-card__synopsis">A sharp-witted teen romance with unlikely pairings and even better comebacks.</p>
-    <p class="movie-card__director">Directed by <strong>Gil Junger</strong></p>
-    <a class="movie-inline-link" href="movie-details.html#film-ten-things">See movie details <span aria-hidden="true">&#8594;</span></a>
-  </div>
-</article><article class="movie-card">
-  <a class="movie-card__image" href="movie-details.html#film-princess-diaries" aria-label="Read details for The Princess Diaries">
-    <img src="assets/The Princess Diaries.jpg" alt="Poster for The Princess Diaries" loading="lazy">
-    <span class="movie-card__sticker">#103</span>
-  </a>
-  <div class="movie-card__info">
-    <span class="tag tag--sand">Comfort watch</span>
-    <h3>The Princess Diaries</h3>
-    <p class="movie-card__meta">2001 <span aria-hidden="true">&middot;</span> Comedy / Family</p>
-    <p class="movie-card__synopsis">An ordinary teenager discovers that her life may not be so ordinary after all.</p>
-    <p class="movie-card__director">Directed by <strong>Garry Marshall</strong></p>
-    <a class="movie-inline-link" href="movie-details.html#film-princess-diaries">See movie details <span aria-hidden="true">&#8594;</span></a>
-  </div>
-</article><article class="movie-card">
-  <a class="movie-card__image" href="movie-details.html#film-tune-in" aria-label="Read details for Tune in for Love">
-    <img src="assets/Tune In For Love.jpg" alt="Poster for Tune in for Love" loading="lazy">
-    <span class="movie-card__sticker">#104</span>
-  </a>
-  <div class="movie-card__info">
-    <span class="tag tag--mint">romance</span>
-    <h3>Tune in for Love</h3>
-    <p class="movie-card__meta">2019 <span aria-hidden="true">&middot;</span> Romance / Drama</p>
-    <p class="movie-card__synopsis">Two people keep finding each other at the wrong time—and hoping for another chance.</p>
-    <p class="movie-card__director">Directed by <strong>Jung Ji-woo</strong></p>
-    <a class="movie-inline-link" href="movie-details.html#film-tune-in">See movie details <span aria-hidden="true">&#8594;</span></a>
-  </div>
-</article>
+    </section>
+
+    <!-- All movies list -->
+    <section class="section section--mint" id="movie-list">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>All movies</h2>
+            <p class="lead">Explore our featured selection. Click on any film to view details.</p>
+          </div>
+        </div>
+
+        <div class="movie-grid">
+          <!-- Film 1 -->
+          <div class="movie-card">
+            <a href="movie-details.html#film-breakfast-club">
+              <img src="assets/The breakfast club.jpg" alt="Poster for The Breakfast Club">
+            </a>
+            <div class="movie-card__body">
+              <span class="tag tag--sky">The classic</span>
+              <h3>The Breakfast Club</h3>
+              <p class="movie-card__meta">1985 &middot; Comedy / Drama</p>
+              <p>Five strangers. One Saturday detention. A lot more in common than they expected.</p>
+              <p><strong>Director:</strong> John Hughes</p>
+              <a class="btn btn--small" href="movie-details.html#film-breakfast-club">See details</a>
+            </div>
+          </div>
+
+          <!-- Film 2 -->
+          <div class="movie-card">
+            <a href="movie-details.html#film-ten-things">
+              <img src="assets/10 things i hate about you.jpg" alt="Poster for 10 Things I Hate About You">
+            </a>
+            <div class="movie-card__body">
+              <span class="tag tag--pink">Fan favorite</span>
+              <h3>10 Things I Hate About You</h3>
+              <p class="movie-card__meta">1999 &middot; Romance / Comedy</p>
+              <p>A sharp-witted teen romance with unlikely pairings and even better comebacks.</p>
+              <p><strong>Director:</strong> Gil Junger</p>
+              <a class="btn btn--small" href="movie-details.html#film-ten-things">See details</a>
+            </div>
+          </div>
+
+          <!-- Film 3 -->
+          <div class="movie-card">
+            <a href="movie-details.html#film-princess-diaries">
+              <img src="assets/The Princess Diaries.jpg" alt="Poster for The Princess Diaries">
+            </a>
+            <div class="movie-card__body">
+              <span class="tag tag--sand">Comfort watch</span>
+              <h3>The Princess Diaries</h3>
+              <p class="movie-card__meta">2001 &middot; Comedy / Family</p>
+              <p>An ordinary teenager discovers that her life may not be so ordinary after all.</p>
+              <p><strong>Director:</strong> Garry Marshall</p>
+              <a class="btn btn--small" href="movie-details.html#film-princess-diaries">See details</a>
+            </div>
+          </div>
+
+          <!-- Film 4 -->
+          <div class="movie-card">
+            <a href="movie-details.html#film-tune-in">
+              <img src="assets/Tune In For Love.jpg" alt="Poster for Tune in for Love">
+            </a>
+            <div class="movie-card__body">
+              <span class="tag tag--mint">Romance</span>
+              <h3>Tune in for Love</h3>
+              <p class="movie-card__meta">2019 &middot; Romance / Drama</p>
+              <p>Two people keep finding each other at the wrong time—and hoping for another chance.</p>
+              <p><strong>Director:</strong> Jung Ji-woo</p>
+              <a class="btn btn--small" href="movie-details.html#film-tune-in">See details</a>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-  <section class="movie-bottom-cta">
-    <div class="container movie-bottom-cta__inner">
-      <div>
-        <span class="movie-eyebrow">There's more to a movie than its ending.</span>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="movie-cta">
+      <div class="container">
         <h2>Watch it. Feel it. Talk about it.</h2>
+        <p class="lead">Join our community to share your thoughts and read reviews from other film lovers.</p>
+        <a class="btn btn--light" href="signup.html">Join the club</a>
       </div>
-      <a class="btn btn--light" href="signup.html">Join the conversation</a>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand">Detention Reel</p>
+          <p>Reviews of cult teen and coming-of-age films, written by the people who watched them on repeat.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">All movies</a></li>
+            <li><a href="search-results.html">Search</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Account</h3>
+          <ul>
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="signup.html">Sign up</a></li>
+            <li><a href="my-reviews.html">My reviews</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__bottom">&copy; 2026 Detention Reel &mdash; a student group project. Film titles belong to their respective owners.</p>
     </div>
-  </section>
-</main>
-<footer class="footer">
-  <div class="container">
-    <div class="footer__grid">
-      <div>
-        <p class="footer__brand">review book</p>
-        <p>Review book! A website for movie lovers to discover films and share reviews.</p>
-      </div>
-      <div>
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="movies.html">All movies</a></li>
-          <li><a href="search-results.html">Search</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Account</h3>
-        <ul>
-          <li><a href="login.html">Login</a></li>
-          <li><a href="signup.html">Sign up</a></li>
-          <li><a href="my-reviews.html">My reviews</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer__bottom">&copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<</p>
-  </div>
-</footer>
+  </footer>
 </body>
 </html>
