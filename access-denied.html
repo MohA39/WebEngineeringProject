@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access denied - Detention Reel</title>
+  <meta name="description" content="You do not have permission to view this page.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+  <!-- navbar -->
+  <header class="navbar">
+    <nav class="navbar__inner" aria-label="Main">
+      <a class="navbar__brand" href="index.html">Detention <span>Reel</span></a>
+
+      <input type="checkbox" id="nav-toggle" class="navbar__toggle" aria-label="Toggle menu">
+      <label for="nav-toggle" class="navbar__burger" aria-hidden="true">&#9776;</label>
+
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="login.html">Log in</a></li>
+        <li><a class="btn btn--small" href="signup.html">Sign up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-page denied">
+    <section class="auth-box" aria-labelledby="denied-title">
+      <p class="big-code" aria-hidden="true">403</p>
+      <span class="tag tag--red">Access denied</span>
+      <h1 id="denied-title">Not on the guest list</h1>
+      <p class="intro">You don&rsquo;t have permission to open that page. It may be for admins only, or you may need to log in first.</p>
+
+      <div class="buttons">
+        <a class="btn" href="login.html">Log in</a>
+        <a class="btn btn--light" href="index.html">Back to home</a>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand">Detention Reel</p>
+          <p>Reviews of cult teen and coming-of-age films, written by the people who watched them on repeat.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">All movies</a></li>
+            <li><a href="search-results.html">Search</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Account</h3>
+          <ul>
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="signup.html">Sign up</a></li>
+            <li><a href="my-reviews.html">My reviews</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__bottom">&copy; 2026 Detention Reel &mdash; a student group project. Film titles belong to their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

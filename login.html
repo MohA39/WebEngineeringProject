@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - Detention Reel</title>
+  <meta name="description" content="Log in to rate and review your favourite movies.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+  <!-- navbar -->
+  <header class="navbar">
+    <nav class="navbar__inner" aria-label="Main">
+      <a class="navbar__brand" href="index.html">Detention <span>Reel</span></a>
+
+      <input type="checkbox" id="nav-toggle" class="navbar__toggle" aria-label="Toggle menu">
+      <label for="nav-toggle" class="navbar__burger" aria-hidden="true">&#9776;</label>
+
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="login.html" aria-current="page">Log in</a></li>
+        <li><a class="btn btn--small" href="signup.html">Sign up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-box" aria-labelledby="login-title">
+      <span class="tag tag--sky">Welcome back</span>
+      <h1 id="login-title">Log in</h1>
+      <p class="intro">Pick up where you left off: rate movies and check on your reviews.</p>
+
+      <form action="#" method="post">
+        <div class="field">
+          <label for="username">Username <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="username" name="username" placeholder="your username"
+                 required autocomplete="username" autofocus>
+        </div>
+
+        <div class="field">
+          <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+          <input type="password" id="password" name="password" placeholder="your password"
+                 required autocomplete="current-password">
+        </div>
+
+        <button class="btn" type="submit">Log in</button>
+      </form>
+
+      <p class="switch-link">New here? <a href="signup.html">Create an account</a></p>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand">Detention Reel</p>
+          <p>Reviews of cult teen and coming-of-age films, written by the people who watched them on repeat.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">All movies</a></li>
+            <li><a href="search-results.html">Search</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Account</h3>
+          <ul>
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="signup.html">Sign up</a></li>
+            <li><a href="my-reviews.html">My reviews</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__bottom">&copy; 2026 Detention Reel &mdash; a student group project. Film titles belong to their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

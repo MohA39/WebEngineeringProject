@@ -1,0 +1,81 @@
+/* auth pages: sign up, login and access denied */
+
+.auth-page {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+  background: var(--mint);
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 34rem;
+  background: #fff;
+  border: 3px solid var(--navy);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.auth-box .tag { margin-bottom: 1rem; }
+.auth-box h1 { font-size: 3rem; margin-bottom: .6rem; }
+.intro { margin-bottom: 1.5rem; }
+
+/* form fields */
+.field { margin-bottom: 1.1rem; }
+.field .req { color: var(--red); }
+.hint { font-size: .85rem; color: var(--brown); }
+.field input:focus { border-color: var(--blue); }
+
+/* admin checkbox (style.css makes every input 100% wide, so it needs its own size) */
+.check {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .8rem 1rem;
+  margin-bottom: 1.1rem;
+  background: var(--cream);
+  border: 2px dashed var(--navy);
+  border-radius: var(--radius);
+}
+.check input { width: 1.3rem; height: 1.3rem; }
+.check label { margin: 0; font-weight: 600; }
+
+/* buttons */
+.auth-box form .btn { width: 100%; text-align: center; }
+.auth-box .btn:hover { background: var(--reddark); }
+
+.switch-link {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 2px solid var(--cream);
+  text-align: center;
+}
+
+/* access denied page */
+.denied { text-align: center; }
+.big-code {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--red);
+  text-shadow: 4px 4px 0 var(--sand);
+}
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* phones */
+@media (max-width: 760px) {
+  .auth-page { padding: 2rem 1rem; }
+  .auth-box { padding: 1.5rem 1.2rem; }
+  .auth-box h1 { font-size: 2.2rem; }
+  .big-code { font-size: 5rem; }
+}
