@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read movie information including genre, director, release year and description.">
+  <title>Movie details - review book</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="movies.css">
+</head>
+<body class="movie-page">
+<header class="navbar">
+  <nav class="navbar__inner" aria-label="Main navigation">
+    <a class="navbar__brand">review book</a>
+    <input type="checkbox" id="nav-toggle" class="navbar__toggle" aria-label="Toggle menu">
+    <label for="nav-toggle" class="navbar__burger" aria-hidden="true">&#9776;</label>
+    <ul class="navbar__links">
+      <li><a href="movies.html" aria-current="page">Movies</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a class="btn btn--small" href="signup.html">Sign up</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main-content">
+  <section class="movie-detail-top">
+    <div class="container">
+      <nav class="movie-breadcrumb" aria-label="Breadcrumb"> <a href="movies.html">Movies</a> <span aria-hidden="true">/</span> Movie details</nav>
+      <p class="movie-detail-top__note">Choose a film to view its information.</p>
+      <nav class="movie-film-switcher" aria-label="Choose a movie">
+        <a href="#film-breakfast-club">The Breakfast Club</a><a href="#film-ten-things">10 Things I Hate About You</a><a href="#film-princess-diaries">The Princess Diaries</a><a href="#film-tune-in">Tune in for Love</a>
+      </nav>
+    </div>
+  </section>
+  <div class="container movie-film-panels">
+    <div id="film-breakfast-club" class="movie-film-panel movie-film-panel--default">
+    <section class="movie-detail movie-detail--default" aria-labelledby="film-title-101">
+      <div class="movie-detail__poster">
+        <img src="assets/The breakfast club.jpg" alt="Poster for The Breakfast Club">
+        <span class="movie-detail__poster-stamp">MOVIE #101</span>
+      </div>
+      <div class="movie-detail__content">
+        <span class="tag tag--sky">The classic</span>
+        <h1 id="film-title-101">The Breakfast Club</h1>
+        <p class="movie-detail__hook">Five strangers. One Saturday detention. A lot more in common than they expected.</p>
+        <dl class="movie-facts">
+          <div><dt>Movie ID</dt><dd>101</dd></div>
+          <div><dt>Genre</dt><dd>Comedy / Drama</dd></div>
+          <div><dt>Release year</dt><dd>1985</dd></div>
+          <div><dt>Director</dt><dd>John Hughes</dd></div>
+        </dl>
+        <div class="movie-detail__summary">
+          <h2>What's the story?</h2>
+          <p>Five high-school students from different social circles spend a Saturday in detention together. As the day unfolds, they discover that the labels placed on them do not tell their whole stories.</p>
+          <h2>What makes it special?</h2>
+          <p>Growing up, friendship, and being seen for who you are.</p>
+        </div>
+        <div class="movie-detail__actions">
+          <a href="login.html" class="btn">Log in to review</a>
+          <a href="movies.html#movie-list" class="btn btn--light">Back to movies</a>
+        </div>
+      </div>
+    </section>
+    <section class="movie-review-preview" aria-label="Example review for The Breakfast Club">
+      <div>
+        <span class="movie-eyebrow">From the review notebook</span>
+        <h2>A film worth discussing.</h2>
+        <p>Members can share ratings and reviews once they're signed in.</p>
+      </div>
+      <blockquote class="movie-review-preview__quote">
+        <span class="tag tag--sand">review</span>
+        <p>&ldquo;It feels like a reminder that everyone has a story you cannot see at first glance.&rdquo;</p>
+        <cite>Mariel Sawiris</cite>
+      </blockquote>
+    </section></div><div id="film-ten-things" class="movie-film-panel">
+    <section class="movie-detail" aria-labelledby="film-title-102">
+      <div class="movie-detail__poster">
+        <img src="assets/10 things i hate about you.jpg" alt="Poster for 10 Things I Hate About You">
+        <span class="movie-detail__poster-stamp">MOVIE #102</span>
+      </div>
+      <div class="movie-detail__content">
+        <span class="tag tag--pink">Fan favorite</span>
+        <h1 id="film-title-102">10 Things I Hate About You</h1>
+        <p class="movie-detail__hook">A sharp-witted teen romance with unlikely pairings and even better comebacks.</p>
+        <dl class="movie-facts">
+          <div><dt>Movie ID</dt><dd>102</dd></div>
+          <div><dt>Genre</dt><dd>Romance / Comedy</dd></div>
+          <div><dt>Release year</dt><dd>1999</dd></div>
+          <div><dt>Director</dt><dd>Gil Junger</dd></div>
+        </dl>
+        <div class="movie-detail__summary">
+          <h2>What's the story?</h2>
+          <p>At a Seattle high school, a complicated dating rule sets off a chain of unexpected relationships. What begins as a plan turns into a story about independence, vulnerability, and first love.</p>
+          <h2>What makes it special?</h2>
+          <p>First love, expectations, and finding your own voice.</p>
+        </div>
+        <div class="movie-detail__actions">
+          <a href="login.html" class="btn">Log in to review</a>
+          <a href="movies.html#movie-list" class="btn btn--light">Back to movies</a>
+        </div>
+      </div>
+    </section>
+    <section class="movie-review-preview" aria-label="Example review for 10 Things I Hate About You">
+      <div>
+        <span class="movie-eyebrow">From the review notebook</span>
+        <h2>A film worth discussing.</h2>
+        <p>Members can share ratings and reviews once they're signed in.</p>
+      </div>
+      <blockquote class="movie-review-preview__quote">
+        <span class="tag tag--sand">review</span>
+        <p>&ldquo;The witty dialogue makes it fun, but the characters are what make it memorable.&rdquo;</p>
+        <cite>Sara Mahmoud</cite>
+      </blockquote>
+    </section></div><div id="film-princess-diaries" class="movie-film-panel">
+    <section class="movie-detail" aria-labelledby="film-title-103">
+      <div class="movie-detail__poster">
+        <img src="assets/The Princess Diaries.jpg" alt="Poster for The Princess Diaries">
+        <span class="movie-detail__poster-stamp">MOVIE #103</span>
+      </div>
+      <div class="movie-detail__content">
+        <span class="tag tag--sand">Comfort watch</span>
+        <h1 id="film-title-103">The Princess Diaries</h1>
+        <p class="movie-detail__hook">An ordinary teenager discovers that her life may not be so ordinary after all.</p>
+        <dl class="movie-facts">
+          <div><dt>Movie ID</dt><dd>103</dd></div>
+          <div><dt>Genre</dt><dd>Comedy / Family</dd></div>
+          <div><dt>Release year</dt><dd>2001</dd></div>
+          <div><dt>Director</dt><dd>Garry Marshall</dd></div>
+        </dl>
+        <div class="movie-detail__summary">
+          <h2>What's the story?</h2>
+          <p>Mia Thermopolis is navigating school and friendships when she learns that she is heir to a royal throne. Between etiquette lessons and difficult decisions, she has to figure out what kind of person she wants to become.</p>
+          <h2>What makes it special?</h2>
+          <p>Confidence, identity, and becoming yourself.</p>
+        </div>
+        <div class="movie-detail__actions">
+          <a href="login.html" class="btn">Log in to review</a>
+          <a href="movies.html#movie-list" class="btn btn--light">Back to movies</a>
+        </div>
+      </div>
+    </section>
+    <section class="movie-review-preview" aria-label="Example review for The Princess Diaries">
+      <div>
+        <span class="movie-eyebrow">From the review notebook</span>
+        <h2>A film worth discussing.</h2>
+        <p>Members can share ratings and reviews once they're signed in.</p>
+      </div>
+      <blockquote class="movie-review-preview__quote">
+        <span class="tag tag--sand">review</span>
+        <p>&ldquo;A sweet coming-of-age story about learning to believe in yourself.&rdquo;</p>
+        <cite>Mohab Amr</cite>
+      </blockquote>
+    </section></div><div id="film-tune-in" class="movie-film-panel">
+    <section class="movie-detail" aria-labelledby="film-title-104">
+      <div class="movie-detail__poster">
+        <img src="assets/Tune In For Love.jpg" alt="Poster for Tune in for Love">
+        <span class="movie-detail__poster-stamp">MOVIE #104</span>
+      </div>
+      <div class="movie-detail__content">
+        <span class="tag tag--mint">romance</span>
+        <h1 id="film-title-104">Tune in for Love</h1>
+        <p class="movie-detail__hook">Two people keep finding each other at the wrong time—and hoping for another chance.</p>
+        <dl class="movie-facts">
+          <div><dt>Movie ID</dt><dd>104</dd></div>
+          <div><dt>Genre</dt><dd>Romance / Drama</dd></div>
+          <div><dt>Release year</dt><dd>2019</dd></div>
+          <div><dt>Director</dt><dd>Jung Ji-woo</dd></div>
+        </dl>
+        <div class="movie-detail__summary">
+          <h2>What's the story?</h2>
+          <p>In 1990s South Korea, Mi-soo and Hyun-woo build a connection that is repeatedly interrupted by circumstances beyond their control. Across the years, they try to hold on to a love shaped by timing and change.</p>
+          <h2>What makes it special?</h2>
+          <p>Timing, distance, and second chances.</p>
+        </div>
+        <div class="movie-detail__actions">
+          <a href="login.html" class="btn">Log in to review</a>
+          <a href="movies.html#movie-list" class="btn btn--light">Back to movies</a>
+        </div>
+      </div>
+    </section>
+    <section class="movie-review-preview" aria-label="Example review for Tune in for Love">
+      <div>
+        <span class="movie-eyebrow">From the review notebook</span>
+        <h2>A film worth discussing.</h2>
+        <p>Members can share ratings and reviews once they're signed in.</p>
+      </div>
+      <blockquote class="movie-review-preview__quote">
+        <span class="tag tag--sand">review</span>
+        <p>&ldquo;The quiet moments tell as much of the story as the dialogue does.&rdquo;</p>
+        <cite>Malak Amr</cite>
+      </blockquote>
+    </section></div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">review book</p>
+        <p>Review book! A website for movie lovers to discover films and share reviews.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="movies.html">All movies</a></li>
+          <li><a href="search-results.html">Search</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Account</h3>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Sign up</a></li>
+          <li><a href="my-reviews.html">My reviews</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__bottom">&copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<</p>
+  </div>
+</footer>
+</body>
+</html>
