@@ -4,12 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Access denied - Detention Reel</title>
-  <meta name="description" content="You do not have permission to view this page.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="auth.css">
 </head>
@@ -32,20 +27,15 @@
     </nav>
   </header>
 
-  <main class="auth-page denied">
-    <section class="auth-box" aria-labelledby="denied-title">
-      <p class="big-code" aria-hidden="true">403</p>
-      <span class="tag tag--red">Access denied</span>
-      <h1 id="denied-title">Not on the guest list</h1>
-      <p class="intro">You don&rsquo;t have permission to open that page. It may be for admins only, or you may need to log in first.</p>
-
-      <div class="buttons">
-        <a class="btn" href="login.html">Log in</a>
-        <a class="btn btn--light" href="index.html">Back to home</a>
-      </div>
-    </section>
+  <main class="form-page">
+    <div class="form-box denied">
+      <p class="code">403</p>
+      <h1>Access denied</h1>
+      <p>You don't have permission to open this page. It may be for admins only, or you may need to log in first.</p>
+      <a class="btn" href="login.html">Log in</a>
+      <a class="btn btn--light" href="index.html">Back to home</a>
+    </div>
   </main>
-
 
   <!-- footer -->
   <footer class="footer">
