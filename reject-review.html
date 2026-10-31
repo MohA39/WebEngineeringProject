@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reject review - Detention Reel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="movies.css">
+    <link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+
+<header class="navbar">
+    <nav class="navbar__inner">
+        <a class="navbar__brand" href="index.html">Detention <span>Reel</span>
+            <small class="navbar__badge">Admin</small></a>
+
+        <input type="checkbox" id="nav-toggle" class="navbar__toggle">
+        <label for="nav-toggle" class="navbar__burger">&#9776;</label>
+
+        <ul class="navbar__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="manage-movies.html">Manage movies</a></li>
+            <li><a href="add-movie.html">Add movie</a></li>
+            <li><a href="admin-reviews.html" aria-current="page">Review queue</a></li>
+            <li><a class="btn btn--small btn--light" href="index.html">Log out</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <p class="breadcrumb"><a href="admin-reviews.html">Review queue</a> / Reject review</p>
+            <span class="tag tag--sand">Admin only</span>
+            <h1>Reject review</h1>
+            <p class="lead">Tell the author why this review cannot be published. They will see your message in My reviews.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+
+            <article class="review-card review-card--summary">
+                <div class="review-card__head">
+                    <h2>The Princess Diaries</h2>
+                    <span class="status status--pending">Pending</span>
+                </div>
+                <p class="review-card__meta">
+                    Review #3 &middot; by <strong>user123</strong> &middot; Submitted 26 Oct 2026
+                </p>
+                <p class="review-card__meta">
+                    <span class="stars" aria-label="Rated 1 out of 5">&#9733;&#9734;&#9734;&#9734;&#9734;</span>
+                    <span class="rating">1 / 5</span>
+                </p>
+                <p class="review-card__text">Boring. Nothing happens.</p>
+            </article>
+
+            <div class="form-panel">
+                <form action="#" method="post">
+                    <div class="form-row">
+                        <label for="rejection-message">Rejection message</label>
+                        <textarea id="rejection-message" name="rejection_message" rows="5" minlength="10" maxlength="300" placeholder="Explain what the author should change before submitting again..." required></textarea>
+                        <p class="hint">Between 10 and 300 characters.</p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--reject">Reject review</button>
+                        <a href="admin-reviews.html" class="btn btn--light">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer__grid">
+            <div>
+                <p class="footer__brand">Detention Reel</p>
+                <p>Reviews of cult teen and coming-of-age films, written by the people who watched them on repeat.</p>
+            </div>
+            <div>
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="movies.html">All movies</a></li>
+                    <li><a href="search-results.html">Search</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="signup.html">Sign up</a></li>
+                    <li><a href="my-reviews.html">My reviews</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer__bottom">&copy; 2026 Detention Reel - a student group project. Film titles belong to their respective owners.</p>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review queue - Detention Reel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="movies.css">
+    <link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+<header class="navbar">
+    <nav class="navbar__inner">
+        <a class="navbar__brand" href="index.html">Detention <span>Reel</span>
+            <small class="navbar__badge">Admin</small></a>
+
+        <input type="checkbox" id="nav-toggle" class="navbar__toggle">
+        <label for="nav-toggle" class="navbar__burger">&#9776;</label>
+
+        <ul class="navbar__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="manage-movies.html">Manage movies</a></li>
+            <li><a href="add-movie.html">Add movie</a></li>
+            <li><a href="admin-reviews.html" aria-current="page">Review queue</a></li>
+            <li><a class="btn btn--small btn--light" href="index.html">Log out</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <p class="breadcrumb"><a href="index.html">Home</a> / Review queue</p>
+            <span class="tag tag--sand">Admin only</span>
+            <h1>Review queue</h1>
+            <p class="lead">Read each submitted review, then accept it or reject it with a message. Sample reviews are shown below.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="review-list">
+
+                <article class="review-card">
+                    <div class="review-card__head">
+                        <h2>10 Things I Hate About You</h2>
+                        <span class="status status--pending">Pending</span>
+                    </div>
+                    <p class="review-card__meta">
+                        Review #1 &middot; by <strong>sara_m</strong> &middot; Submitted 28 Oct 2026
+                    </p>
+                    <p class="review-card__meta">
+                        <span class="stars" aria-label="Rated 4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                        <span class="rating">4 / 5</span>
+                    </p>
+                    <p class="review-card__text">The dialogue is sharp and funny, and the two leads have great chemistry. The ending is a little rushed, but it is still one of my favourite teen romances.</p>
+                    <div class="review-actions">
+                        <a class="btn btn--small" href="#">Accept</a>
+                        <a class="btn btn--small btn--reject" href="reject-review.html">Reject</a>
+                    </div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-card__head">
+                        <h2>The Breakfast Club</h2>
+                        <span class="status status--pending">Pending</span>
+                    </div>
+                    <p class="review-card__meta">
+                        Review #2 &middot; by <strong>omar_k</strong> &middot; Submitted 27 Oct 2026
+                    </p>
+                    <p class="review-card__meta">
+                        <span class="stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                        <span class="rating">5 / 5</span>
+                    </p>
+                    <p class="review-card__text">A film about five people who finally stop performing for each other. The library scene is the heart of it, and it still feels real today.</p>
+                    <div class="review-actions">
+                        <a class="btn btn--small" href="#">Accept</a>
+                        <a class="btn btn--small btn--reject" href="reject-review.html">Reject</a>
+                    </div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-card__head">
+                        <h2>The Princess Diaries</h2>
+                        <span class="status status--pending">Pending</span>
+                    </div>
+                    <p class="review-card__meta">
+                        Review #3 &middot; by <strong>user123</strong> &middot; Submitted 26 Oct 2026
+                    </p>
+                    <p class="review-card__meta">
+                        <span class="stars" aria-label="Rated 1 out of 5">&#9733;&#9734;&#9734;&#9734;&#9734;</span>
+                        <span class="rating">1 / 5</span>
+                    </p>
+                    <p class="review-card__text">Boring. Nothing happens.</p>
+                    <div class="review-actions">
+                        <a class="btn btn--small" href="#">Accept</a>
+                        <a class="btn btn--small btn--reject" href="reject-review.html">Reject</a>
+                    </div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-card__head">
+                        <h2>Tune in for Love</h2>
+                        <span class="status status--accepted">Accepted</span>
+                    </div>
+                    <p class="review-card__meta">
+                        Review #4 &middot; by <strong>malak_a</strong> &middot; Submitted 3 Oct 2026
+                    </p>
+                    <p class="review-card__meta">
+                        <span class="stars" aria-label="Rated 4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                        <span class="rating">4 / 5</span>
+                    </p>
+                    <p class="review-card__text">A quiet, bittersweet love story. The small moments say more than the dialogue, and the 1990s setting is beautifully done.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer__grid">
+            <div>
+                <p class="footer__brand">Detention Reel</p>
+                <p>Reviews of cult teen and coming-of-age films, written by the people who watched them on repeat.</p>
+            </div>
+            <div>
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="movies.html">All movies</a></li>
+                    <li><a href="search-results.html">Search</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="signup.html">Sign up</a></li>
+                    <li><a href="my-reviews.html">My reviews</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer__bottom">&copy; 2026 Detention Reel - a student group project. Film titles belong to their respective owners.</p>
+    </div>
+</footer>
+</body>
+</html>

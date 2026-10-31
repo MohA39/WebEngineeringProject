@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My reviews - Detention Reel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="movies.css">
+    <link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+
+<header class="navbar">
+    <nav class="navbar__inner">
+        <a class="navbar__brand" href="index.html">Detention <span>Reel</span></a>
+
+        <input type="checkbox" id="nav-toggle" class="navbar__toggle">
+        <label for="nav-toggle" class="navbar__burger">&#9776;</label>
+
+        <ul class="navbar__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="submit-review.html">Write a review</a></li>
+            <li><a href="my-reviews.html" aria-current="page">My reviews</a></li>
+            <li><a class="btn btn--small btn--light" href="index.html">Log out</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <p class="breadcrumb"><a href="movies.html">Movies</a> / My reviews</p>
+            <span class="tag tag--sand">Your shelf</span>
+            <h1>My reviews</h1>
+            <p class="lead">Every review you have submitted, with its current status. Sample reviews are shown below.</p>
+            <a class="btn" href="submit-review.html">Write another review</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="review-list">
+
+                <article class="review-card">
+                    <div class="review-card__head">
+                        <h2><a href="movie-details.html#film-breakfast-club">The Breakfast Club</a></h2>
+                        <span class="status status--accepted">Accepted</span>
+                    </div>
+                    <p class="review-card__meta">
+                        <span class="stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                        <span class="rating">5 / 5</span> &middot; Submitted 12 Oct 2026
+                    </p>
+                    <p class="review-card__text">Five teenagers who could not be more different end up sharing the most honest conversation of their year. I rewatch it whenever I need a reminder that labels never tell the whole story.</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-card__head">
+                        <h2><a href="movie-details.html#film-ten-things">10 Things I Hate About You</a></h2>
+                        <span class="status status--pending">Pending</span>
+                    </div>
+                    <p class="review-card__meta">
+                        <span class="stars" aria-label="Rated 4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                        <span class="rating">4 / 5</span> &middot; Submitted 28 Oct 2026
+                    </p>
+                    <p class="review-card__text">The dialogue is sharp and funny, and the two leads have great chemistry. The ending is a little rushed, but it is still one of my favourite teen romances.</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-card__head">
+                        <h2><a href="movie-details.html#film-princess-diaries">The Princess Diaries</a></h2>
+                        <span class="status status--rejected">Rejected</span>
+                    </div>
+                    <p class="review-card__meta">
+                        <span class="stars" aria-label="Rated 2 out of 5">&#9733;&#9733;&#9734;&#9734;&#9734;</span>
+                        <span class="rating">2 / 5</span> &middot; Submitted 20 Oct 2026
+                    </p>
+                    <p class="review-card__text">Not for me.</p>
+                    <div class="rejection-note">
+                        <p><strong>Rejection message from the admin:</strong></p>
+                        <p>Your review is too short to publish. Please explain your rating in a few sentences and submit it again.</p>
+                    </div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-card__head">
+                        <h2><a href="movie-details.html#film-tune-in">Tune in for Love</a></h2>
+                        <span class="status status--accepted">Accepted</span>
+                    </div>
+                    <p class="review-card__meta">
+                        <span class="stars" aria-label="Rated 4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                        <span class="rating">4 / 5</span> &middot; Submitted 3 Oct 2026
+                    </p>
+                    <p class="review-card__text">A quiet, bittersweet love story. The small moments say more than the dialogue, and the 1990s setting is beautifully done.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer__grid">
+            <div>
+                <p class="footer__brand">Detention Reel</p>
+                <p>Reviews of cult teen and coming-of-age films, written by the people who watched them on repeat.</p>
+            </div>
+            <div>
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="movies.html">All movies</a></li>
+                    <li><a href="search-results.html">Search</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Account</h3>
+                <ul>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="signup.html">Sign up</a></li>
+                    <li><a href="my-reviews.html">My reviews</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer__bottom">&copy; 2026 Detention Reel - a student group project. Film titles belong to their respective owners.</p>
+    </div>
+</footer>
+</body>
+</html>
