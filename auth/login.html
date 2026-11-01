@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - Review Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+  <!-- navbar -->
+  <header class="navbar">
+    <nav class="navbar__inner">
+      <a class="navbar__brand" href="../index.html">Review <span>Book</span></a>
+
+      <input type="checkbox" id="nav-toggle" class="navbar__toggle">
+      <label for="nav-toggle" class="navbar__burger">&#9776;</label>
+
+      <ul class="navbar__links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../movies/movies.html">Movies</a></li>
+        <li><a href="login.html">Log in</a></li>
+        <li><a class="btn btn--small" href="../auth/signup.html">Sign up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <div class="form-box">
+      <h1>Log in</h1>
+      <p>Welcome back! Log in to rate movies and check on your reviews.</p>
+
+      <form action="#" method="post">
+        <p>
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required>
+        </p>
+        <p>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required>
+        </p>
+        <button type="submit" class="btn">Log in</button>
+      </form>
+
+      <p class="link">New here? <a href="../auth/signup.html">Create an account</a></p>
+    </div>
+  </main>
+
+ <!--nafs el footer f kol pagesss-->
+<footer class="footer">
+        <div class="container">
+
+            <div class="footer__grid">
+
+                <div>
+                    <p class="footer__brand">review book</p>
+                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
+                </div>
+
+                <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../movies/movies.html">All movies</a></li>
+                        <li><a href="../movies/search-results.html">Search</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="../auth/login.html">Log in</a></li>
+                        <li><a href="../auth/signup.html">Sign up</a></li>
+                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <p class="footer__bottom">
+                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
+            </p>
+
+        </div>
+    </footer>
+
+
+</body>
+</html>

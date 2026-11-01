@@ -1,7 +1,4 @@
-:root {
-    --maxw: 1100px;
-    --red-dark: var(--reddark);
-}
+
 
 .page-header h1 {
     font-size: clamp(2.5rem, 7vw, 4.5rem);

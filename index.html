@@ -1,181 +1,227 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Review Book — Reviews of cult teen &amp; coming-of-age films</title>
-  <meta name="description" content="Read, write and rate reviews of cult teen movies and coming-of-age classics.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review Book — Reviews of niche, new &amp; coming-of-age films</title>
 
-  <!--fonts-->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="home.css">
+        <link rel="stylesheet" href="style.css">
 
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="style.css">
 </head>
 
-
 <body>
-  <header class="navbar">
-    <nav class="navbar__inner" aria-label="Main">
-      <a class="navbar__brand" href="index.html">review book</a>
 
-      <input type="checkbox" id="nav-toggle" class="navbar__toggle" aria-label="Toggle menu">
-      <label for="nav-toggle" class="navbar__burger" aria-hidden="true">&#9776;</label>
+    <header class="navbar">
+        <nav class="navbar__inner">
+            <a class="navbar__brand" href="index.html">review book</a>
 
-      <ul class="navbar__links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="movies.html">Movies</a></li>
-        <li><a href="login.html">Log in</a></li>
-        <li><a class="btn btn--small" href="signup.html">Sign up</a></li>
-      </ul>
-    </nav>
-  </header>
+            <input type="checkbox" id="nav-toggle" class="navbar__toggle">
+            <label for="nav-toggle" class="navbar__burger">&#9776;</label>
 
-  <main>
+            <ul class="navbar__links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies/movies.html">Movies</a></li>
+                <li><a href="auth/login.html">Log in</a></li>
+                <li><a class="btn btn--small" href="auth/signup.html">Sign up</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    
-    <section class="hero">
-      <div class="container">
-        <h1>10 things<br> i hate about you</br></h1>
-        <p class="hero__credit">Directed by: <b>Gil Junger</b></p>
-        <p class="lead">10 Things I Hate About You has become a cult classic in the past 25 years because it nailed the universal truth about stereotypes: there’s always more to them than what’s seen on the surface.</p>
-        <div class="hero__actions">
-          <a class="btn" href="movies.html">Browse movies</a>
-          <a class="btn btn--light" href="signup.html">Join the club</a>
-        </div>
-      </div>
-    </section>
+    <main>
 
-    
-    <div class="swatches" aria-hidden="true">
-      <span style="background:var(--sand)"></span>
-      <span style="background:var(--blue)"></span>
-      <span style="background:var(--brown)"></span>
-      <span style="background:var(--mint)"></span>
-      <span style="background:var(--red)"></span>
-      <span style="background:var(--navy)"></span>
-    </div>
-
-   
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Pick your type</h2>
-          <p class="lead">Every great movie has one of these five at its center.</p>
-        </div>
-        <div class="types">
-          <a class="type" href="movies.html"><span class="tag tag--sky">Drama</span></a>
-          <a class="type" href="movies.html"><span class="tag tag--pink">romcom</span><p>lighthearted and fun</p></a>
-          <a class="type" href="movies.html"><span class="tag tag--sand">scifi</span><p>the unexpected, odd and many more</p></a>
-          <a class="type" href="movies.html"><span class="tag tag--red">documentary</span><p>Rules broken, hearts cracked open.</p></a>
-          <a class="type" href="movies.html"><span class="tag tag--mint">thriller</span><p>Top grades, bottom of the pecking order.</p></a>
-          <a class="type" href="movies.html"><span class="tag tag--reddark">comedy</span><p>live laugh haha..</p></a>
- </div>
-      </div>
-    </section>
-
-  <!--papernote-->
-    <section class="section section--brown">
-      <div class="container logline">
-        <blockquote class="note">
-          <span class="bolt" aria-hidden="true">&#9889;</span>
-          &ldquo;your favorite movie can tell alot about you&rdquo;
-          <cite>&mdash; review book </cite>
-        </blockquote>
-        <div>
-          <h2>What is this place?</h2>
-          <p class="lead">A review site for <span class="hl">  Movies. </span>  Members rate movies, share reviews, and find out they are not so different from each other as they thought.you can connect with people and find a deeper understanding of the stories we love.</p>
-          <p style="margin-top:1rem">Every review is checked by an admin before it goes live, so the conversation stays honest and kind.</p>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Featured films</h2>
-          <a class="btn btn--small" href="movies.html">See all</a>
-        </div>
-        <div class="grid grid--3">
-          <article class="card">
-            <div class="card__poster" > <img src="assets/The breakfast club.jpg" > </div>
-            <div class="card__body">
-              <h3>The Breakfast Club</h3>
-              <p class="card__meta">1985 &middot; Comedy Drama &middot; John Hughes</p>
-              <p><span class="rating">3.8 / 5</span> from 120 reviews</p>
-              <a href="movie-details.html">Read reviews</a>
+        <section class="hero">
+            <div class="container">
+        <p class="tag tag--cream">Your movie diary starts here</p>
+        <h1>Stories worth<br>rewatching</h1>
+        <p class="lead">Find your next favourite film, revisit the classics, and explore the stories everyone's talking about.</p>
+                <div class="hero__actions">
+                    <a class="btn" href="movies/movies.html">Browse movies</a>
+                    <a class="btn btn--light" href="auth/signup.html">Join the club</a>
+                </div>
             </div>
-          </article>
-          <article class="card">
-            <div class="card__poster">
-              <img src="assets/tune in for love.jpg" alt="tune in for love poster">
-            </div>
-            <div class="card__body">
-              <h3>tune in for love</h3>
-              <p class="card__meta">2019 &middot; Romance Drama &middot; Jung Jiwoo</p>
-              <p><span class="rating">3.8/ 5</span> from 98 reviews</p>
-              <a href="movie-details.html">Read reviews</a>
-            </div>
-          </article>
+        </section>
 
-          <article class="card">
-            <div class="card__poster">
-              <img src="assets/The Princess Diaries.jpg" alt="The Princess Diaries poster">
-            </div>
-            <div class="card__body">
-              <h3>the princess diaries</h3>
-              <p class="card__meta">2001 &middot; Family Comedy &middot; Garry Marshall</p>
-              <p><span class="rating">3.75 / 5</span> from 76 reviews</p>
-              <a href="movie-details.html">Read reviews</a>
-            </div>
-          </article>
+        <div class="swatches">
+            <span style="background:var(--sand)"></span>
+            <span style="background:var(--blue)"></span>
+            <span style="background:var(--brown)"></span>
+            <span style="background:var(--mint)"></span>
+            <span style="background:var(--red)"></span>
+            <span style="background:var(--navy)"></span>
         </div>
-      </div>
-    </section>
 
-    <section class="section section--mint cta">
-      <div class="container">
-        <span class="burst">Free to join</span>
-        <h2>join us!</h2>
-        <p class="lead">Make an account, rate what you have watched, and write your first review.</p>
-        <a class="btn" href="signup.html">Create my account</a>
-      </div>
-    </section>
+        <section class="section">
+            <div class="container">
 
-  </main>
+                <div class="section-head">
+                    <h2>Pick your type</h2>
+                    <p class="lead"> Every great movie has one of these five at its center. </p>
+                </div>
 
+                <div class="types">
+                    <a class="type" href="movies/movies.html">
+                        <span class="tag tag--sky">Drama</span>
+                        <p>Get ready for lots of crying</p>
+                    </a>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div>
-          <p class="footer__brand">review book</p>
-          <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
+                    <a class="type" href="movies/movies.html">
+                        <span class="tag tag--pink">romcom</span>
+                        <p>lighthearted and fun</p>
+                    </a>
+
+                    <a class="type" href="movies/movies.html">
+                        <span class="tag tag--sand">scifi</span>
+                        <p>the unexpected, odd and many more</p>
+                    </a>
+
+                    <a class="type" href="movies/movies.html">
+                        <span class="tag tag--red">documentary</span>
+                        <p>Rules broken, hearts cracked open.</p>
+                    </a>
+
+                    <a class="type" href="movies/movies.html">
+                        <span class="tag tag--mint">thriller</span>
+                        <p>Top grades, bottom of the pecking order.</p>
+                    </a>
+
+                    <a class="type" href="movies/movies.html">
+                        <span class="tag tag--reddark">comedy</span>
+                        <p>live laugh haha..</p>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+       
+        <section class="section section--brown">
+            <div class="container logline">
+
+                
+
+                <div>
+                    <h2>What is this place?</h2>
+
+                    <p class="lead">
+                        A review site for <span class="hl">Movies.</span>
+                        Members rate movies, share reviews, and find out they are not so different from each other as they thought. You can connect with people and find a deeper understanding of the stories we love.
+                    </p>
+
+                    <p style="margin-top:1rem" color="var(--grey)">
+                        Every review is checked by an admin before it goes live, so the conversation stays honest and kind.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <div class="section-head">
+                    <h2>Featured films</h2>
+                    <a class="btn btn--small" href="movies/movies.html">See all</a>
+                </div>
+
+                <div class="grid grid--3">
+
+                    <article class="card">
+                        <div class="card__poster">
+                            <img src="assets/The breakfast club.jpg">
+                        </div>
+
+                        <div class="card__body">
+                            <h3>The Breakfast Club</h3>
+                            <p class="card__meta">1985 &middot; Comedy Drama &middot; John Hughes</p>
+                            <p><span class="rating">3.8 / 5</span> from 120 reviews</p>
+                            <a href="movies/movie-details.html">Read reviews</a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card__poster">
+                            <img src="assets/Tune In For Love.jpg">
+                        </div>
+
+                        <div class="card__body">
+                            <h3>tune in for love</h3>
+                            <p class="card__meta">2019 &middot; Romance Drama &middot; Jung Jiwoo</p>
+                            <p><span class="rating">3.8 / 5</span> from 98 reviews</p>
+                            <a href="movies/movie-details.html">Read reviews</a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card__poster">
+                            <img src="assets/The Princess Diaries.jpg">
+                        </div>
+
+                        <div class="card__body">
+                            <h3>the princess diaries</h3>
+                            <p class="card__meta">2001 &middot; Family Comedy &middot; Garry Marshall</p>
+                            <p><span class="rating">3.75 / 5</span> from 76 reviews</p>
+                            <a href="movies/movie-details.html">Read reviews</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--mint cta">
+            <div class="container">
+                <span class="burst">Free to join</span>
+                <h2>join us!</h2>
+                <p class="lead">
+                    Make an account, rate what you have watched, and write your first review.
+                </p>
+                <a class="btn" href="auth/signup.html">Create my account</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__grid">
+
+                <div>
+                    <p class="footer__brand">review book</p>
+                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
+                </div>
+
+                <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movies/movies.html">All movies</a></li>
+                        <li><a href="movies/search-results.html">Search</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="../auth/login.html">Log in</a></li>
+                        <li><a href="../auth/signup.html">Sign up</a></li>
+                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <p class="footer__bottom">
+                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
+            </p>
+
         </div>
-        <div>
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="movies.html">All movies</a></li>
-            <li><a href="search-results.html">Search</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Account</h3>
-          <ul>
-            <li><a href="login.html">Log in</a></li>
-            <li><a href="signup.html">Sign up</a></li>
-            <li><a href="my-reviews.html">My reviews</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer__bottom">&copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_< </p>
-    </div>
-  </footer>
+    </footer>
 
 </body>
 </html>

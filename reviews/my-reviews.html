@@ -3,27 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>My reviews - Detention Reel</title>
+    <title>My reviews - Review Book</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="movies.css">
-    <link rel="stylesheet" href="reviews.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../movies/movies.css">
+    <link rel="stylesheet" href="reviews/reviews.css">
 </head>
 <body>
 
 <header class="navbar">
     <nav class="navbar__inner">
-        <a class="navbar__brand" href="index.html">Detention <span>Reel</span></a>
+        <a class="navbar__brand" href="../index.html">Review<span>book</span></a>
 
         <input type="checkbox" id="nav-toggle" class="navbar__toggle">
         <label for="nav-toggle" class="navbar__burger">&#9776;</label>
 
         <ul class="navbar__links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="movies.html">Movies</a></li>
-            <li><a href="submit-review.html">Write a review</a></li>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../movies/movies.html">Movies</a></li>
+            <li><a href="../reviews/submit-review.html">Write a review</a></li>
             <li><a href="my-reviews.html" aria-current="page">My reviews</a></li>
-            <li><a class="btn btn--small btn--light" href="index.html">Log out</a></li>
+            <li><a class="btn btn--small btn--light" href="../index.html">Log out</a></li>
         </ul>
     </nav>
 </header>
@@ -31,11 +31,11 @@
 <main>
     <section class="page-header">
         <div class="container">
-            <p class="breadcrumb"><a href="movies.html">Movies</a> / My reviews</p>
+            <p class="breadcrumb"><a href="../movies/movies.html">Movies</a> / My reviews</p>
             <span class="tag tag--sand">Your shelf</span>
             <h1>My reviews</h1>
             <p class="lead">Every review you have submitted, with its current status. Sample reviews are shown below.</p>
-            <a class="btn" href="submit-review.html">Write another review</a>
+            <a class="btn" href="../reviews/submit-review.html">Write another review</a>
         </div>
     </section>
 
@@ -100,32 +100,44 @@
     </section>
 </main>
 
+<!--nafs el footer f kol pagesss-->
 <footer class="footer">
-    <div class="container">
-        <div class="footer__grid">
-            <div>
-                <p class="footer__brand">Detention Reel</p>
-                <p>Reviews of cult teen and coming-of-age films, written by the people who watched them on repeat.</p>
+        <div class="container">
+
+            <div class="footer__grid">
+
+                <div>
+                    <p class="footer__brand">review book</p>
+                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
+                </div>
+
+                <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../movies/movies.html">All movies</a></li>
+                        <li><a href="../movies/search-results.html">Search</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="../auth/login.html">Log in</a></li>
+                        <li><a href="../auth/signup.html">Sign up</a></li>
+                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
+                    </ul>
+                </div>
+
             </div>
-            <div>
-                <h3>Explore</h3>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="movies.html">All movies</a></li>
-                    <li><a href="search-results.html">Search</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3>Account</h3>
-                <ul>
-                    <li><a href="login.html">Log in</a></li>
-                    <li><a href="signup.html">Sign up</a></li>
-                    <li><a href="my-reviews.html">My reviews</a></li>
-                </ul>
-            </div>
+
+            <p class="footer__bottom">
+                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
+            </p>
+
         </div>
-        <p class="footer__bottom">&copy; 2026 Detention Reel - a student group project. Film titles belong to their respective owners.</p>
-    </div>
-</footer>
+    </footer>
+
+
 </body>
 </html>

@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Movie details - Detention Reel</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="movies.css">
+  <title>Movie details - Review Book</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../movies/movies.css">
 </head>
 <body>
   <!-- navbar -->
   <header class="navbar">
     <nav class="navbar__inner">
-      <a class="navbar__brand" href="index.html">Detention <span>Reel</span></a>
+      <a class="navbar__brand" href="../index.html">Review<span>book</span></a>
 
       <input type="checkbox" id="nav-toggle" class="navbar__toggle">
       <label for="nav-toggle" class="navbar__burger">&#9776;</label>
 
       <ul class="navbar__links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="movies.html">Movies</a></li>
-        <li><a href="login.html">Log in</a></li>
-        <li><a class="btn btn--small" href="signup.html">Sign up</a></li>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../movies/movies.html">Movies</a></li>
+        <li><a href="../auth/login.html">Log in</a></li>
+        <li><a class="btn btn--small" href="../auth/signup.html">Sign up</a></li>
       </ul>
     </nav>
   </header>
@@ -29,8 +29,8 @@
     <!-- Header banner -->
     <section class="page-header">
       <div class="container">
-        <p class="breadcrumb"><a href="movies.html">Movies</a> / Movie details</p>
-        <h1>Movie details</h1>
+        <p class="breadcrumb"><a href="../movies/movies.html">Movies</a> / Movie details</p>
+        <h2>Movie details</h2>
         <p class="lead">Select a film to jump to its information and reviews.</p>
         <div class="movie-nav">
           <span>Jump to:</span>
@@ -46,7 +46,7 @@
       <!-- Movie 1: The Breakfast Club -->
       <section class="movie-detail-card" id="film-breakfast-club">
         <div class="movie-detail__poster">
-          <img src="assets/The breakfast club.jpg" alt="Poster for The Breakfast Club">
+          <img src="../assets/The breakfast club.jpg" alt="Poster for The Breakfast Club">
         </div>
         <div class="movie-detail__content">
           <div>
@@ -64,7 +64,7 @@
 
           <div class="movie-summary">
             <h3>What's the story?</h3>
-            <p>Five high-school students from different social circles spend a Saturday in detention together. As the day unfolds, they discover that the labels placed on them do not tell their whole stories.</p>
+            <p>Five high-school students from different social circles spend a Saturday in Reviewtogether. As the day unfolds, they discover that the labels placed on them do not tell their whole stories.</p>
           </div>
 
           <div class="movie-review">
@@ -74,8 +74,8 @@
           </div>
 
           <div class="movie-actions">
-            <a href="login.html" class="btn">Log in to review</a>
-            <a href="movies.html" class="btn btn--light">Back to all movies</a>
+            <a href="../auth/login.html" class="btn">Log in to review</a>
+            <a href="../movies/movies.html" class="btn btn--light">Back to all movies</a>
           </div>
         </div>
       </section>
@@ -83,7 +83,7 @@
       <!-- Movie 2: 10 Things I Hate About You -->
       <section class="movie-detail-card" id="film-ten-things">
         <div class="movie-detail__poster">
-          <img src="assets/10 things i hate about you.jpg" alt="Poster for 10 Things I Hate About You">
+          <img src="../assets/10 things i hate about you.jpg" alt="Poster for 10 Things I Hate About You">
         </div>
         <div class="movie-detail__content">
           <div>
@@ -111,8 +111,8 @@
           </div>
 
           <div class="movie-actions">
-            <a href="login.html" class="btn">Log in to review</a>
-            <a href="movies.html" class="btn btn--light">Back to all movies</a>
+            <a href="../auth/login.html" class="btn">Log in to review</a>
+            <a href="../movies/movies.html" class="btn btn--light">Back to all movies</a>
           </div>
         </div>
       </section>
@@ -120,7 +120,7 @@
       <!-- Movie 3: The Princess Diaries -->
       <section class="movie-detail-card" id="film-princess-diaries">
         <div class="movie-detail__poster">
-          <img src="assets/The Princess Diaries.jpg" alt="Poster for The Princess Diaries">
+          <img src="../assets/The Princess Diaries.jpg" alt="Poster for The Princess Diaries">
         </div>
         <div class="movie-detail__content">
           <div>
@@ -148,8 +148,8 @@
           </div>
 
           <div class="movie-actions">
-            <a href="login.html" class="btn">Log in to review</a>
-            <a href="movies.html" class="btn btn--light">Back to all movies</a>
+            <a href="../auth/login.html" class="btn">Log in to review</a>
+            <a href="../movies/movies.html" class="btn btn--light">Back to all movies</a>
           </div>
         </div>
       </section>
@@ -157,7 +157,7 @@
       <!-- Movie 4: Tune in for Love -->
       <section class="movie-detail-card" id="film-tune-in">
         <div class="movie-detail__poster">
-          <img src="assets/Tune In For Love.jpg" alt="Poster for Tune in for Love">
+          <img src="../assets/Tune In For Love.jpg" alt="Poster for Tune in for Love">
         </div>
         <div class="movie-detail__content">
           <div>
@@ -185,41 +185,52 @@
           </div>
 
           <div class="movie-actions">
-            <a href="login.html" class="btn">Log in to review</a>
-            <a href="movies.html" class="btn btn--light">Back to all movies</a>
+            <a href="../auth/login.html" class="btn">Log in to review</a>
+            <a href="../movies/movies.html" class="btn btn--light">Back to all movies</a>
           </div>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div>
-          <p class="footer__brand">Detention Reel</p>
-          <p>Reviews of cult teen and coming-of-age films, written by the people who watched them on repeat.</p>
+  <!--nafs el footer f kol pagesss-->
+<footer class="footer">
+        <div class="container">
+
+            <div class="footer__grid">
+
+                <div>
+                    <p class="footer__brand">review book</p>
+                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
+                </div>
+
+                <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../movies/movies.html">All movies</a></li>
+                        <li><a href="../movies/search-results.html">Search</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="../auth/login.html">Log in</a></li>
+                        <li><a href="../auth/signup.html">Sign up</a></li>
+                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <p class="footer__bottom">
+                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
+            </p>
+
         </div>
-        <div>
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="movies.html">All movies</a></li>
-            <li><a href="search-results.html">Search</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Account</h3>
-          <ul>
-            <li><a href="login.html">Log in</a></li>
-            <li><a href="signup.html">Sign up</a></li>
-            <li><a href="my-reviews.html">My reviews</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer__bottom">&copy; 2026 Detention Reel &mdash; a student group project. Film titles belong to their respective owners.</p>
-    </div>
-  </footer>
+    </footer>
+
+
 </body>
 </html>

@@ -1,34 +1,68 @@
 
-/* Page header / subhero banner */
-.page-header {
-  background: var(--mint);
-  padding: 3rem 0 2.5rem;
-  border-bottom: 3px solid var(--navy);
-  margin-bottom: 2rem;
+/* =========================================
+   MOVIES PAGE - HERO BANNER
+========================================= */
+
+.hero {
+  position: relative;
+  min-height: 65vh;
+  display: grid;
+  align-content: center;
+  padding: 4rem 0;
+  color: #fff;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(47, 47, 69, 0.9) 20%,
+      rgba(47, 47, 69, 0.4) 100%
+    ),
+    url("../assets/10 things i hate about you.jpg") center / cover no-repeat,
+    var(--navy);
+}
+
+.hero h1 {
+  color: #fff;
+  margin-bottom: 1.2rem;
+}
+
+.hero .lead {
+  color: #fff;
+  max-width: 55ch;
+  margin-bottom: 1.5rem;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .breadcrumb {
-  font-weight: 600;
   font-size: 0.95rem;
-  margin-bottom: 0.5rem;
+  font-weight: 600;
+  margin-bottom: 0.7rem;
 }
 
 .breadcrumb a {
   color: var(--navy);
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .breadcrumb a:hover {
   color: var(--red);
+  text-decoration: underline;
 }
 
-/* Search box */
+
+
 .search-box {
   background: #fff;
   border: 3px solid var(--navy);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 2rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .search-box h2 {
@@ -49,11 +83,16 @@
   flex-wrap: wrap;
 }
 
-/* Movie cards grid */
+
+
 .movie-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 230px), 1fr)
+    );
+    gap: 2rem;
+    align-items: stretch;
 }
 
 .movie-card {
@@ -64,27 +103,35 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 6px 6px 0 var(--navy);
 }
 
 .movie-card img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  border-bottom: 3px solid var(--navy);
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    height: auto;
+    object-fit: cover;
 }
 
 .movie-card__body {
-  padding: 1.2rem;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
   flex: 1;
 }
 
 .movie-card__body h3 {
   color: var(--red);
-  font-size: 1.3rem;
-  margin-top: 0.3rem;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  margin-top: 0.2rem;
 }
 
 .movie-card__meta {
@@ -93,12 +140,16 @@
   font-size: 0.9rem;
 }
 
+.movie-card__body p {
+  font-size: 0.95rem;
+}
+
 .movie-card__body .btn {
   margin-top: auto;
   align-self: flex-start;
 }
 
-/* Movie details page */
+
 .movie-nav {
   display: flex;
   align-items: center;
@@ -112,6 +163,8 @@
   font-family: var(--font-display);
 }
 
+
+
 .movie-detail-card {
   background: #fff;
   border: 3px solid var(--navy);
@@ -120,9 +173,9 @@
   padding: 2rem;
   margin-bottom: 2.5rem;
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 280px minmax(0, 1fr);
   gap: 2rem;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 100px;
 }
 
 .movie-detail-card:target {
@@ -131,6 +184,7 @@
 }
 
 .movie-detail__poster img {
+  display: block;
   width: 100%;
   border: 3px solid var(--navy);
   border-radius: var(--radius);
@@ -140,11 +194,14 @@
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
+  min-width: 0;
 }
 
 .movie-detail__content h2 {
   font-size: 2.2rem;
 }
+
+
 
 .movie-facts {
   background: var(--cream);
@@ -153,13 +210,15 @@
   padding: 1rem;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0.6rem;
+  gap: 0.8rem;
 }
 
 .movie-facts p {
   margin: 0;
   font-size: 0.95rem;
 }
+
+
 
 .movie-review {
   background: var(--mint);
@@ -181,6 +240,8 @@
   font-size: 0.9rem;
 }
 
+
+
 .movie-actions {
   display: flex;
   gap: 1rem;
@@ -188,12 +249,13 @@
   margin-top: 0.5rem;
 }
 
-/* Movie CTA section */
+
+
 .movie-cta {
   background: var(--red);
   color: #fff;
   text-align: center;
-  padding: 3rem 1rem;
+  padding: 3.5rem 1.5rem;
 }
 
 .movie-cta h2 {
@@ -202,27 +264,98 @@
 }
 
 .movie-cta .lead {
-  margin: 0 auto 1.5rem;
   color: #fff;
+  margin: 0 auto 1.5rem;
 }
 
-/* Responsive layouts */
+
+
 @media (max-width: 992px) {
   .movie-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .movie-detail-card {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 1.5rem;
   }
 }
 
+
+
 @media (max-width: 768px) {
-  .movie-grid {
-    grid-template-columns: 1fr;
+  .hero {
+    min-height: 55vh;
+    padding: 3rem 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 9vw, 4rem);
+  }
+
+  .search-box {
+    padding: 1.3rem;
   }
 
   .movie-detail-card {
     grid-template-columns: 1fr;
+    padding: 1.3rem;
   }
 
   .movie-detail__poster {
     max-width: 280px;
+  }
+
+  .movie-detail__content h2 {
+    font-size: 1.8rem;
+  }
+}
+
+
+
+@media (max-width: 480px) {
+  .movie-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .movie-card img {
+    height: 260px;
+  }
+
+  .search-box {
+    padding: 1rem;
+  }
+
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-actions,
+  .movie-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-actions .btn,
+  .movie-actions .btn {
+    text-align: center;
+  }
+
+  .movie-cta {
+    padding: 2.5rem 1rem;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-card,
+  .breadcrumb a {
+    transition: none;
+  }
+
+  .movie-card:hover {
+    transform: none;
   }
 }

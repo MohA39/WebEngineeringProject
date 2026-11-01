@@ -1,4 +1,5 @@
 :root {
+    --maxw: 1100px;
   /*color palette*/
   --cream:      #F7F5EE;  /* page background (the slide paper) */
   --red:        #A9202F;  /* headings, primary buttons */
@@ -8,7 +9,7 @@
   --sand:       #EBC98A;  /*highlights,starburst */
   --brown:      #6B4A2B;  /*whatever aagbak*/
   --mint:       #D5EFE0;  /* light section background */
-  --pink:       #E8A9C0;  /* the "princess" tag */
+  --pink:       #E8A9C0;  /* tag*/
   --navy:       #2F2F45;  /* body text, footer */
 
   /* Fonts*/
@@ -75,7 +76,7 @@ h3 { font-size: 1.4rem; }
   cursor: pointer;
   transition: transform .15s, box-shadow .15s, background .15s;
 }
-.btn:hover { background: var(--red-dark); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--navy); }
+.btn:hover { background: var(--reddark); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--navy); }
 .btn--light { background: var(--cream); color: var(--navy); }
 .btn--light:hover { background: var(--sand); }
 .btn--small { padding: .45rem 1rem; font-size: .9rem; box-shadow: 3px 3px 0 var(--navy); }
@@ -157,66 +158,3 @@ input, select, textarea {
 .footer__brand { font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; text-transform: uppercase; color: var(--cream); }
 .footer__bottom { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(247,245,238,.25); font-size: .9rem; opacity: .8; }
 
-/*index.html*/
-/*hero*/
-.hero {
-  position: relative;
-  min-height: 78vh;
-  display: grid; align-content: center;
-  padding: 4rem 0;
-  color: #fff;
-  background:
-  linear-gradient(90deg, rgba(47,47,69,.88) 25%, rgba(47,47,69,.35)),
-  url("assets/10 things i hate about you.jpg") center / cover no-repeat,
-  var(--navy);
-}
-.hero h1 { color: #fff; margin-bottom: 1.2rem; }
-.hero .lead { margin-bottom: 1.5rem; }
-.hero__credit { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; margin-bottom: 2rem; }
-.hero__credit b { color: var(--sky); }
-.hero__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-/* Five types */
-.types { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 300px)); }
-.type {
-  display: grid; gap: .6rem; align-content: start;
-  padding: 1rem; text-decoration: none; color: var(--navy);
-  background: #fff; border: 3px solid var(--navy); border-radius: var(--radius);
-  transition: transform .15s;
-}
-.type:hover { transform: translateY(-4px); }
-.type p { font-size: .95rem; }
-/* paper note */
-.logline { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: center; }
-.note {
-  position: relative; background: #fff; padding: 3rem 1.8rem 2rem;
-  border: 2px solid #d8d3c4; transform: rotate(-2deg); box-shadow: 6px 6px 0 rgba(47,47,69,.15);
-  background-image: repeating-linear-gradient(transparent 0 31px, #cfe0f3 31px 32px);
-  font-size: 1.3rem; font-weight: 600; line-height: 32px;
-}
-.note::before {          
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 18px;
-  background: radial-gradient(circle at 10px 9px, var(--cream) 4px, transparent 5px) 0 0 / 22px 18px repeat-x, #ece8da;}
-.note cite { display: block; margin-top: 1rem; font-size: 1rem; font-style: normal; color: var(--red); }
-.star { position: absolute; top: -18px; right: -10px; font-size: 2.4rem; color: var(--red); transform: rotate(12deg); }
-
-/* Color swatch strip */
-.swatches { display: flex; height: 22px; }
-.swatches span { flex: 1; }
-
-/* CTA starburst */
-.cta { text-align: center; position: relative; }
-.cta h2 { margin-bottom: 1rem; }
-.cta .lead { margin: 0 auto 1.5rem; }
-.burst { display: inline-block; background: var(--sand); color: var(--navy); font-family: var(--font-display); font-weight: 900; text-transform: uppercase; padding: .4rem 1.2rem; clip-path: polygon(50% 0, 62% 18%, 85% 10%, 82% 34%, 100% 50%, 82% 66%, 85% 90%, 62% 82%, 50% 100%, 38% 82%, 15% 90%, 18% 66%, 0 50%, 18% 34%, 15% 10%, 38% 18%); padding: 1.4rem 2.4rem; margin-bottom: 1rem; }
-
-/*responsiive*/
-@media (max-width: 760px) {
-  .navbar__burger { display: block; }
-  .navbar__links { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding-bottom: .8rem; }
-  .navbar__toggle:checked ~ .navbar__links { display: flex; }
-  .logline, .footer__grid { grid-template-columns: 1fr; }
-  .note { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
-}

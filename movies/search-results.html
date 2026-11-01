@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Movies - Detention Reel</title>
+  <title>Search results - Review book</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="movies.css">
 </head>
@@ -11,7 +11,7 @@
   <!-- navbar -->
   <header class="navbar">
     <nav class="navbar__inner">
-      <a class="navbar__brand" href="index.html">Detention <span>Reel</span></a>
+      <a class="navbar__brand" href="index.html">Review<span>book</span></a>
 
       <input type="checkbox" id="nav-toggle" class="navbar__toggle">
       <label for="nav-toggle" class="navbar__burger">&#9776;</label>
@@ -26,31 +26,18 @@
   </header>
 
   <main>
-    <!-- Hero section -->
-    <section class="hero">
+    <!-- Header banner -->
+    <section class="page-header">
       <div class="container">
-        <p class="tag tag--sand">Your movie diary starts here</p>
-        <h1>Stories worth<br>rewatching</h1>
-        <p class="lead">Find your next favourite film, revisit the classics, and explore the stories everyone's talking about.</p>
-        <div class="hero__actions">
-          <a class="btn" href="#movie-list">Browse movies</a>
-          <a class="btn btn--light" href="#movie-search">Search movies</a>
-        </div>
+        <p class="breadcrumb"><a href="movies.html">Movies</a> / Search results</p>
+        <span class="tag tag--sand">The search shelf</span>
+        <h1>Search results</h1>
+        <p class="lead">Looking for something specific? Refine your search using the filters below.</p>
       </div>
     </section>
 
-    <!-- Color swatches -->
-    <div class="swatches">
-      <span style="background:var(--sand)"></span>
-      <span style="background:var(--blue)"></span>
-      <span style="background:var(--brown)"></span>
-      <span style="background:var(--mint)"></span>
-      <span style="background:var(--red)"></span>
-      <span style="background:var(--navy)"></span>
-    </div>
-
     <!-- Search section -->
-    <section class="section" id="movie-search">
+    <section class="section">
       <div class="container">
         <div class="search-box">
           <div class="section-head">
@@ -58,7 +45,7 @@
               <span class="tag tag--sand">The movie finder</span>
               <h2>Search the collection</h2>
             </div>
-            <p class="lead">Find movies by title, ID, genre, year, or director.</p>
+            <p class="lead">Know what you're looking for? Find it by title, ID, genre, year, or director.</p>
           </div>
 
           <form action="search-results.html" method="get">
@@ -96,20 +83,21 @@
 
             <div class="search-actions">
               <button type="submit" class="btn">Find movies</button>
-              <a href="movies.html#movie-list" class="btn btn--light">Show all movies</a>
+              <a href="movies.html#movie-list" class="btn btn--light">Browse all instead</a>
             </div>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- All movies list -->
-    <section class="section section--mint" id="movie-list">
+    <!-- Results section -->
+    <section class="section section--mint">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>All movies</h2>
-            <p class="lead">Explore our featured selection. Click on any film to view details.</p>
+            <span class="tag tag--sand">Sample results</span>
+            <h2>Example matches</h2>
+            <p class="lead">Showing matches from the collection.</p>
           </div>
         </div>
 
@@ -117,7 +105,7 @@
           <!-- Film 1 -->
           <div class="movie-card">
             <a href="movie-details.html#film-breakfast-club">
-              <img src="assets/The breakfast club.jpg" alt="Poster for The Breakfast Club">
+              <img src="../assets/The breakfast club.jpg" alt="Poster for The Breakfast Club">
             </a>
             <div class="movie-card__body">
               <span class="tag tag--sky">The classic</span>
@@ -132,7 +120,7 @@
           <!-- Film 2 -->
           <div class="movie-card">
             <a href="movie-details.html#film-ten-things">
-              <img src="assets/10 things i hate about you.jpg" alt="Poster for 10 Things I Hate About You">
+              <img src="../assets/10 things i hate about you.jpg" alt="Poster for 10 Things I Hate About You">
             </a>
             <div class="movie-card__body">
               <span class="tag tag--pink">Fan favorite</span>
@@ -147,7 +135,7 @@
           <!-- Film 3 -->
           <div class="movie-card">
             <a href="movie-details.html#film-princess-diaries">
-              <img src="assets/The Princess Diaries.jpg" alt="Poster for The Princess Diaries">
+              <img src="../assets/The Princess Diaries.jpg" alt="Poster for The Princess Diaries">
             </a>
             <div class="movie-card__body">
               <span class="tag tag--sand">Comfort watch</span>
@@ -162,7 +150,7 @@
           <!-- Film 4 -->
           <div class="movie-card">
             <a href="movie-details.html#film-tune-in">
-              <img src="assets/Tune In For Love.jpg" alt="Poster for Tune in for Love">
+              <img src="../assets/Tune In For Love.jpg" alt="Poster for Tune in for Love">
             </a>
             <div class="movie-card__body">
               <span class="tag tag--mint">Romance</span>
@@ -174,46 +162,52 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Bottom CTA -->
-    <section class="movie-cta">
-      <div class="container">
-        <h2>Watch it. Feel it. Talk about it.</h2>
-        <p class="lead">Join our community to share your thoughts and read reviews from other film lovers.</p>
-        <a class="btn btn--light" href="signup.html">Join the club</a>
+        <div style="margin-top: 2rem;">
+          <a href="movies.html#movie-list" class="btn btn--light">Back to all movies</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div>
-          <p class="footer__brand">Detention Reel</p>
-          <p>Reviews of cult teen and coming-of-age films, written by the people who watched them on repeat.</p>
+  <!--nafs el footer f kol pagesss-->
+<footer class="footer">
+        <div class="container">
+
+            <div class="footer__grid">
+
+                <div>
+                    <p class="footer__brand">review book</p>
+                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
+                </div>
+
+                <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movies/movies.html">All movies</a></li>
+                        <li><a href="movies/search-results.html">Search</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="../auth/login.html">Log in</a></li>
+                        <li><a href="../auth/signup.html">Sign up</a></li>
+                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <p class="footer__bottom">
+                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
+            </p>
+
         </div>
-        <div>
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="movies.html">All movies</a></li>
-            <li><a href="search-results.html">Search</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Account</h3>
-          <ul>
-            <li><a href="login.html">Log in</a></li>
-            <li><a href="signup.html">Sign up</a></li>
-            <li><a href="my-reviews.html">My reviews</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer__bottom">&copy; 2026 Detention Reel &mdash; a student group project. Film titles belong to their respective owners.</p>
-    </div>
-  </footer>
+    </footer>
+
+
 </body>
 </html>
