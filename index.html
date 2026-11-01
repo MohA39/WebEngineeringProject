@@ -16,21 +16,22 @@
 
 <body>
 
-    <header class="navbar">
-        <nav class="navbar__inner">
-            <a class="navbar__brand" href="index.html">review book</a>
+  <!-- navbar -->
+  <header class="navbar">
+    <nav class="navbar__inner">
+      <a class="navbar__brand" href="../index.html">Review <span>Book</span></a>
 
-            <input type="checkbox" id="nav-toggle" class="navbar__toggle">
-            <label for="nav-toggle" class="navbar__burger">&#9776;</label>
+      <input type="checkbox" id="nav-toggle" class="navbar__toggle">
+      <label for="nav-toggle" class="navbar__burger">&#9776;</label>
 
-            <ul class="navbar__links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="movies/movies.html">Movies</a></li>
-                <li><a href="auth/login.html">Log in</a></li>
-                <li><a class="btn btn--small" href="auth/signup.html">Sign up</a></li>
-            </ul>
-        </nav>
-    </header>
+      <ul class="navbar__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies/movies.html">Movies</a></li>
+        <li><a href="login.html">Log in</a></li>
+        <li><a class="btn btn--small" href="auth/signup.html">Sign up</a></li>
+      </ul>
+    </nav>
+  </header>
 
     <main>
 
@@ -186,7 +187,7 @@
 
     </main>
 
-    <footer class="footer">
+<footer class="footer">
         <div class="container">
 
             <div class="footer__grid">
@@ -208,16 +209,27 @@
                 <div>
                     <h3>Account</h3>
                     <ul>
-                        <li><a href="../auth/login.html">Log in</a></li>
-                        <li><a href="../auth/signup.html">Sign up</a></li>
-                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
+                        <li><a href="auth/login.html">Log in</a></li>
+                        <li><a href="auth/signup.html">Sign up</a></li>
+                        <li><a href="reviews/my-reviews.html">My reviews</a></li>
                     </ul>
                 </div>
 
+		<div>
+                    <h3>Admin</h3>
+                    <ul>
+                        <li><a href="reviews/admin-reviews.html">Admin reviews</a></li>
+                        <li><a href="movies/manage-movies.html">Manage movies</a></li>
+                        <li><a href="movies/add-movie.html">Add movie</a></li>
+                        <li><a href="movies/edit-movie.html">Edit movie</a></li>
+                        <li><a href="movies/delete-movie.html">Delete movie</a></li>
+
+                    </ul>
+                </div>
             </div>
 
             <p class="footer__bottom">
-                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
+                © 2026 review book — a student group project. Film titles belong to their respective owners. &gt;_&lt;
             </p>
 
         </div>
@@ -225,3 +237,7 @@
 
 </body>
 </html>
+
+
+
+
