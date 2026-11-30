@@ -12,26 +12,17 @@
     <link rel="stylesheet" href="home.css">
         <link rel="stylesheet" href="style.css">
 
+    <script src="js/storage.js" defer></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/navbar.js" defer></script>
+    <script src="js/footer.js" defer></script>
 </head>
 
 <body>
 
   <!-- navbar -->
-  <header class="navbar">
-    <nav class="navbar__inner">
-      <a class="navbar__brand" href="index.html">Review <span>Book</span></a>
-
-      <input type="checkbox" id="nav-toggle" class="navbar__toggle">
-      <label for="nav-toggle" class="navbar__burger">&#9776;</label>
-
-      <ul class="navbar__links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="movies/movies.html">Movies</a></li>
-        <li><a href="auth/login.html">Log in</a></li>
-        <li><a class="btn btn--small" href="auth/signup.html">Sign up</a></li>
-      </ul>
-    </nav>
-  </header>
+  <header class="navbar" id="site-navbar"></header>
 
     <main>
 
@@ -187,53 +178,7 @@
 
     </main>
 
-<footer class="footer">
-        <div class="container">
-
-            <div class="footer__grid">
-
-                <div>
-                    <p class="footer__brand">review book</p>
-                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
-                </div>
-
-                <div>
-                    <h3>Explore</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="movies/movies.html">All movies</a></li>
-                        <li><a href="movies/search-results.html">Search</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Account</h3>
-                    <ul>
-                        <li><a href="auth/login.html">Log in</a></li>
-                        <li><a href="auth/signup.html">Sign up</a></li>
-                        <li><a href="reviews/my-reviews.html">My reviews</a></li>
-                    </ul>
-                </div>
-
-		<div>
-                    <h3>Admin</h3>
-                    <ul>
-                        <li><a href="reviews/admin-reviews.html">Admin reviews</a></li>
-                        <li><a href="movies/manage-movies.html">Manage movies</a></li>
-                        <li><a href="movies/add-movie.html">Add movie</a></li>
-                        <li><a href="movies/edit-movie.html">Edit movie</a></li>
-                        <li><a href="movies/delete-movie.html">Delete movie</a></li>
-
-                    </ul>
-                </div>
-            </div>
-
-            <p class="footer__bottom">
-                © 2026 review book — a student group project. Film titles belong to their respective owners. &gt;_&lt;
-            </p>
-
-        </div>
-    </footer>
+<footer class="footer" id="site-footer"></footer>
 
 </body>
 </html>

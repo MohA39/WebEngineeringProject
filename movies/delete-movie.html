@@ -1,112 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-guard="admin">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Delete movie - Review Book</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../movies/movies.css">
-    <link rel="stylesheet" href="../admin/admin.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete movie - Review Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="movies.css">
+  <link rel="stylesheet" href="../admin/admin.css">
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/navbar.js" defer></script>
+  <script src="../js/footer.js" defer></script>
+  <script src="../js/movies-service.js" defer></script>
+  <script src="../js/pages/delete-movie.js" defer></script>
 </head>
+
 <body>
+  <header class="navbar" id="site-navbar"></header>
 
-<header class="navbar">
-    <nav class="navbar__inner">
-        <a class="navbar__brand" href="../index.html">Review<span>book</span>
-            <small class="navbar__badge">Admin</small></a>
-
-        <input type="checkbox" id="nav-toggle" class="navbar__toggle">
-        <label for="nav-toggle" class="navbar__burger">&#9776;</label>
-
-        <ul class="navbar__links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../movies/movies.html">Movies</a></li>
-            <li><a href="../movies/manage-movies.html">Manage movies</a></li>
-            <li><a href="../movies/add-movie.html">Add movie</a></li>
-            <li><a href="../reviews/admin-reviews.html">Review queue</a></li>
-            <li><a class="btn btn--small btn--light" href="../index.html">Log out</a></li>
-        </ul>
-    </nav>
-</header>
-
-<main>
+  <main>
     <section class="page-header">
-        <div class="container">
-            <p class="breadcrumb"><a href="../movies/manage-movies.html">Manage movies</a> / Delete movie</p>
-            <span class="tag tag--sand">Admin only</span>
-            <h1>Delete movie</h1>
-            <p class="lead">Please confirm that you want to remove this film from the collection.</p>
-        </div>
+      <div class="container">
+        <p class="breadcrumb"><a href="manage-movies.html">Manage movies</a> / Delete movie</p>
+        <span class="tag tag--sand">Admin only</span>
+        <h1>Delete movie</h1>
+        <p class="lead">Please confirm that you want to remove this film from the collection.</p>
+      </div>
     </section>
 
     <section class="section">
-        <div class="container">
-            <div class="confirm-box" role="alert">
-                <p class="confirm-box__warning">&#9888; Warning: this action is permanent</p>
-                <h2>Delete &ldquo;The Breakfast Club&rdquo;?</h2>
-                <p>This will permanently remove the movie and cannot be undone. Make sure this is the right film before you continue.</p>
+      <div class="container">
+        <p id="form-message" class="form-message" role="alert" hidden></p>
 
-                <div class="confirm-facts">
-                    <p><strong>Movie ID:</strong> 101</p>
-                    <p><strong>Title:</strong> The Breakfast Club</p>
-                    <p><strong>Genre:</strong> Comedy</p>
-                    <p><strong>Release year:</strong> 1985</p>
-                    <p><strong>Director:</strong> John Hughes</p>
-                </div>
+        <div class="confirm-box" id="confirm-box" role="alert">
+          <p class="confirm-box__warning">&#9888; Warning: this action is permanent</p>
+          <h2 id="confirm-title">Delete this movie?</h2>
+          <p id="confirm-text"></p>
 
-                <form action="#" method="post">
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn--danger">Yes, delete this movie</button>
-                        <a href="manage-movies.html" class="btn btn--light">Cancel</a>
-                    </div>
-                </form>
-            </div>
+          <div class="confirm-facts" id="confirm-facts"></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--danger" id="confirm-delete">Yes, delete this movie</button>
+            <a href="manage-movies.html" class="btn btn--light">Cancel</a>
+          </div>
         </div>
+      </div>
     </section>
-</main>
+  </main>
 
-<!--nafs el footer f kol pagesss-->
-<footer class="footer">
-        <div class="container">
-
-            <div class="footer__grid">
-
-                <div>
-                    <p class="footer__brand">review book</p>
-                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
-                </div>
-
-                <div>
-                    <h3>Explore</h3>
-                    <ul>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="../movies/movies.html">All movies</a></li>
-                        <li><a href="../movies/search-results.html">Search</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Account</h3>
-                    <ul>
-                        <li><a href="../auth/login.html">Log in</a></li>
-                        <li><a href="../auth/signup.html">Sign up</a></li>
-                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <p class="footer__bottom">
-                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
-            </p>
-
-        </div>
-    </footer>
-
-
+  <footer class="footer" id="site-footer"></footer>
 </body>
 </html>
-
-
-

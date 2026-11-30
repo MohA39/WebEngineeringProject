@@ -1,162 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-guard="admin">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Manage movies - Review Book</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="movies.css">
-    <link rel="stylesheet" href="../admin/admin.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage movies - Review Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="movies.css">
+  <link rel="stylesheet" href="../admin/admin.css">
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/navbar.js" defer></script>
+  <script src="../js/footer.js" defer></script>
+  <script src="../js/movies-service.js" defer></script>
+  <script src="../js/pages/manage-movies.js" defer></script>
 </head>
+
 <body>
+  <header class="navbar" id="site-navbar"></header>
 
-<header class="navbar">
-    <nav class="navbar__inner">
-        <a class="navbar__brand" href="../index.html">Review<span>book</span>
-            <small class="navbar__badge">Admin</small></a>
-
-        <input type="checkbox" id="nav-toggle" class="navbar__toggle">
-        <label for="nav-toggle" class="navbar__burger">&#9776;</label>
-
-        <ul class="navbar__links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="movies.html">Movies</a></li>
-            <li><a href="manage-movies.html">Manage movies</a></li>
-            <li><a href="add-movie.html">Add movie</a></li>
-            <li><a href="../reviews/admin-reviews.html">Review queue</a></li>
-            <li><a class="btn btn--small btn--light" href="../index.html">Log out</a></li>
-        </ul>
-    </nav>
-</header>
-
-<main>
+  <main>
     <section class="page-header">
-        <div class="container">
-            <p class="breadcrumb"><a href="../index.html">Home</a> / Manage movies</p>
-            <span class="tag tag--sand">Admin only</span>
-            <h1>Manage movies</h1>
-            <p class="lead">View, edit or delete the films in the collection.</p>
-            <a class="btn" href="add-movie.html">Add a new movie</a>
-        </div>
+      <div class="container">
+        <p class="breadcrumb"><a href="../index.html">Home</a> / Manage movies</p>
+        <span class="tag tag--sand">Admin only</span>
+        <h1>Manage movies</h1>
+        <p class="lead">View, edit or delete the films in the collection.</p>
+        <a class="btn" href="add-movie.html">Add a new movie</a>
+      </div>
     </section>
 
     <section class="section">
-        <div class="container">
-            <div class="table-wrap">
-                <table class="movie-table">
-                    <caption class="visually-hidden">List of movies</caption>
-                    <thead>
-                    <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Title</th>
-                        <th scope="col">Genre</th>
-                        <th scope="col">Year</th>
-                        <th scope="col">Director</th>
-                        <th scope="col">Actions</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td>101</td>
-                        <td>The Breakfast Club</td>
-                        <td>Comedy</td>
-                        <td>1985</td>
-                        <td>John Hughes</td>
-                        <td>
-                            <div class="table-actions">
-                                <a class="btn btn--small btn--light" href="edit-movie.html">Edit</a>
-                                <a class="btn btn--small btn--danger" href="delete-movie.html">Delete</a>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>102</td>
-                        <td>10 Things I Hate About You</td>
-                        <td>Romance</td>
-                        <td>1999</td>
-                        <td>Gil Junger</td>
-                        <td>
-                            <div class="table-actions">
-                                <a class="btn btn--small btn--light" href="edit-movie.html">Edit</a>
-                                <a class="btn btn--small btn--danger" href="delete-movie.html">Delete</a>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>103</td>
-                        <td>The Princess Diaries</td>
-                        <td>Family</td>
-                        <td>2001</td>
-                        <td>Garry Marshall</td>
-                        <td>
-                            <div class="table-actions">
-                                <a class="btn btn--small btn--light" href="edit-movie.html">Edit</a>
-                                <a class="btn btn--small btn--danger" href="delete-movie.html">Delete</a>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>104</td>
-                        <td>Tune in for Love</td>
-                        <td>Romance</td>
-                        <td>2019</td>
-                        <td>Jung Ji-woo</td>
-                        <td>
-                            <div class="table-actions">
-                                <a class="btn btn--small btn--light" href="edit-movie.html">Edit</a>
-                                <a class="btn btn--small btn--danger" href="delete-movie.html">Delete</a>
-                            </div>
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
+      <div class="container">
+        <p id="page-message" class="form-message" role="status" hidden></p>
+        <div class="table-wrap">
+          <table class="movie-table">
+            <caption class="visually-hidden">List of movies</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Title</th>
+                <th scope="col">Genre</th>
+                <th scope="col">Year</th>
+                <th scope="col">Director</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="movies-tbody"></tbody>
+          </table>
         </div>
+      </div>
     </section>
-</main>
 
-<!--nafs el footer f kol pagesss-->
-<footer class="footer">
-        <div class="container">
-
-            <div class="footer__grid">
-
-                <div>
-                    <p class="footer__brand">review book</p>
-                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
-                </div>
-
-                <div>
-                    <h3>Explore</h3>
-                    <ul>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="../movies/movies.html">All movies</a></li>
-                        <li><a href="../movies/search-results.html">Search</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Account</h3>
-                    <ul>
-                        <li><a href="../auth/login.html">Log in</a></li>
-                        <li><a href="../auth/signup.html">Sign up</a></li>
-                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <p class="footer__bottom">
-                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
-            </p>
-
+    <dialog id="delete-dialog" aria-labelledby="delete-dialog-title">
+      <div class="dialog__body">
+        <p class="confirm-box__warning">&#9888; Warning: this action is permanent</p>
+        <h2 id="delete-dialog-title">Delete this movie?</h2>
+        <p id="delete-dialog-text"></p>
+        <div class="form-actions">
+          <button type="button" class="btn btn--danger" id="delete-confirm">Yes, delete this movie</button>
+          <button type="button" class="btn btn--light" id="delete-cancel">Cancel</button>
         </div>
-    </footer>
+      </div>
+    </dialog>
+  </main>
 
-
+  <footer class="footer" id="site-footer"></footer>
 </body>
 </html>
-
-
-

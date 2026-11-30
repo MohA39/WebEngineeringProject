@@ -360,3 +360,42 @@
   }
 }
 
+
+
+/* ---- Phase 2: pieces drawn by JavaScript ---- */
+
+/* movies that have no poster image */
+.poster-placeholder {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--sand);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 5rem;
+}
+
+.movie-detail__poster .poster-placeholder {
+  border: 3px solid var(--navy);
+  border-radius: var(--radius);
+}
+
+.movie-card__rating {
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.movie-reviews {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.movie-reviews .movie-review {
+  margin: 0;
+}
+
+.review-form-mount:empty {
+  display: none;
+}
