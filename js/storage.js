@@ -201,5 +201,20 @@ const DB = (() => {
 
   seedIfNeeded();
 
+  // Person 2 extra feature: seed one Super Admin account once, without overwriting users.
+  // The signup form still offers only the two roles required by the assignment (user/admin).
+  function seedSuperAdminOnce() {
+    const flag = PREFIX + 'superAdminSeeded';
+    if (read('local', flag) === 'yes') return;
+    const already = getAll('users').some((u) => u.role === 'superAdmin');
+    if (already) { write('local', flag, 'yes'); return; }
+    const created = insert('users', {
+      username: 'superadmin', email: 'superadmin@reviewbook.com',
+      password: 'Super1234', role: 'superAdmin'
+    });
+    if (created) write('local', flag, 'yes');
+  }
+  seedSuperAdminOnce();
+
   return { getAll, getById, insert, update, remove, removeWhere, find, getSession, setSession, clearSession };
 })();

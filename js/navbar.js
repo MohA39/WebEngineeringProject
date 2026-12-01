@@ -23,6 +23,13 @@
       ['Write a review', 'reviews/submit-review.html'],
       ['My reviews', 'reviews/my-reviews.html']
     ],
+    superAdmin: [
+      ['Home', 'index.html'],
+      ['Manage users', 'admin/manage-users.html'],
+      ['Manage movies', 'movies/manage-movies.html'],
+      ['Add movie', 'movies/add-movie.html'],
+      ['Review queue', 'reviews/admin-reviews.html']
+    ],
     admin: [
       ['Home', 'index.html'],
       ['Manage movies', 'movies/manage-movies.html'],
@@ -54,7 +61,7 @@
 
   const brand = h('a', { class: 'navbar__brand', href: Utils.url('index.html') },
     'Review ', h('span', null, 'Book'),
-    key === 'user' || key === 'guest' ? null : h('small', { class: 'navbar__badge' }, 'Admin'));
+    key === 'user' || key === 'guest' ? null : h('small', { class: 'navbar__badge' }, key === 'superAdmin' ? 'Super Admin' : 'Admin'));
 
   header.appendChild(h('nav', { class: 'navbar__inner', 'aria-label': 'Main' },
     brand,

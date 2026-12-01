@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-guard="superAdmin">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage users - Review Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="super-admin.css">
+  <script src="../js/storage.js" defer></script><script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script><script src="../js/navbar.js" defer></script>
+  <script src="../js/footer.js" defer></script><script src="../js/pages/manage-users.js" defer></script>
+</head>
+<body>
+<header class="navbar" id="site-navbar"></header>
+<main><section class="section section--mint"><div class="container">
+  <span class="tag tag--sand">Super Admin only</span><h1>Manage users</h1>
+  <p class="lead">Change user/admin roles or delete an account and its reviews. You cannot modify your own account.</p>
+</div></section>
+<section class="section"><div class="container">
+  <p id="page-message" class="form-message" role="status" hidden></p>
+  <p id="user-count" class="lead"></p>
+  <div class="user-table-wrap"><table class="user-table"><thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Reviews</th><th>Actions</th></tr></thead><tbody id="users-tbody"></tbody></table></div>
+  <dialog id="delete-user-dialog" aria-labelledby="delete-user-title"><div class="dialog__body">
+    <h2 id="delete-user-title">Delete account?</h2><p id="delete-user-warning"></p>
+    <div class="user-actions"><button type="button" class="btn btn--light" id="cancel-user-delete">Cancel</button>
+    <button type="button" class="btn" id="confirm-user-delete">Delete account and reviews</button></div>
+  </div></dialog>
+</div></section></main>
+<footer class="footer" id="site-footer"></footer>
+</body>
+</html>

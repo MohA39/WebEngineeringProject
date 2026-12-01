@@ -16,8 +16,8 @@
 const Auth = (() => {
   'use strict';
 
-  const HOME_BY_ROLE = { user: 'movies/movies.html', admin: 'movies/manage-movies.html' };
-  const ALSO_COUNTS_AS = {};
+  const HOME_BY_ROLE = { user: 'movies/movies.html', admin: 'movies/manage-movies.html', superAdmin: 'admin/manage-users.html' };
+  const ALSO_COUNTS_AS = { superAdmin: ['admin'] };
   const LOGIN_PAGE = 'auth/login.html';
   const DENIED_PAGE = 'admin/access-denied.html';
   const ROLES = ['user', 'admin'];

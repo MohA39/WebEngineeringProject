@@ -1,89 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-guard="user">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Write a review - Review Book</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../movies/movies.css">
-    <link rel="stylesheet" href="reviews.css">
-    <script src="../js/storage.js" defer></script>
-    <script src="../js/utils.js" defer></script>
-    <script src="../js/auth.js" defer></script>
-    <script src="../js/navbar.js" defer></script>
-    <script src="../js/footer.js" defer></script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write a review - Review Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../movies/movies.css"><link rel="stylesheet" href="reviews.css">
+  <script src="../js/storage.js" defer></script><script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script><script src="../js/navbar.js" defer></script><script src="../js/footer.js" defer></script>
+  <script src="../js/reviews-service.js" defer></script>
+  <script src="../js/review-form-ui.js" defer></script><script src="../js/pages/submit-review.js" defer></script>
 </head>
-<body>
-
-<header class="navbar" id="site-navbar"></header>
-
-<main>
-    <section class="page-header">
-        <div class="container">
-            <p class="breadcrumb"><a href="../movies/movies.html">Movies</a> / Write a review</p>
-            <span class="tag tag--sand">Your turn</span>
-            <h1>Write a review</h1>
-            <p class="lead">Rate a film and tell the club what you thought. An admin checks every review before it goes live.</p>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <div class="form-panel">
-                <form action="#" method="post">
-
-                    <div class="form-row">
-                        <label for="movie">Movie</label>
-                        <select id="movie" name="movie_id" required>
-                            <option value="" selected d isabled>Choose a movie...</option>
-                            <option value="101">The Breakfast Club (1985)</option>
-                            <option value="102">10 Things I Hate About You (1999)</option>
-                            <option value="103">The Princess Diaries (2001)</option>
-                            <option value="104">Tune in for Love (2019)</option>
-                        </select>
-                    </div>
-
-                    <fieldset class="form-row rating-fieldset">
-                        <legend>Your rating (1 = poor, 5 = excellent)</legend>
-                        <div class="rating-options">
-                            <label class="rating-option">
-                                <input type="radio" name="rating" value="1" required> 1 <span>&#9733;</span>
-                            </label>
-                            <label class="rating-option">
-                                <input type="radio" name="rating" value="2"> 2 <span>&#9733;</span>
-                            </label>
-                            <label class="rating-option">
-                                <input type="radio" name="rating" value="3"> 3 <span>&#9733;</span>
-                            </label>
-                            <label class="rating-option">
-                                <input type="radio" name="rating" value="4"> 4 <span>&#9733;</span>
-                            </label>
-                            <label class="rating-option">
-                                <input type="radio" name="rating" value="5"> 5 <span>&#9733;</span>
-                            </label>
-                        </div>
-                    </fieldset>
-
-                    <div class="form-row">
-                        <label for="review-text">Your review</label>
-                        <textarea id="review-text" name="review_text" rows="7" minlength="20" maxlength="1000" placeholder="What did you think? Tell us about the characters, the story, the moments that stayed with you..." required></textarea>
-                        <p class="hint">Between 20 and 1000 characters.</p>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" class="btn">Submit review</button>
-                        <a href="my-reviews.html" class="btn btn--light">Cancel</a>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-</main>
-
-<footer class="footer" id="site-footer"></footer>
-</body>
-</html>
-
-
-
+<body><header class="navbar" id="site-navbar"></header>
+<main><section class="page-header"><div class="container"><p class="breadcrumb"><a href="../movies/movies.html">Movies</a> / Write a review</p>
+<h1>Write a review</h1>
+<p class="lead">Rate a film and tell the club what you thought. Reviews require admin approval.</p>
+</div></section><section class="section"><div class="container"><div class="form-panel" id="review-form-mount"></div></div></section></main><footer class="footer" id="site-footer"></footer></body></html>

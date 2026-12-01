@@ -21,7 +21,8 @@
     columns.push(column('Admin', [
       link('Manage movies', 'movies/manage-movies.html'),
       link('Add movie', 'movies/add-movie.html'),
-      link('Review queue', 'reviews/admin-reviews.html')
+      link('Review queue', 'reviews/admin-reviews.html'),
+      ...(user.role === 'superAdmin' ? [link('Manage users', 'admin/manage-users.html')] : [])
     ]));
   } else {
     columns.push(column('Explore', [
