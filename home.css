@@ -51,7 +51,7 @@
 }
 
 
-/* ---- Phase 2: pieces drawn by JavaScript ---- */
+/* ---- elements created by JavaScript ---- */
 .card__poster .poster-placeholder {
   width: 100%; aspect-ratio: 2 / 3; display: grid; place-items: center;
   background: var(--navy); color: var(--sand);

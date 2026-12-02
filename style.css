@@ -162,7 +162,7 @@ input, select, textarea {
 
 
 /* =========================================
-   PHASE 2 - shared pieces used by the JavaScript
+   Shared pieces used by the JavaScript
 ========================================= */
 
 /* hide a guarded page until auth.js has approved the visitor (see js/auth.js) */

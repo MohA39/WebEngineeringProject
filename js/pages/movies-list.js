@@ -1,6 +1,6 @@
 /*
- * Person 1 movie search + Person 2 category chips and pagination.
- * GET parameters combine; page size is six; page links keep all active filters.
+ * Movie list and search with genre chips and pagination.
+ * Filters come from the URL and combine; page size is six; page links keep the active filters.
  */
 (() => {
   'use strict';

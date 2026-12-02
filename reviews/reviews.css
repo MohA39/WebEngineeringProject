@@ -208,7 +208,7 @@ textarea:user-invalid {
     }
 }
 
-/* Person 2 - interactive Phase 2 review forms */
+/* review forms: inline rejection box, mounts, disabled buttons */
 .rejection-inline { background: #fff8ed; border: 2px solid var(--sand); padding: 1rem; margin-top: 1rem; border-radius: var(--radius); }
 .rejection-inline[hidden] { display: none; }
 .rejection-inline textarea { width: 100%; min-height: 85px; }

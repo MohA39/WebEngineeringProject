@@ -201,8 +201,8 @@ const DB = (() => {
 
   seedIfNeeded();
 
-  // Person 2 extra feature: seed one Super Admin account once, without overwriting users.
-  // The signup form still offers only the two roles required by the assignment (user/admin).
+  // Creates the single super admin account once. It can't be made through the sign-up form,
+  // which only offers the two roles in the assignment (user / admin).
   function seedSuperAdminOnce() {
     const flag = PREFIX + 'superAdminSeeded';
     if (read('local', flag) === 'yes') return;
