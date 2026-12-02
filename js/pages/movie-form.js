@@ -16,8 +16,14 @@
     genre: qs('#genre'),
     year: qs('#release-year'),
     director: qs('#director'),
-    description: qs('#description')
+    description: qs('#description'),
+    createdBy: qs('#created-by'),
+    poster: qs('#poster'),
+    removePoster: qs('#poster-remove')
   };
+  const posterPreview = qs('#poster-preview');
+  const removeRow = qs('#poster-remove-row');
+  const admin = Auth.currentUser();
 
   Movies.fillGenreSelect(f.genre);
   f.year.max = String(Movies.nextYear());
@@ -47,6 +53,33 @@
     banner.hidden = false;
   }
   const editingId = editing ? editing.id : null;
+  f.createdBy.value = editing ? Movies.creatorName(editing) : admin.username;
+
+  function showPreview(movie) {
+    Utils.clear(posterPreview);
+    posterPreview.appendChild(Movies.posterElement(movie));
+    posterPreview.hidden = false;
+  }
+  if (editing && editing.poster) {
+    showPreview(editing);
+    removeRow.hidden = false;
+  }
+  f.poster.addEventListener('change', () => {
+    const file = f.poster.files[0];
+    f.poster.setCustomValidity('');
+    if (!file) {
+      if (editing && editing.poster) showPreview(editing); else posterPreview.hidden = true;
+      return;
+    }
+    Movies.readPoster(file).then((dataUrl) => {
+      showPreview({ title: f.title.value || 'New movie', poster: dataUrl });
+      if (f.removePoster) f.removePoster.checked = false;
+    }).catch((error) => {
+      f.poster.setCustomValidity(error.message);
+      f.poster.reportValidity();
+      posterPreview.hidden = true;
+    });
+  });
 
   function checkTitle() {
     let problem = '';
@@ -75,7 +108,7 @@
   f.description.addEventListener('input', checkDescription);
   f.director.addEventListener('input', checkDirector);
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     checkTitle();
     checkDescription();
@@ -95,6 +128,18 @@
     if (Movies.GENRES.indexOf(data.genre) === -1) {
       Utils.showMessage(message, 'Choose one of the listed genres.', 'error');
       return;
+    }
+
+    const file = f.poster.files[0];
+    if (file) {
+      try {
+        data.poster = await Movies.readPoster(file);
+      } catch (error) {
+        Utils.showMessage(message, error.message, 'error');
+        return;
+      }
+    } else if (editing && f.removePoster && f.removePoster.checked) {
+      data.poster = '';
     }
 
     let saved;

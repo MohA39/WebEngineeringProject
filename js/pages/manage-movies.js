@@ -9,6 +9,8 @@
   const dialog = qs('#delete-dialog');
   const dialogTitle = qs('#delete-dialog-title');
   const dialogText = qs('#delete-dialog-text');
+  const pagination = qs('#movie-pagination');
+  const PAGE_SIZE = 6;
   let pendingId = null;
 
   const NOTICES = { added: 'Movie added.', updated: 'Movie updated.', deleted: 'Movie deleted.' };
@@ -24,6 +26,7 @@
       h('td', null, movie.genre),
       h('td', null, movie.releaseYear),
       h('td', null, movie.director),
+      h('td', null, Movies.creatorName(movie)),
       h('td', null, h('div', { class: 'table-actions' },
         h('a', { class: 'btn btn--small btn--light', href: Utils.url('movies/movie-details.html?id=' + movie.id) }, 'View'),
         h('a', { class: 'btn btn--small btn--light', href: Utils.url('movies/edit-movie.html?id=' + movie.id) }, 'Edit'),
@@ -34,11 +37,14 @@
   function render() {
     clear(tbody);
     const movies = DB.getAll('movies');
+    const totalPages = Math.max(1, Math.ceil(movies.length / PAGE_SIZE));
+    const page = Utils.currentPage(totalPages);
+    Utils.renderPager(pagination, page, totalPages);
     if (movies.length === 0) {
-      tbody.appendChild(h('tr', null, h('td', { colspan: 6 }, 'There are no movies yet. Use \u201CAdd a new movie\u201D to create one.')));
+      tbody.appendChild(h('tr', null, h('td', { colspan: 7 }, 'There are no movies yet. Use \u201CAdd a new movie\u201D to create one.')));
       return;
     }
-    movies.forEach((movie) => tbody.appendChild(row(movie)));
+    movies.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach((movie) => tbody.appendChild(row(movie)));
   }
 
   function openDialog(movie) {

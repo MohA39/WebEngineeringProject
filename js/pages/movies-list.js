@@ -83,7 +83,9 @@
       ' of ' + results.length + ' movies' + (isFiltered ? ' (from ' + allCount + ' total).' : '.');
     emptyState.hidden = results.length > 0;
     grid.hidden = results.length === 0;
-    if (heading && isFiltered) heading.textContent = 'Search results';
+    const onlyGenre = filters.genre !== '' && Object.keys(filters).every((key) => key === 'genre' || filters[key] === '');
+    if (heading && onlyGenre && matchingOption) heading.textContent = matchingOption.value + ' movies';
+    else if (heading && isFiltered) heading.textContent = 'Search results';
     if (!pagination) return;
     clear(pagination);
     pagination.hidden = results.length === 0 || totalPages < 2;

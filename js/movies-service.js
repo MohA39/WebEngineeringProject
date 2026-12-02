@@ -97,8 +97,48 @@ const Movies = (() => {
       h('span', null, movie.title.trim().charAt(0).toUpperCase()));
   }
 
+  /** Username of the admin who created the movie. */
+  function creatorName(movie) {
+    const creator = movie && movie.createdBy ? DB.getById('users', movie.createdBy) : null;
+    return creator ? creator.username : 'Unknown';
+  }
+
+  const POSTER_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+  const POSTER_MAX_BYTES = 3 * 1024 * 1024;
+  const POSTER_MAX_WIDTH = 400;
+
+  /**
+   * Reads an image file, shrinks it to at most 400px wide and resolves with a JPEG data URL
+   * (small enough for localStorage). Rejects with a readable message.
+   */
+  function readPoster(file) {
+    return new Promise((resolve, reject) => {
+      if (POSTER_TYPES.indexOf(file.type) === -1) { reject(new Error('The poster must be a JPG, PNG or WebP image.')); return; }
+      if (file.size > POSTER_MAX_BYTES) { reject(new Error('The poster must be smaller than 3 MB.')); return; }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('The poster could not be read.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('The poster is not a valid image.'));
+        img.onload = () => {
+          const scale = Math.min(1, POSTER_MAX_WIDTH / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.85));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   return {
-    GENRES, tagClass, nextYear, fillGenreSelect,
+    GENRES, tagClass, nextYear, fillGenreSelect, creatorName, readPoster,
     approvedReviews, averageRating, ratingText,
     search, isDuplicate, reviewCount, deleteWithReviews, posterElement
   };

@@ -77,6 +77,22 @@
               <p class="hint">Between 20 and 1000 characters.</p>
             </div>
 
+            <div class="form-row">
+              <label for="created-by">Created by</label>
+              <input type="text" id="created-by" name="created_by" readonly>
+              <p class="hint">Set automatically from the admin account.</p>
+            </div>
+
+            <div class="form-row">
+              <label for="poster">Movie poster</label>
+              <input type="file" id="poster" name="poster" accept="image/jpeg,image/png,image/webp">
+              <p class="hint">Optional. JPG, PNG or WebP, up to 3 MB.</p>
+              <div id="poster-preview" class="poster-preview" hidden></div>
+              <label class="check-row" id="poster-remove-row" hidden>
+                <input type="checkbox" id="poster-remove" name="poster_remove"> Remove the current poster
+              </label>
+            </div>
+
             <div class="form-actions">
               <button type="submit" class="btn">Save changes</button>
               <a href="manage-movies.html" class="btn btn--light">Cancel</a>

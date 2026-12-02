@@ -6,6 +6,8 @@
   const list = qs('#admin-review-list');
   const message = qs('#page-message');
   const count = qs('#review-count');
+  const pagination = qs('#review-pagination');
+  const PAGE_SIZE = 5;
   if (Utils.getParam('notice') === 'rejected') Utils.showMessage(message, 'The review was rejected. The user can read the reason in My reviews.', 'success');
 
   function reviewCard(review) {
@@ -59,8 +61,11 @@
       Number(a.status !== 'Pending') - Number(b.status !== 'Pending') ||
       String(b.reviewDate).localeCompare(String(a.reviewDate)) || b.id - a.id);
     count.textContent = reviews.filter((r) => r.status === 'Pending').length + ' pending · ' + reviews.length + ' total reviews';
+    const totalPages = Math.max(1, Math.ceil(reviews.length / PAGE_SIZE));
+    const page = Utils.currentPage(totalPages);
+    Utils.renderPager(pagination, page, totalPages);
     if (!reviews.length) list.appendChild(h('p', { class: 'empty-state' }, 'No reviews to manage yet.'));
-    reviews.forEach((review) => list.appendChild(reviewCard(review)));
+    reviews.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach((review) => list.appendChild(reviewCard(review)));
   }
   render();
 })();

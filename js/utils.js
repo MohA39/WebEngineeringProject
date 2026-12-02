@@ -117,5 +117,35 @@ const Utils = (() => {
     });
   }
 
-  return { url, h, qs, qsa, clear, getParam, formatDate, todayISO, stars, normalize, truncate, showMessage, hideMessage, enableInlineErrors };
+  /** Current ?page= value, kept between 1 and totalPages. */
+  function currentPage(totalPages) {
+    const raw = getParam('page') || '1';
+    const wanted = /^\d+$/.test(raw) ? Math.max(1, Number(raw)) : 1;
+    return Math.min(wanted, Math.max(1, totalPages));
+  }
+
+  /** Fills a <nav> with Previous / page numbers / Next links that keep every other URL parameter. */
+  function renderPager(nav, page, totalPages) {
+    if (!nav) return;
+    clear(nav);
+    nav.hidden = totalPages < 2;
+    if (nav.hidden) return;
+    const hrefFor = (n) => {
+      const target = new URL(window.location.href);
+      target.searchParams.delete('notice');
+      if (n === 1) target.searchParams.delete('page'); else target.searchParams.set('page', n);
+      return target.href;
+    };
+    if (page > 1) nav.appendChild(h('a', { class: 'btn btn--small btn--light', href: hrefFor(page - 1) }, '\u2190 Previous'));
+    for (let n = 1; n <= totalPages; n++) {
+      nav.appendChild(h('a', {
+        class: 'page-number' + (n === page ? ' page-number--current' : ''),
+        href: hrefFor(n), 'aria-current': n === page ? 'page' : false
+      }, n));
+    }
+    if (page < totalPages) nav.appendChild(h('a', { class: 'btn btn--small btn--light', href: hrefFor(page + 1) }, 'Next \u2192'));
+    nav.appendChild(h('span', { class: 'page-label' }, 'Page ' + page + ' of ' + totalPages));
+  }
+
+  return { url, h, qs, qsa, clear, getParam, formatDate, todayISO, stars, normalize, truncate, showMessage, hideMessage, enableInlineErrors, currentPage, renderPager };
 })();
