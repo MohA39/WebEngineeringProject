@@ -17,6 +17,8 @@
     <script src="js/auth.js" defer></script>
     <script src="js/navbar.js" defer></script>
     <script src="js/footer.js" defer></script>
+    <script src="js/movies-service.js" defer></script>
+    <script src="js/pages/home.js" defer></script>
 </head>
 
 <body>
@@ -32,8 +34,8 @@
         <h1>Stories worth<br>rewatching</h1>
         <p class="lead">Find your next favourite film, revisit the classics, and explore the stories everyone's talking about.</p>
                 <div class="hero__actions">
-                    <a class="btn" href="movies/movies.html">Browse movies</a>
-                    <a class="btn btn--light" href="auth/signup.html">Join the club</a>
+                    <a class="btn" id="home-browse" href="movies/movies.html">Browse movies</a>
+                    <a class="btn btn--light" id="home-join" href="auth/signup.html">Join the club</a>
                 </div>
             </div>
         </section>
@@ -47,7 +49,18 @@
             <span style="background:var(--navy)"></span>
         </div>
 
-        <section class="section">
+        <section class="section section--mint" id="admin-dashboard" hidden>
+            <div class="container">
+                <div class="section-head">
+                    <h2 id="dashboard-title">Dashboard</h2>
+                    <p class="lead">Where things stand right now.</p>
+                </div>
+                <div class="stats" id="dashboard-stats"></div>
+                <div class="dashboard-links" id="dashboard-links"></div>
+            </div>
+        </section>
+
+        <section class="section" id="home-genres">
             <div class="container">
 
                 <div class="section-head">
@@ -55,42 +68,7 @@
                     <p class="lead"> Pick a genre to see only its movies. </p>
                 </div>
 
-                <div class="types">
-                    <a class="type" href="movies/movies.html?genre=Drama">
-                        <span class="tag tag--sky">Drama</span>
-                        <p>Get ready for lots of crying</p>
-                    </a>
-
-                    <a class="type" href="movies/movies.html?genre=Romance">
-                        <span class="tag tag--pink">Romance</span>
-                        <p>Lighthearted and fun</p>
-                    </a>
-
-                    <a class="type" href="movies/movies.html?genre=Science%20Fiction">
-                        <span class="tag tag--sand">Sci-Fi</span>
-                        <p>The unexpected, odd and many more</p>
-                    </a>
-
-                    <a class="type" href="movies/movies.html?genre=Documentary">
-                        <span class="tag tag--red">Documentary</span>
-                        <p>Rules broken, hearts cracked open.</p>
-                    </a>
-
-                    <a class="type" href="movies/movies.html?genre=Thriller">
-                        <span class="tag tag--mint">Thriller</span>
-                        <p>Twists, mysteries, and edge-of-your-seat moments.</p>
-                    </a>
-
-                    <a class="type" href="movies/movies.html?genre=Comedy">
-                        <span class="tag tag--sand">Comedy</span>
-                        <p>Live, laugh, haha..</p>
-                    </a>
-
-                    <a class="type" href="movies/movies.html?genre=Family">
-                        <span class="tag tag--mint">Family</span>
-                        <p>Comfort films to enjoy together.</p>
-                    </a>
-                </div>
+                <div class="types" id="genre-tiles"></div>
 
             </div>
         </section>
@@ -122,62 +100,21 @@
 
                 <div class="section-head">
                     <h2>Featured films</h2>
-                    <a class="btn btn--small" href="movies/movies.html">See all</a>
+                    <a class="btn btn--small" id="home-see-all" href="movies/movies.html">See all</a>
                 </div>
 
-                <div class="grid grid--3">
-
-                    <article class="card">
-                        <div class="card__poster">
-                            <img src="assets/The breakfast club.jpg">
-                        </div>
-
-                        <div class="card__body">
-                            <h3>The Breakfast Club</h3>
-                            <p class="card__meta">1985 &middot; Comedy Drama &middot; John Hughes</p>
-                            <p><span class="rating">3.8 / 5</span> from 120 reviews</p>
-                            <a href="movies/movie-details.html">Read reviews</a>
-                        </div>
-                    </article>
-
-                    <article class="card">
-                        <div class="card__poster">
-                            <img src="assets/Tune In For Love.jpg">
-                        </div>
-
-                        <div class="card__body">
-                            <h3>tune in for love</h3>
-                            <p class="card__meta">2019 &middot; Romance Drama &middot; Jung Jiwoo</p>
-                            <p><span class="rating">3.8 / 5</span> from 98 reviews</p>
-                            <a href="movies/movie-details.html">Read reviews</a>
-                        </div>
-                    </article>
-
-                    <article class="card">
-                        <div class="card__poster">
-                            <img src="assets/The Princess Diaries.jpg">
-                        </div>
-
-                        <div class="card__body">
-                            <h3>the princess diaries</h3>
-                            <p class="card__meta">2001 &middot; Family Comedy &middot; Garry Marshall</p>
-                            <p><span class="rating">3.75 / 5</span> from 76 reviews</p>
-                            <a href="movies/movie-details.html">Read reviews</a>
-                        </div>
-                    </article>
-
-                </div>
+                <div class="grid grid--3" id="featured-movies"></div>
             </div>
         </section>
 
-        <section class="section section--mint cta">
+        <section class="section section--mint cta" id="home-cta-section">
             <div class="container">
                 <span class="burst">Free to join</span>
                 <h2>join us!</h2>
                 <p class="lead">
                     Make an account, rate what you have watched, and write your first review.
                 </p>
-                <a class="btn" href="auth/signup.html">Create my account</a>
+                <a class="btn" id="home-cta" href="auth/signup.html">Create my account</a>
             </div>
         </section>
 

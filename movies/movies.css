@@ -362,7 +362,7 @@
 
 
 
-/* ---- Phase 2: pieces drawn by JavaScript ---- */
+/* ---- elements created by JavaScript ---- */
 
 /* movies that have no poster image */
 .poster-placeholder {
@@ -400,7 +400,7 @@
   display: none;
 }
 
-/* Person 2: genre filters and pagination */
+/* genre filter chips and pagination */
 .genre-chips { display:flex; flex-wrap:wrap; gap:.65rem; margin:1rem 0 1.75rem; }
 .genre-chip { display:inline-block; background:#fff; border:2px solid var(--navy); border-radius:var(--radius); padding:.35rem .8rem; color:var(--navy); font-family:var(--font-display); font-weight:700; text-decoration:none; }
 .genre-chip:hover, .genre-chip--active { background:var(--sand); }
