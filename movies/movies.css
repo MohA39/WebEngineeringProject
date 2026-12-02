@@ -360,3 +360,60 @@
   }
 }
 
+
+
+/* ---- Phase 2: pieces drawn by JavaScript ---- */
+
+/* movies that have no poster image */
+.poster-placeholder {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--sand);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 5rem;
+}
+
+.movie-detail__poster .poster-placeholder {
+  border: 3px solid var(--navy);
+  border-radius: var(--radius);
+}
+
+.movie-card__rating {
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.movie-reviews {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.movie-reviews .movie-review {
+  margin: 0;
+}
+
+.review-form-mount:empty {
+  display: none;
+}
+
+/* Person 2: genre filters and pagination */
+.genre-chips { display:flex; flex-wrap:wrap; gap:.65rem; margin:1rem 0 1.75rem; }
+.genre-chip { display:inline-block; background:#fff; border:2px solid var(--navy); border-radius:var(--radius); padding:.35rem .8rem; color:var(--navy); font-family:var(--font-display); font-weight:700; text-decoration:none; }
+.genre-chip:hover, .genre-chip--active { background:var(--sand); }
+.movie-pagination { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin-top:2rem; }
+.movie-pagination[hidden] { display:none; }
+.page-number { display:inline-flex; align-items:center; justify-content:center; width:2.6rem; height:2.6rem; background:#fff; color:var(--navy); font-weight:800; border:2px solid var(--navy); text-decoration:none; }
+.page-number--current { background:var(--sand); }
+.page-label { font-size:.9rem; color:var(--brown); }
+
+/* Admin movie form: poster preview and checkbox row */
+.poster-preview { max-width: 10rem; margin-top: .8rem; }
+.poster-preview img { width: 100%; display: block; border: 3px solid var(--navy); border-radius: var(--radius); }
+.poster-preview .poster-placeholder { font-size: 3rem; border: 3px solid var(--navy); border-radius: var(--radius); }
+.check-row { display: flex; align-items: center; gap: .5rem; margin-top: .6rem; font-weight: 600; }
+.check-row input { width: auto; }
+.check-row[hidden], .poster-preview[hidden] { display: none; }

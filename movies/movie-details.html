@@ -1,240 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-guard="user,admin">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Movie details - Review Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../movies/movies.css">
+  <link rel="stylesheet" href="../reviews/reviews.css">
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/navbar.js" defer></script>
+  <script src="../js/footer.js" defer></script>
+  <script src="../js/movies-service.js" defer></script>
+  <script src="../js/pages/movie-details.js" defer></script>
+  <script src="../js/reviews-service.js" defer></script>
+  <script src="../js/review-form-ui.js" defer></script>
+  <script src="../js/pages/movie-details-review.js" defer></script>
 </head>
+
 <body>
-  <!-- navbar -->
-  <header class="navbar">
-    <nav class="navbar__inner">
-      <a class="navbar__brand" href="../index.html">Review<span>book</span></a>
-
-      <input type="checkbox" id="nav-toggle" class="navbar__toggle">
-      <label for="nav-toggle" class="navbar__burger">&#9776;</label>
-
-      <ul class="navbar__links">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../movies/movies.html">Movies</a></li>
-        <li><a href="../auth/login.html">Log in</a></li>
-        <li><a class="btn btn--small" href="../auth/signup.html">Sign up</a></li>
-      </ul>
-    </nav>
-  </header>
+  <header class="navbar" id="site-navbar"></header>
 
   <main>
-    <!-- Header banner -->
     <section class="page-header">
       <div class="container">
-        <p class="breadcrumb"><a href="../movies/movies.html">Movies</a> / Movie details</p>
+        <p class="breadcrumb"><a id="back-crumb" href="movies.html">Movies</a> / Movie details</p>
         <h2>Movie details</h2>
-        <p class="lead">Select a film to jump to its information and reviews.</p>
-        <div class="movie-nav">
-          <span>Jump to:</span>
-          <a href="#film-breakfast-club" class="btn btn--small btn--light">The Breakfast Club</a>
-          <a href="#film-ten-things" class="btn btn--small btn--light">10 Things I Hate About You</a>
-          <a href="#film-princess-diaries" class="btn btn--small btn--light">The Princess Diaries</a>
-          <a href="#film-tune-in" class="btn btn--small btn--light">Tune in for Love</a>
-        </div>
       </div>
     </section>
 
     <div class="container">
-      <!-- Movie 1: The Breakfast Club -->
-      <section class="movie-detail-card" id="film-breakfast-club">
-        <div class="movie-detail__poster">
-          <img src="../assets/The breakfast club.jpg" alt="Poster for The Breakfast Club">
-        </div>
-        <div class="movie-detail__content">
-          <div>
-            <span class="tag tag--sky">The classic</span>
-            <h2>The Breakfast Club</h2>
-            <p class="lead">Five strangers. One Saturday detention. A lot more in common than they expected.</p>
-          </div>
+      <section class="movie-detail-card" id="movie-detail" hidden></section>
 
-          <div class="movie-facts">
-            <p><strong>Movie ID:</strong> 101</p>
-            <p><strong>Genre:</strong> Comedy / Drama</p>
-            <p><strong>Release year:</strong> 1985</p>
-            <p><strong>Director:</strong> John Hughes</p>
-          </div>
-
-          <div class="movie-summary">
-            <h3>What's the story?</h3>
-            <p>Five high-school students from different social circles spend a Saturday in Reviewtogether. As the day unfolds, they discover that the labels placed on them do not tell their whole stories.</p>
-          </div>
-
-          <div class="movie-review">
-            <span class="tag tag--sand">Student review</span>
-            <blockquote>&ldquo;It feels like a reminder that everyone has a story you cannot see at first glance.&rdquo;</blockquote>
-            <p class="reviewer">&mdash; Mariel Sawiris</p>
-          </div>
-
-          <div class="movie-actions">
-            <a href="../auth/login.html" class="btn">Log in to review</a>
-            <a href="../movies/movies.html" class="btn btn--light">Back to all movies</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Movie 2: 10 Things I Hate About You -->
-      <section class="movie-detail-card" id="film-ten-things">
-        <div class="movie-detail__poster">
-          <img src="../assets/10 things i hate about you.jpg" alt="Poster for 10 Things I Hate About You">
-        </div>
-        <div class="movie-detail__content">
-          <div>
-            <span class="tag tag--pink">Fan favorite</span>
-            <h2>10 Things I Hate About You</h2>
-            <p class="lead">A sharp-witted teen romance with unlikely pairings and even better comebacks.</p>
-          </div>
-
-          <div class="movie-facts">
-            <p><strong>Movie ID:</strong> 102</p>
-            <p><strong>Genre:</strong> Romance / Comedy</p>
-            <p><strong>Release year:</strong> 1999</p>
-            <p><strong>Director:</strong> Gil Junger</p>
-          </div>
-
-          <div class="movie-summary">
-            <h3>What's the story?</h3>
-            <p>At a Seattle high school, a complicated dating rule sets off a chain of unexpected relationships. What begins as a plan turns into a story about independence, vulnerability, and first love.</p>
-          </div>
-
-          <div class="movie-review">
-            <span class="tag tag--sand">Student review</span>
-            <blockquote>&ldquo;The witty dialogue makes it fun, but the characters are what make it memorable.&rdquo;</blockquote>
-            <p class="reviewer">&mdash; Sara Mahmoud</p>
-          </div>
-
-          <div class="movie-actions">
-            <a href="../auth/login.html" class="btn">Log in to review</a>
-            <a href="../movies/movies.html" class="btn btn--light">Back to all movies</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Movie 3: The Princess Diaries -->
-      <section class="movie-detail-card" id="film-princess-diaries">
-        <div class="movie-detail__poster">
-          <img src="../assets/The Princess Diaries.jpg" alt="Poster for The Princess Diaries">
-        </div>
-        <div class="movie-detail__content">
-          <div>
-            <span class="tag tag--sand">Comfort watch</span>
-            <h2>The Princess Diaries</h2>
-            <p class="lead">An ordinary teenager discovers that her life may not be so ordinary after all.</p>
-          </div>
-
-          <div class="movie-facts">
-            <p><strong>Movie ID:</strong> 103</p>
-            <p><strong>Genre:</strong> Comedy / Family</p>
-            <p><strong>Release year:</strong> 2001</p>
-            <p><strong>Director:</strong> Garry Marshall</p>
-          </div>
-
-          <div class="movie-summary">
-            <h3>What's the story?</h3>
-            <p>Mia Thermopolis is navigating school and friendships when she learns that she is heir to a royal throne. Between etiquette lessons and difficult decisions, she has to figure out what kind of person she wants to become.</p>
-          </div>
-
-          <div class="movie-review">
-            <span class="tag tag--sand">Student review</span>
-            <blockquote>&ldquo;A sweet coming-of-age story about learning to believe in yourself.&rdquo;</blockquote>
-            <p class="reviewer">&mdash; Mohab Amr</p>
-          </div>
-
-          <div class="movie-actions">
-            <a href="../auth/login.html" class="btn">Log in to review</a>
-            <a href="../movies/movies.html" class="btn btn--light">Back to all movies</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Movie 4: Tune in for Love -->
-      <section class="movie-detail-card" id="film-tune-in">
-        <div class="movie-detail__poster">
-          <img src="../assets/Tune In For Love.jpg" alt="Poster for Tune in for Love">
-        </div>
-        <div class="movie-detail__content">
-          <div>
-            <span class="tag tag--mint">Romance</span>
-            <h2>Tune in for Love</h2>
-            <p class="lead">Two people keep finding each other at the wrong time—and hoping for another chance.</p>
-          </div>
-
-          <div class="movie-facts">
-            <p><strong>Movie ID:</strong> 104</p>
-            <p><strong>Genre:</strong> Romance / Drama</p>
-            <p><strong>Release year:</strong> 2019</p>
-            <p><strong>Director:</strong> Jung Ji-woo</p>
-          </div>
-
-          <div class="movie-summary">
-            <h3>What's the story?</h3>
-            <p>In 1990s South Korea, Mi-soo and Hyun-woo build a connection that is repeatedly interrupted by circumstances beyond their control. Across the years, they try to hold on to a love shaped by timing and change.</p>
-          </div>
-
-          <div class="movie-review">
-            <span class="tag tag--sand">Student review</span>
-            <blockquote>&ldquo;The quiet moments tell as much of the story as the dialogue does.&rdquo;</blockquote>
-            <p class="reviewer">&mdash; Malak Amr</p>
-          </div>
-
-          <div class="movie-actions">
-            <a href="../auth/login.html" class="btn">Log in to review</a>
-            <a href="../movies/movies.html" class="btn btn--light">Back to all movies</a>
-          </div>
-        </div>
-      </section>
+      <div class="empty-state" id="movie-missing" hidden>
+        <h3>Movie not found</h3>
+        <p>This movie doesn't exist. It may have been removed.</p>
+        <a class="btn" id="missing-back" href="movies.html">Back to movies</a>
+      </div>
     </div>
   </main>
 
-  <!--nafs el footer f kol pagesss-->
-<footer class="footer">
-        <div class="container">
-
-            <div class="footer__grid">
-
-                <div>
-                    <p class="footer__brand">review book</p>
-                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
-                </div>
-
-                <div>
-                    <h3>Explore</h3>
-                    <ul>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="../movies/movies.html">All movies</a></li>
-                        <li><a href="../movies/search-results.html">Search</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Account</h3>
-                    <ul>
-                        <li><a href="../auth/login.html">Log in</a></li>
-                        <li><a href="../auth/signup.html">Sign up</a></li>
-                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <p class="footer__bottom">
-                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
-            </p>
-
-        </div>
-    </footer>
-
-
+  <footer class="footer" id="site-footer"></footer>
 </body>
 </html>
-
-
-
-

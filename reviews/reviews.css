@@ -169,7 +169,8 @@ textarea:user-invalid {
     color: var(--navy);
 }
 
-.status--accepted {
+.status--accepted,
+.status--approved {
     background: var(--mint);
     color: var(--navy);
 }
@@ -206,3 +207,13 @@ textarea:user-invalid {
         padding: 1.2rem;
     }
 }
+
+/* Person 2 - interactive Phase 2 review forms */
+.rejection-inline { background: #fff8ed; border: 2px solid var(--sand); padding: 1rem; margin-top: 1rem; border-radius: var(--radius); }
+.rejection-inline[hidden] { display: none; }
+.rejection-inline textarea { width: 100%; min-height: 85px; }
+.review-form-mount { margin-top: 2rem; display: grid; gap: 1rem; }
+.review-form-mount .form-panel { padding: 1.3rem; }
+.btn:disabled { cursor: not-allowed; opacity: .55; box-shadow: none; transform: none; }
+.review-card .form-message { margin: .8rem 0; }
+.review-list .review-card__text { overflow-wrap: anywhere; }

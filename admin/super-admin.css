@@ -1,0 +1,50 @@
+.user-table-wrap { 
+    max-width:100%; 
+    overflow-x:auto; border:3px solid var(--navy);
+    background:#fff; box-shadow:var(--shadow); 
+    margin-top:1rem; 
+}
+
+.user-table { 
+    width:100%; 
+    border-collapse:collapse; 
+    text-align:left; 
+}
+
+.user-table th,.user-table td {
+    border-bottom:1px solid #e3ded1; 
+    padding:.85rem 1rem; 
+    vertical-align:middle; 
+}
+
+.user-table th { 
+    font-family:var(--font-display); 
+    text-transform:uppercase; 
+    background:var(--sand); 
+}
+
+.user-table td { 
+    overflow-wrap:anywhere; 
+}
+
+.user-actions { 
+    display:flex; 
+    gap:.6rem; flex-wrap:wrap; 
+    align-items:center; 
+}
+
+.user-actions select { 
+    min-width:8rem; 
+    max-width:11rem; 
+    padding:.35rem; 
+}
+
+.user-actions .btn { 
+    white-space:nowrap; 
+}
+
+@media(max-width:650px){ 
+    .user-table th,.user-table td { 
+        padding:.55rem; 
+    } 
+}

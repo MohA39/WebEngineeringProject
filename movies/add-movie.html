@@ -1,141 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-guard="admin">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Add movie - Review Book</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../movies/movies.css">
-    <link rel="stylesheet" href="../admin/admin.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add movie - Review Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="movies.css">
+  <link rel="stylesheet" href="../admin/admin.css">
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/navbar.js" defer></script>
+  <script src="../js/footer.js" defer></script>
+  <script src="../js/movies-service.js" defer></script>
+  <script src="../js/pages/movie-form.js" defer></script>
 </head>
+
 <body>
-<header class="navbar">
-    <nav class="navbar__inner">
-        <a class="navbar__brand" href="../index.html">Review <span>Book</span>
-            <small class="navbar__badge">Admin</small></a>
+  <header class="navbar" id="site-navbar"></header>
 
-        <input type="checkbox" id="nav-toggle" class="navbar__toggle">
-        <label for="nav-toggle" class="navbar__burger">&#9776;</label>
-
-        <ul class="navbar__links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../movies/movies.html">Movies</a></li>
-            <li><a href="../movies/manage-movies.html">Manage movies</a></li>
-            <li><a href="../movies/add-movie.html">Add movie</a></li>
-            <li><a href="../reviews/admin-reviews.html">Review queue</a></li>
-            <li><a class="btn btn--small btn--light" href="../index.html">Log out</a></li>
-        </ul>
-    </nav>
-</header>
-
-<main>
+  <main>
     <section class="page-header">
-        <div class="container">
-            <p class="breadcrumb"><a href="../movies/manage-movies.html">Manage movies</a> / Add movie</p>
-            <span class="tag tag--sand">Admin only</span>
-            <h1>Add a movie</h1>
-            <p class="lead">Fill in the details below to add a new film to the collection.</p>
-        </div>
+      <div class="container">
+        <p class="breadcrumb"><a href="manage-movies.html">Manage movies</a> / Add movie</p>
+        <span class="tag tag--sand">Admin only</span>
+        <h1>Add a movie</h1>
+        <p class="lead">Fill in the details below to add a new film to the collection.</p>
+      </div>
     </section>
 
     <section class="section">
-        <div class="container">
-            <div class="form-panel">
-                <form action="#" method="post">
+      <div class="container">
+        <div class="form-panel">
 
-                    <div class="form-row">
-                        <label for="movie-id">Movie ID</label>
-                        <input type="number" id="movie-id" name="movie_id" min="1" placeholder="e.g. 105" required>
-                        <p class="hint">Must be a unique positive number.</p>
-                    </div>
+          <p id="form-message" class="form-message" role="alert" hidden></p>
 
-                    <div class="form-row">
-                        <label for="title">Title</label>
-                        <input type="text" id="title" name="title" maxlength="100" placeholder="e.g. Mean Girls" required>
-                    </div>
+          <form id="movie-form" data-mode="add" action="#" method="post">
 
-                    <div class="form-row">
-                        <label for="genre">Genre</label>
-                        <select id="genre" name="genre" required>
-                            <option value="" selected disabled>Choose a genre...</option>
-                            <option value="comedy">Comedy</option>
-                            <option value="drama">Drama</option>
-                            <option value="romance">Romance</option>
-                            <option value="family">Family</option>
-                            <option value="thriller">Thriller</option>
-                            <option value="documentary">Documentary</option>
-                            <option value="science-fiction">Science fiction</option>
-                        </select>
-                    </div>
-
-                    <div class="form-row">
-                        <label for="release-year">Release year</label>
-                        <input type="number" id="release-year" name="release_year" min="1888" max="2030" placeholder="e.g. 2004" required>
-                    </div>
-
-                    <div class="form-row">
-                        <label for="director">Director</label>
-                        <input type="text" id="director" name="director" maxlength="80" placeholder="e.g. Mark Waters" required>
-                    </div>
-
-                    <div class="form-row">
-                        <label for="description">Description</label>
-                        <textarea id="description" name="description" rows="6" minlength="20" maxlength="1000" placeholder="Write a short summary of the movie..." required></textarea>
-                        <p class="hint">Between 20 and 1000 characters.</p>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" class="btn">Add movie</button>
-                        <a href="../movies/manage-movies.html" class="btn btn--light">Cancel</a>
-                    </div>
-                </form>
+            <div class="form-row">
+              <label for="title">Title</label>
+              <input type="text" id="title" name="title" required minlength="1" maxlength="100" placeholder="e.g. Mean Girls">
             </div>
+
+            <div class="form-row">
+              <label for="genre">Genre</label>
+              <select id="genre" name="genre" required>
+                <option value="">Choose a genre...</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="release-year">Release year</label>
+              <input type="number" id="release-year" name="release_year" required min="1888" step="1" placeholder="e.g. 2004">
+              <p class="hint">From 1888 up to next year.</p>
+            </div>
+
+            <div class="form-row">
+              <label for="director">Director</label>
+              <input type="text" id="director" name="director" required maxlength="80"
+                     pattern="[A-Za-z .\-]+" title="Letters, spaces, dots and hyphens only" placeholder="e.g. Mark Waters">
+            </div>
+
+            <div class="form-row">
+              <label for="description">Description</label>
+              <textarea id="description" name="description" rows="6" required minlength="20" maxlength="1000"
+                        placeholder="Write a short summary of the movie..."></textarea>
+              <p class="hint">Between 20 and 1000 characters.</p>
+            </div>
+
+            <div class="form-row">
+              <label for="created-by">Created by</label>
+              <input type="text" id="created-by" name="created_by" readonly>
+              <p class="hint">Set automatically from the admin account.</p>
+            </div>
+
+            <div class="form-row">
+              <label for="poster">Movie poster</label>
+              <input type="file" id="poster" name="poster" accept="image/jpeg,image/png,image/webp">
+              <p class="hint">Optional. JPG, PNG or WebP, up to 3 MB.</p>
+              <div id="poster-preview" class="poster-preview" hidden></div>
+              <label class="check-row" id="poster-remove-row" hidden>
+                <input type="checkbox" id="poster-remove" name="poster_remove"> Remove the current poster
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn">Add movie</button>
+              <a href="manage-movies.html" class="btn btn--light">Cancel</a>
+            </div>
+          </form>
         </div>
+      </div>
     </section>
-</main>
+  </main>
 
-<!--nafs el footer f kol pagesss-->
-<footer class="footer">
-        <div class="container">
-
-            <div class="footer__grid">
-
-                <div>
-                    <p class="footer__brand">review book</p>
-                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
-                </div>
-
-                <div>
-                    <h3>Explore</h3>
-                    <ul>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="../movies/movies.html">All movies</a></li>
-                        <li><a href="../movies/search-results.html">Search</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Account</h3>
-                    <ul>
-                        <li><a href="../auth/login.html">Log in</a></li>
-                        <li><a href="../auth/signup.html">Sign up</a></li>
-                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <p class="footer__bottom">
-                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
-            </p>
-
-        </div>
-    </footer>
-
-
+  <footer class="footer" id="site-footer"></footer>
 </body>
 </html>
-
-
-

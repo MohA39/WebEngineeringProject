@@ -1,122 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-guard="admin">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Reject review - Review Book</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../movies/movies.css">
-    <link rel="stylesheet" href="reviews.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reject review - Review Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../movies/movies.css"><link rel="stylesheet" href="reviews.css">
+  <script src="../js/storage.js" defer></script><script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script><script src="../js/navbar.js" defer></script><script src="../js/footer.js" defer></script>
+  <script src="../js/reviews-service.js" defer></script>
+  <script src="../js/pages/reject-review.js" defer></script>
 </head>
-<body>
-
-<header class="navbar">
-    <nav class="navbar__inner">
-        <a class="navbar__brand" href="../index.html">Review<span>book</span>
-            <small class="navbar__badge">Admin</small></a>
-
-        <input type="checkbox" id="nav-toggle" class="navbar__toggle">
-        <label for="nav-toggle" class="navbar__burger">&#9776;</label>
-
-        <ul class="navbar__links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../movies/movies.html">Movies</a></li>
-            <li><a href="../movies/manage-movies.html">Manage movies</a></li>
-            <li><a href="../movies/add-movie.html">Add movie</a></li>
-            <li><a href="../reviews/admin-reviews.html">Review queue</a></li>
-            <li><a class="btn btn--small btn--light" href="../index.html">Log out</a></li>
-        </ul>
-    </nav>
-</header>
-
-<main>
-    <section class="page-header">
-        <div class="container">
-            <p class="breadcrumb"><a href="../reviews/admin-reviews.html">Review queue</a> / Reject review</p>
-            <span class="tag tag--sand">Admin only</span>
-            <h1>Reject review</h1>
-            <p class="lead">Tell the author why this review cannot be published. They will see your message in My reviews.</p>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-
-            <article class="review-card review-card--summary">
-                <div class="review-card__head">
-                    <h2>The Princess Diaries</h2>
-                    <span class="status status--pending">Pending</span>
-                </div>
-                <p class="review-card__meta">
-                    Review #3 &middot; by <strong>user123</strong> &middot; Submitted 26 Oct 2026
-                </p>
-                <p class="review-card__meta">
-                    <span class="stars">&#9733;&#9734;&#9734;&#9734;&#9734;</span>
-                    <span class="rating">1 / 5</span>
-                </p>
-                <p class="review-card__text">Boring. Nothing happens.</p>
-            </article>
-
-            <div class="form-panel">
-                <form action="#" method="post">
-                    <div class="form-row">
-                        <label for="rejection-message">Rejection message</label>
-                        <textarea id="rejection-message" name="rejection_message" rows="5" minlength="10" maxlength="300" placeholder="Explain what the author should change before submitting again..." required></textarea>
-                        <p class="hint">Between 10 and 300 characters.</p>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn--reject">Reject review</button>
-                        <a href="../reviews/admin-reviews.html" class="btn btn--light">Cancel</a>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-</main>
-
-<<!--nafs el footer f kol pagesss-->
-<footer class="footer">
-        <div class="container">
-
-            <div class="footer__grid">
-
-                <div>
-                    <p class="footer__brand">review book</p>
-                    <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
-                </div>
-
-                <div>
-                    <h3>Explore</h3>
-                    <ul>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="../movies/movies.html">All movies</a></li>
-                        <li><a href="../movies/search-results.html">Search</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Account</h3>
-                    <ul>
-                        <li><a href="../auth/login.html">Log in</a></li>
-                        <li><a href="../auth/signup.html">Sign up</a></li>
-                        <li><a href="../reviews/my-reviews.html">My reviews</a></li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <p class="footer__bottom">
-                &copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. >_<
-            </p>
-
-        </div>
-    </footer>
-
-
-</body>
-</html>
-
-
-
+<body><header class="navbar" id="site-navbar"></header>
+<main><section class="page-header"><div class="container"><p class="breadcrumb"><a href="../movies/movies.html">Movies</a> / Reject review</p>
+<h1>Reject review</h1>
+<p class="lead">Explain why a Pending review can't be published; the author will see your message.</p>
+</div></section><section class="section"><div class="container">
+<p id="page-message" class="form-message" hidden role="status"></p>
+<article class="review-card review-card--summary" id="reject-summary"></article>
+<div class="form-panel"><form id="reject-form">
+<div class="form-row"><label for="rejection-message">Rejection reason</label>
+<textarea id="rejection-message" required maxlength="300" rows="5" placeholder="Explain what the author should change..."></textarea>
+<p class="hint">A rejection message is mandatory (maximum 300 characters).</p></div>
+<div class="form-actions"><button type="submit" class="btn btn--reject">Reject review</button>
+<a href="admin-reviews.html" class="btn btn--light">Cancel</a></div>
+</form></div></div></section></main><footer class="footer" id="site-footer"></footer></body></html>
