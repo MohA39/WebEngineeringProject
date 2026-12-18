@@ -44,6 +44,10 @@ const Auth = (() => {
       DB.clearSession();
       return null;
     }
+    if (user.status !== 'Active') {   // deactivated while logged in -> logged out
+      DB.clearSession();
+      return null;
+    }
     return withoutPassword(user);
   }
 
@@ -89,7 +93,11 @@ const Auth = (() => {
     if (ROLES.indexOf(data.role) === -1) errors.role = 'Choose a role.';
 
     if (Object.keys(errors).length > 0) return { ok: false, errors };
-    const user = DB.insert('users', { username, email, password, role: data.role });
+    // Admin accounts need Super Admin approval, unless the Super Admin is the one creating them.
+    const actor = currentUser();
+    const bySuperAdmin = !!actor && actor.role === 'superAdmin';
+    const status = data.role === 'admin' && !bySuperAdmin ? 'Pending' : 'Active';
+    const user = DB.insert('users', { username, email, password, role: data.role, status });
     if (!user) return { ok: false, errors: { form: 'Could not save your account. Browser storage may be full or blocked.' } };
     return { ok: true, user: withoutPassword(user) };
   }
@@ -99,6 +107,10 @@ const Auth = (() => {
     const wanted = lower(username);
     const user = DB.find('users', (u) => lower(u.username) === wanted)[0];
     if (!user || user.password !== password) return { ok: false, message: 'Invalid username or password' };
+    if (user.status === 'Pending')
+      return { ok: false, message: 'Your admin account is waiting for Super Admin approval.' };
+    if (user.status === 'Deactivated')
+      return { ok: false, message: 'This account has been deactivated. Contact the Super Admin.' };
     DB.setSession({ userId: user.id });
     return { ok: true, user: withoutPassword(user) };
   }

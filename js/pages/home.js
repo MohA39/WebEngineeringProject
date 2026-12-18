@@ -88,7 +88,11 @@
       ['Approved reviews', countOf('Approved')],
       ['Rejected reviews', countOf('Rejected')]
     ];
-    if (isSuper) stats.push(['Members', DB.find('users', (u) => u.role !== 'superAdmin').length]);
+    const pendingAdmins = DB.find('users', (u) => u.status === 'Pending').length;
+    if (isSuper) {
+      stats.push(['Members', DB.find('users', (u) => u.role !== 'superAdmin').length]);
+      stats.push(['Pending admin requests', pendingAdmins]);
+    }
 
     qs('#dashboard-title').textContent = (isSuper ? 'Super admin' : 'Admin') + ' dashboard \u2014 welcome, ' + visitor.username;
     stats.forEach(([label, value]) => {
@@ -99,7 +103,8 @@
       ['Manage movies', 'movies/manage-movies.html', 'btn btn--light'],
       ['Add a movie', 'movies/add-movie.html', 'btn btn--light']
     ];
-    if (isSuper) links.push(['Manage users', 'admin/manage-users.html', 'btn btn--light']);
+    if (isSuper) links.push(['Manage users' + (pendingAdmins ? ' (' + pendingAdmins + ' to approve)' : ''),
+      'admin/manage-users.html' + (pendingAdmins ? '?status=Pending' : ''), pendingAdmins ? 'btn' : 'btn btn--light']);
     links.forEach(([label, path, cls]) => qs('#dashboard-links').appendChild(h('a', { class: cls, href: Utils.url(path) }, label)));
     dashboard.hidden = false;
   }

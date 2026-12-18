@@ -57,3 +57,10 @@
   color: var(--red);
 }
 
+
+.field-hint {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--brown);
+    margin-top: 0.3rem;
+}

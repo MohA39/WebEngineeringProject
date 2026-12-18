@@ -67,6 +67,7 @@
       });
       return;
     }
-    window.location.href = Utils.url('auth/login.html?registered=1');
+    const flag = result.user.status === 'Pending' ? 'pending' : '1';
+    window.location.href = Utils.url('auth/login.html?registered=' + flag);
   });
 })();

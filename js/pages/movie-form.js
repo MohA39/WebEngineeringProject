@@ -39,6 +39,13 @@
       Utils.showMessage(message, 'This movie could not be found. It may have been deleted.', 'error');
       return;
     }
+    if (!Movies.canManage(editing)) {
+      form.hidden = true;
+      qs('#edit-banner').hidden = true;
+      Utils.showMessage(message, 'You can edit only the movies you added. This one belongs to ' +
+        Movies.creatorName(editing) + '.', 'error');
+      return;
+    }
     qs('#movie-id').value = editing.id;
     f.title.value = editing.title;
     f.genre.value = editing.genre;
@@ -144,6 +151,10 @@
 
     let saved;
     if (mode === 'edit') {
+      if (!Movies.canManage(DB.getById('movies', editingId))) {
+        Utils.showMessage(message, 'You are not allowed to edit this movie.', 'error');
+        return;
+      }
       saved = DB.update('movies', editingId, data);
     } else {
       data.createdBy = Auth.currentUser().id;

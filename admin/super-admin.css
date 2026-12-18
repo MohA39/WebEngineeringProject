@@ -48,3 +48,23 @@
         padding:.55rem; 
     } 
 }
+/* account status badges */
+.account-status {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: .8rem;
+    text-transform: uppercase;
+    padding: .2rem .7rem;
+    border: 2px solid var(--navy);
+    border-radius: 3px;
+}
+.account-status--active { background: var(--mint); color: var(--navy); }
+.account-status--pending { background: var(--sand); color: var(--navy); }
+.account-status--deactivated { background: #e3ded1; color: var(--brown); }
+
+/* "Add an admin account" panel */
+.add-admin { margin-bottom: 2rem; }
+.add-admin summary { list-style: none; cursor: pointer; display: inline-block; }
+.add-admin summary::-webkit-details-marker { display: none; }
+.add-admin form { margin-top: 1rem; max-width: none; }

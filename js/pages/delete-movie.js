@@ -14,6 +14,12 @@
     Utils.showMessage(message, 'This movie could not be found. It may already have been deleted.', 'error');
     return;
   }
+  if (!Movies.canManage(movie)) {
+    box.hidden = true;
+    Utils.showMessage(message, 'You can delete only the movies you added. This one belongs to ' +
+      Movies.creatorName(movie) + '.', 'error');
+    return;
+  }
 
   const reviews = Movies.reviewCount(movie.id);
   qs('#confirm-title').textContent = 'Delete \u201C' + movie.title + '\u201D?';
@@ -26,7 +32,10 @@
   });
 
   qs('#confirm-delete').addEventListener('click', () => {
-    Movies.deleteWithReviews(movie.id);
+    if (Movies.deleteWithReviews(movie.id) === -1) {
+      Utils.showMessage(message, 'This movie could not be deleted.', 'error');
+      return;
+    }
     window.location.href = Utils.url('movies/manage-movies.html?notice=deleted');
   });
 })();

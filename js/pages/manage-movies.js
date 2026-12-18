@@ -18,8 +18,13 @@
   if (notice) Utils.showMessage(pageMessage, notice, 'success');
 
   function row(movie) {
-    const deleteButton = h('button', { type: 'button', class: 'btn btn--small btn--danger' }, 'Delete');
-    deleteButton.addEventListener('click', () => openDialog(movie));
+    // Edit / Delete only for the movie's creator or the Super Admin; everyone else can still view it.
+    const mine = Movies.canManage(movie);
+    let deleteButton = null;
+    if (mine) {
+      deleteButton = h('button', { type: 'button', class: 'btn btn--small btn--danger' }, 'Delete');
+      deleteButton.addEventListener('click', () => openDialog(movie));
+    }
     return h('tr', null,
       h('td', null, movie.id),
       h('td', null, movie.title),
@@ -29,8 +34,9 @@
       h('td', null, Movies.creatorName(movie)),
       h('td', null, h('div', { class: 'table-actions' },
         h('a', { class: 'btn btn--small btn--light', href: Utils.url('movies/movie-details.html?id=' + movie.id) }, 'View'),
-        h('a', { class: 'btn btn--small btn--light', href: Utils.url('movies/edit-movie.html?id=' + movie.id) }, 'Edit'),
-        deleteButton))
+        mine ? h('a', { class: 'btn btn--small btn--light', href: Utils.url('movies/edit-movie.html?id=' + movie.id) }, 'Edit') : null,
+        deleteButton,
+        mine ? null : h('span', { class: 'hint' }, 'View only')))
     );
   }
 
@@ -64,7 +70,7 @@
     dialog.close();
     render();
     if (removedReviews === -1 || !movie) {
-      Utils.showMessage(pageMessage, 'That movie no longer exists.', 'error');
+      Utils.showMessage(pageMessage, 'That movie no longer exists, or you are not allowed to delete it.', 'error');
     } else {
       Utils.showMessage(pageMessage, '\u201C' + movie.title + '\u201D was deleted together with ' + removedReviews +
         (removedReviews === 1 ? ' review.' : ' reviews.'), 'success');

@@ -13,6 +13,9 @@
   if (Utils.getParam('registered') === '1') {
     Utils.showMessage(message, 'Account created. Log in to continue.', 'success');
   }
+  if (Utils.getParam('registered') === 'pending') {
+    Utils.showMessage(message, 'Admin account requested. You can log in once the Super Admin approves it.', 'success');
+  }
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();

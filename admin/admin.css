@@ -134,6 +134,7 @@ input[readonly] {
     display: grid;
     gap: 1rem;
 }
+.confirm-box[hidden] { display: none; }
 
 .confirm-box__warning {
     background: var(--red);

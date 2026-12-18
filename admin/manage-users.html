@@ -5,6 +5,7 @@
   <title>Manage users - Review Book</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="../movies/movies.css">
   <link rel="stylesheet" href="super-admin.css">
   <script src="../js/storage.js" defer></script><script src="../js/utils.js" defer></script>
   <script src="../js/auth.js" defer></script><script src="../js/navbar.js" defer></script>
@@ -14,16 +15,83 @@
 <header class="navbar" id="site-navbar"></header>
 <main><section class="section section--mint"><div class="container">
   <span class="tag tag--sand">Super Admin only</span><h1>Manage users</h1>
-  <p class="lead">Change user/admin roles or delete an account and its reviews. You cannot modify your own account.</p>
+  <p class="lead">Approve admin requests, change roles, deactivate or delete accounts, and add new admins.
+    When an admin is demoted or deleted, their movies are handed over to you. You cannot modify your own account.</p>
 </div></section>
 <section class="section"><div class="container">
   <p id="page-message" class="form-message" role="status" hidden></p>
+
+  <details class="add-admin" id="add-admin">
+    <summary class="btn btn--light">+ Add an admin account</summary>
+    <form id="add-admin-form" class="form-panel" action="#" method="post">
+      <p class="hint">Admins you create here are active straight away, no approval needed.</p>
+      <p id="add-admin-message" class="form-message" role="alert" hidden></p>
+      <div class="search-grid">
+        <div>
+          <label for="new-username">Username</label>
+          <input type="text" id="new-username" name="username" required minlength="3" maxlength="20"
+                 pattern="[A-Za-z0-9_]+" title="Letters, digits and underscores only (3 to 20 characters)" autocomplete="off">
+        </div>
+        <div>
+          <label for="new-email">Email</label>
+          <input type="email" id="new-email" name="email" required autocomplete="off">
+        </div>
+        <div>
+          <label for="new-password">Password</label>
+          <input type="password" id="new-password" name="password" required minlength="8"
+                 pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                 title="At least 8 characters with an uppercase letter, a lowercase letter and a digit" autocomplete="new-password">
+        </div>
+        <div>
+          <label for="new-confirm">Confirm password</label>
+          <input type="password" id="new-confirm" name="confirm" required autocomplete="new-password">
+        </div>
+      </div>
+      <button type="submit" class="btn">Create admin</button>
+    </form>
+  </details>
+
+  <form id="user-filters" class="search-box" action="manage-users.html" method="get">
+    <div class="search-grid">
+      <div>
+        <label for="filter-q">Username or email</label>
+        <input type="text" id="filter-q" name="q" placeholder="e.g. sara">
+      </div>
+      <div>
+        <label for="filter-role">Role</label>
+        <select id="filter-role" name="role">
+          <option value="">All roles</option>
+          <option value="user">User</option>
+          <option value="admin">Administrator</option>
+          <option value="superAdmin">Super Admin</option>
+        </select>
+      </div>
+      <div>
+        <label for="filter-status">Status</label>
+        <select id="filter-status" name="status">
+          <option value="">All statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Active">Active</option>
+          <option value="Deactivated">Deactivated</option>
+        </select>
+      </div>
+    </div>
+    <div class="search-actions">
+      <button type="submit" class="btn">Filter</button>
+      <a href="manage-users.html" class="btn btn--light">Clear</a>
+    </div>
+  </form>
+
   <p id="user-count" class="lead"></p>
-  <div class="user-table-wrap"><table class="user-table"><thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Reviews</th><th>Actions</th></tr></thead><tbody id="users-tbody"></tbody></table></div>
+  <div class="user-table-wrap"><table class="user-table"><thead><tr>
+    <th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Reviews</th><th>Movies</th><th>Actions</th>
+  </tr></thead><tbody id="users-tbody"></tbody></table></div>
+  <nav class="movie-pagination" id="user-pagination" aria-label="User pagination"></nav>
+
   <dialog id="delete-user-dialog" aria-labelledby="delete-user-title"><div class="dialog__body">
     <h2 id="delete-user-title">Delete account?</h2><p id="delete-user-warning"></p>
     <div class="user-actions"><button type="button" class="btn btn--light" id="cancel-user-delete">Cancel</button>
-    <button type="button" class="btn" id="confirm-user-delete">Delete account and reviews</button></div>
+    <button type="button" class="btn" id="confirm-user-delete">Delete account</button></div>
   </div></dialog>
 </div></section></main>
 <footer class="footer" id="site-footer"></footer>

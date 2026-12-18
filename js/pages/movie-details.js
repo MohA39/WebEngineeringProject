@@ -48,7 +48,7 @@
 
   const actions = h('div', { class: 'movie-actions' },
     h('a', { class: 'btn btn--light', href: Utils.url(backPath) }, isAdmin ? 'Back to manage movies' : 'Back to all movies'),
-    isAdmin ? h('a', { class: 'btn', href: Utils.url('movies/edit-movie.html?id=' + movie.id) }, 'Edit this movie') : null
+    Movies.canManage(movie, user) ? h('a', { class: 'btn', href: Utils.url('movies/edit-movie.html?id=' + movie.id) }, 'Edit this movie') : null
   );
 
   root.appendChild(h('div', { class: 'movie-detail__poster' }, Movies.posterElement(movie)));

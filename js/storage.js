@@ -134,11 +134,12 @@ const DB = (() => {
     if (read('local', SEED_FLAG) === 'yes') return;
 
     seedTable('users', [
-      { id: 1, username: 'admin',   email: 'admin@reviewbook.com', password: 'Admin1234', role: 'admin' },
-      { id: 2, username: 'sara_m',  email: 'sara@example.com',     password: 'User1234',  role: 'user' },
-      { id: 3, username: 'omar_k',  email: 'omar@example.com',     password: 'User1234',  role: 'user' },
-      { id: 4, username: 'malak_a', email: 'malak@example.com',    password: 'User1234',  role: 'user' },
-      { id: 5, username: 'user123', email: 'user123@example.com',  password: 'User1234',  role: 'user' }
+      { id: 1, username: 'admin',   email: 'admin@reviewbook.com', password: 'Admin1234', role: 'admin', status: 'Active' },
+      { id: 2, username: 'sara_m',  email: 'sara@example.com',     password: 'User1234',  role: 'user',  status: 'Active' },
+      { id: 3, username: 'omar_k',  email: 'omar@example.com',     password: 'User1234',  role: 'user',  status: 'Active' },
+      { id: 4, username: 'malak_a', email: 'malak@example.com',    password: 'User1234',  role: 'user',  status: 'Active' },
+      { id: 5, username: 'user123', email: 'user123@example.com',  password: 'User1234',  role: 'user',  status: 'Active' },
+      { id: 6, username: 'nour_admin', email: 'nour@example.com',  password: 'Admin1234', role: 'admin', status: 'Pending' }
     ]);
 
     const movie = (id, title, genre, releaseYear, director, description, poster) => {
@@ -210,11 +211,16 @@ const DB = (() => {
     if (already) { write('local', flag, 'yes'); return; }
     const created = insert('users', {
       username: 'superadmin', email: 'superadmin@reviewbook.com',
-      password: 'Super1234', role: 'superAdmin'
+      password: 'Super1234', role: 'superAdmin', status: 'Active'
     });
     if (created) write('local', flag, 'yes');
   }
   seedSuperAdminOnce();
+
+  // Accounts saved before the status field existed count as Active.
+  getAll('users').forEach((u) => {
+    if (!u.status) update('users', u.id, { status: 'Active' });
+  });
 
   return { getAll, getById, insert, update, remove, removeWhere, find, getSession, setSession, clearSession };
 })();

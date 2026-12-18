@@ -77,10 +77,19 @@ const Movies = (() => {
   /** Counts every review of the movie, whatever its status (used in the delete warning). */
   const reviewCount = (movieId) => DB.find('reviews', (r) => r.movieId === Number(movieId)).length;
 
-  /** Deletes the movie and all its reviews. Returns how many reviews went with it, or -1 if not found. */
+  /** Admins manage (edit / delete) only the movies they created; the Super Admin manages every movie. */
+  function canManage(movie, user) {
+    const actor = user === undefined ? Auth.currentUser() : user;
+    if (!movie || !actor) return false;
+    if (actor.role === 'superAdmin') return true;
+    return actor.role === 'admin' && movie.createdBy === actor.id;
+  }
+
+  /** Deletes the movie and all its reviews. Returns how many reviews went with it,
+   *  or -1 if the movie does not exist or the current admin may not delete it. */
   function deleteWithReviews(movieId) {
     const id = Number(movieId);
-    if (!DB.getById('movies', id)) return -1;
+    if (!canManage(DB.getById('movies', id))) return -1;
     const removed = DB.removeWhere('reviews', (r) => r.movieId === id);
     DB.remove('movies', id);
     return removed;
@@ -138,7 +147,7 @@ const Movies = (() => {
   }
 
   return {
-    GENRES, tagClass, nextYear, fillGenreSelect, creatorName, readPoster,
+    GENRES, tagClass, nextYear, fillGenreSelect, creatorName, canManage, readPoster,
     approvedReviews, averageRating, ratingText,
     search, isDuplicate, reviewCount, deleteWithReviews, posterElement
   };
