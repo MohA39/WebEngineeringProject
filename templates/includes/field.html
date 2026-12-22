@@ -1,0 +1,7 @@
+{# One form field: label, input, help text and Django's error messages. Usage: {% include 'includes/field.html' with field=form.username %} #}
+<p>
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<small class="field-hint">{{ field.help_text }}</small>{% endif %}
+  {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+</p>

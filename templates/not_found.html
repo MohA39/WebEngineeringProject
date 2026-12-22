@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ heading }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/movies.css' %}">{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="empty-state">
+      <h3>{{ heading }}</h3>
+      <p>{{ text }}</p>
+      <a class="btn" href="{% url back %}">{{ back_label }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Review Book{% endblock %} - Review Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+{% with url_name=request.resolver_match.url_name user_obj=request.user %}
+<header class="navbar">
+  <nav class="navbar__inner" aria-label="Main">
+    <a class="navbar__brand" href="{% url 'home' %}">Review <span>Book</span>
+      {% if user_obj.is_authenticated and user_obj.is_admin %}
+        <small class="navbar__badge">{% if user_obj.is_superadmin %}Super Admin{% else %}Admin{% endif %}</small>
+      {% endif %}
+    </a>
+    <input type="checkbox" id="nav-toggle" class="navbar__toggle">
+    <label for="nav-toggle" class="navbar__burger" aria-label="Toggle menu">&#9776;</label>
+    <ul class="navbar__links">
+      <li><a href="{% url 'home' %}" {% if url_name == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+      {% if user_obj.is_authenticated %}
+        {% for item in nav_links %}
+          <li><a href="{{ item.url }}" {% if item.current %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+        <li><span class="navbar__user">{{ user_obj.username }}</span></li>
+        <li>
+          <form method="post" action="{% url 'logout' %}" class="navbar__logout">
+            {% csrf_token %}
+            <button type="submit" class="btn btn--small btn--light">Log out</button>
+          </form>
+        </li>
+      {% else %}
+        <li><a href="{% url 'login' %}" {% if url_name == 'login' %}aria-current="page"{% endif %}>Log in</a></li>
+        <li><a href="{% url 'signup' %}" class="btn btn--small">Sign up</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</header>
+
+{% if messages %}
+  <div class="container messages">
+    {% for message in messages %}
+      <p class="form-message form-message--{% if message.tags == 'error' %}error{% else %}success{% endif %}" role="status">{{ message }}</p>
+    {% endfor %}
+  </div>
+{% endif %}
+<main{% block main_class %}{% endblock %}>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">review book</p>
+        <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
+      </div>
+      {% for column in footer_columns %}
+        <div>
+          <h3>{{ column.title }}</h3>
+          <ul>{% for item in column.links %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="footer__bottom">&copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. &gt;_&lt;</p>
+  </div>
+</footer>
+{% endwith %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

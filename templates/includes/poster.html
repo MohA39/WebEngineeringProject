@@ -1,0 +1,6 @@
+{# A movie's poster, or the big first letter when it has none. Usage: {% include 'includes/poster.html' with movie=movie %} #}
+{% if movie.poster %}
+  <img src="{{ movie.poster.url }}" alt="Poster for {{ movie.title }}">
+{% else %}
+  <div class="poster-placeholder" role="img" aria-label="No poster for {{ movie.title }}"><span>{{ movie.title|first|upper }}</span></div>
+{% endif %}

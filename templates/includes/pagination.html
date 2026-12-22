@@ -1,0 +1,11 @@
+{# Previous / page numbers / Next. Needs `page` (a Django Page) and `page_query` (the other filters, kept in every link). #}
+{% if page.paginator.num_pages > 1 %}
+<nav class="movie-pagination" aria-label="Pagination">
+  {% if page.has_previous %}<a class="btn btn--small btn--light" href="?{% if page_query %}{{ page_query }}&{% endif %}page={{ page.previous_page_number }}">&larr; Previous</a>{% endif %}
+  {% for n in page.paginator.page_range %}
+    <a class="page-number{% if n == page.number %} page-number--current{% endif %}" href="?{% if page_query %}{{ page_query }}&{% endif %}page={{ n }}" {% if n == page.number %}aria-current="page"{% endif %}>{{ n }}</a>
+  {% endfor %}
+  {% if page.has_next %}<a class="btn btn--small btn--light" href="?{% if page_query %}{{ page_query }}&{% endif %}page={{ page.next_page_number }}">Next &rarr;</a>{% endif %}
+  <span class="page-label">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+</nav>
+{% endif %}

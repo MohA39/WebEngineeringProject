@@ -1,0 +1,73 @@
+.user-table-wrap { 
+    max-width:100%; 
+    overflow-x:auto; border:3px solid var(--navy);
+    background:#fff; box-shadow:var(--shadow); 
+    margin-top:1rem; 
+}
+
+.user-table { 
+    width:100%; 
+    border-collapse:collapse; 
+    text-align:left; 
+}
+
+.user-table th,.user-table td {
+    border-bottom:1px solid #e3ded1; 
+    padding:.85rem 1rem; 
+    vertical-align:middle; 
+}
+
+.user-table th { 
+    font-family:var(--font-display); 
+    text-transform:uppercase; 
+    background:var(--sand); 
+}
+
+.user-table td { 
+    overflow-wrap:anywhere; 
+}
+
+.user-actions { 
+    display:flex; 
+    gap:.6rem; flex-wrap:wrap; 
+    align-items:center; 
+}
+
+.user-actions select { 
+    min-width:8rem; 
+    max-width:11rem; 
+    padding:.35rem; 
+}
+
+.user-actions .btn { 
+    white-space:nowrap; 
+}
+
+@media(max-width:650px){ 
+    .user-table th,.user-table td { 
+        padding:.55rem; 
+    } 
+}
+/* account status badges */
+.account-status {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: .8rem;
+    text-transform: uppercase;
+    padding: .2rem .7rem;
+    border: 2px solid var(--navy);
+    border-radius: 3px;
+}
+.account-status--active { background: var(--mint); color: var(--navy); }
+.account-status--pending { background: var(--sand); color: var(--navy); }
+.account-status--deactivated { background: #e3ded1; color: var(--brown); }
+
+/* "Add an admin account" panel */
+.add-admin { margin-bottom: 2rem; }
+.add-admin summary { list-style: none; cursor: pointer; display: inline-block; }
+.add-admin summary::-webkit-details-marker { display: none; }
+.add-admin form { margin-top: 1rem; max-width: none; }
+
+/* Phase 3: keep the ID and the status badge on one line in the narrow table */
+.user-table td:first-child, .account-status { white-space: nowrap; }
