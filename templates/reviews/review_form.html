@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% if review %}Edit review{% else %}Write a review{% endif %}{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+  <link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'movie_list' %}">Movies</a> / {% if review %}<a href="{% url 'my_reviews' %}">My reviews</a> / Edit review{% else %}Write a review{% endif %}</p>
+    <h1>{% if review %}Edit your review{% else %}Write a review{% endif %}</h1>
+    <p class="lead">
+      {% if review %}Saving sends your review back to an admin for approval.{% else %}Rate a film and tell the club what you thought. Reviews require admin approval.{% endif %}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="form-panel">
+      {% if review.status == 'Rejected' %}
+        <div class="rejection-note"><strong>Rejection message from admin:</strong><p>{{ review.rejection_message }}</p></div>
+      {% endif %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include 'reviews/_review_fields.html' %}
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

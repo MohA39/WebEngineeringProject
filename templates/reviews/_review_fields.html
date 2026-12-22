@@ -1,0 +1,13 @@
+{# The review form's fields and buttons; used on the Write/Edit page and the movie details page. #}
+{% for error in form.non_field_errors %}<p class="form-message form-message--error" role="alert">{{ error }}</p>{% endfor %}
+{% if form.movie %}
+  {% include 'includes/form_row.html' with field=form.movie %}
+{% else %}
+  <div class="form-row"><strong>Movie: </strong>{{ form.fixed_movie.title }}</div>
+{% endif %}
+{% include 'includes/form_row.html' with field=form.rating %}
+{% include 'includes/form_row.html' with field=form.comment %}
+<div class="form-actions">
+  <button type="submit" class="btn">{% if form.resubmitting %}Resubmit review{% elif form.instance.pk %}Save changes{% else %}Submit review{% endif %}</button>
+  <a class="btn btn--light" href="{% url 'my_reviews' %}">My reviews</a>
+</div>

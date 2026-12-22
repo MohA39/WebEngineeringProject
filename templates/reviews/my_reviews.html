@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static movie_tags %}
+{% block title %}My reviews{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+  <link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'movie_list' %}">Movies</a> / My reviews</p>
+    <h1>My reviews</h1>
+    <p class="lead">Track your review status, edit your own reviews, and see the reason for any rejection.</p>
+    <a class="btn" href="{% url 'review_submit' %}">Write another review</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="review-list">
+      {% for review in reviews %}
+        <article class="review-card">
+          <div class="review-card__head">
+            <h2><a href="{% url 'movie_detail' review.movie_id %}">{{ review.movie.title }}</a></h2>
+            {% include 'reviews/_status.html' with status=review.status %}
+          </div>
+          <p class="review-card__meta"><span class="stars">{{ review.rating|stars }}</span> {{ review.rating }} / 5 &middot; Submitted {{ review.review_date|date:'j M Y' }}</p>
+          <p class="review-card__text">{{ review.comment }}</p>
+          {% if review.status == 'Rejected' %}
+            <div class="rejection-note"><strong>Rejection message from admin:</strong><p>{{ review.rejection_message|default:'No reason was provided.' }}</p></div>
+          {% endif %}
+          <div class="review-actions">
+            <a class="btn btn--small btn--light" href="{% url 'review_edit' review.pk %}">{% if review.status == 'Rejected' %}Edit and resubmit{% else %}Edit review{% endif %}</a>
+            <a class="btn btn--small btn--reject" href="{% url 'review_delete' review.pk %}">Delete</a>
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-state">
+          <h2>No reviews yet</h2>
+          <p>Write your first review to see it here.</p>
+          <a class="btn" href="{% url 'review_submit' %}">Write a review</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

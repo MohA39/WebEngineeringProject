@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static movie_tags %}
+{% block title %}Reject review{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+  <link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'review_queue' %}">Review queue</a> / Reject review</p>
+    <h1>Reject review</h1>
+    <p class="lead">Explain why a Pending review can't be published; the author will see your message.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <article class="review-card review-card--summary">{% include 'reviews/_review_summary.html' %}</article>
+    <div class="form-panel">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include 'includes/form_row.html' with field=form.message %}
+        <div class="form-actions">
+          <button type="submit" class="btn btn--reject">Reject review</button>
+          <a href="{% url 'review_queue' %}" class="btn btn--light">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

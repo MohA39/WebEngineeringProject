@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static movie_tags %}
+{% block title %}Review queue{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+  <link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'home' %}">Home</a> / Review queue</p>
+    <h1>Review queue</h1>
+    <p class="lead">Approve or reject each Pending review. Rejections must include a reason.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="lead"><span id="pending-count">{{ pending }}</span> pending &middot; {{ total }} total review{{ total|pluralize }}</p>
+    {# Messages from the Ajax approve/reject (review-queue.js) appear here #}
+    <p id="queue-message" class="form-message" role="status" aria-live="polite" hidden></p>
+    <div class="review-list">
+      {% for review in page %}
+        <article class="review-card" id="review-{{ review.pk }}">
+          {% include 'reviews/_review_summary.html' %}
+          {% if review.status == 'Rejected' %}
+            <div class="rejection-note"><strong>Reason: </strong>{{ review.rejection_message }}</div>
+          {% elif review.status == 'Pending' %}
+            <div class="review-actions">
+              <form method="post" action="{% url 'review_approve' review.pk %}" data-ajax="decide">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" class="btn btn--small">Approve</button>
+              </form>
+              <a class="btn btn--small btn--light" href="{% url 'review_reject' review.pk %}">Rejection page</a>
+            </div>
+            {# <details> opens the inline rejection form without any JavaScript #}
+            <details class="rejection-inline">
+              <summary class="btn btn--small btn--reject">Reject</summary>
+              <form method="post" action="{% url 'review_reject' review.pk %}" novalidate data-ajax="decide">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <label for="reject-msg-{{ review.pk }}">Rejection message (required)</label>
+                <textarea id="reject-msg-{{ review.pk }}" name="message" rows="3" maxlength="300" placeholder="Reason for rejecting this review..."></textarea>
+                <div class="review-actions"><button type="submit" class="btn btn--small btn--reject">Confirm rejection</button></div>
+              </form>
+            </details>
+          {% endif %}
+        </article>
+      {% empty %}
+        <p class="empty-state">No reviews to manage yet.</p>
+      {% endfor %}
+    </div>
+    {% include 'includes/pagination.html' %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/ajax.js' %}" defer></script>
+  <script src="{% static 'js/review-queue.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static movie_tags %}
+{% block title %}Delete review{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+  <link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'my_reviews' %}">My reviews</a> / Delete review</p>
+    <h1>Delete review?</h1>
+    <p class="lead">Delete your review of &ldquo;{{ review.movie.title }}&rdquo;? This cannot be undone.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <article class="review-card review-card--summary">
+      <div class="review-card__head"><h2>{{ review.movie.title }}</h2>{% include 'reviews/_status.html' with status=review.status %}</div>
+      <p class="review-card__meta"><span class="stars">{{ review.rating|stars }}</span> {{ review.rating }} / 5 &middot; Submitted {{ review.review_date|date:'j M Y' }}</p>
+      <p class="review-card__text">{{ review.comment }}</p>
+    </article>
+    <form method="post" class="review-actions">
+      {% csrf_token %}
+      <a href="{% url 'my_reviews' %}" class="btn btn--light">Cancel</a>
+      <button type="submit" class="btn btn--reject">Delete review</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
