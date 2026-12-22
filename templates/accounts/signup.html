@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign up{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+{% block main_class %} class="form-page"{% endblock %}
+
+{% block content %}
+<div class="form-box">
+  <h1>Sign up</h1>
+  <p>Create an account to browse movies and submit reviews.</p>
+
+  {% for error in form.non_field_errors %}
+    <p class="form-message form-message--error" role="alert">{{ error }}</p>
+  {% endfor %}
+
+  <form method="post" novalidate data-username-check="{% url 'check_username' %}">
+    {% csrf_token %}
+    {% include 'includes/field.html' with field=form.username %}
+    {% include 'includes/field.html' with field=form.email %}
+    {% include 'includes/field.html' with field=form.password1 %}
+    {% include 'includes/field.html' with field=form.password2 %}
+    {% include 'includes/field.html' with field=form.role %}
+    <button type="submit" class="btn">Sign up</button>
+  </form>
+
+  <p class="link">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/ajax.js' %}" defer></script>
+  <script src="{% static 'js/username-check.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Manage users{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+  <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+  <link rel="stylesheet" href="{% static 'css/super-admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="section section--mint">
+  <div class="container">
+    <span class="tag tag--sand">Super Admin only</span>
+    <h1>Manage users</h1>
+    <p class="lead">Approve admin requests, change roles, deactivate or delete accounts, and add new admins.
+      When an admin is demoted or deleted, their movies are handed over to you. You cannot modify your own account.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <details class="add-admin" {% if add_open %}open{% endif %}>
+      <summary class="btn btn--light">+ Add an admin account</summary>
+      <form method="post" action="{% url 'user_add_admin' %}" class="form-panel" novalidate data-username-check="{% url 'check_username' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <p class="hint">Admins you create here are active straight away, no approval needed.</p>
+        {% for error in add_form.non_field_errors %}<p class="form-message form-message--error" role="alert">{{ error }}</p>{% endfor %}
+        <div class="search-grid">
+          {% for field in add_form %}
+            <div>
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        <button type="submit" class="btn">Create admin</button>
+      </form>
+    </details>
+
+    <form method="get" class="search-box" novalidate>
+      <div class="search-grid">
+        {% for field in filters %}
+          <div>
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      <div class="search-actions">
+        <button type="submit" class="btn">Filter</button>
+        <a href="{% url 'manage_users' %}" class="btn btn--light">Clear</a>
+      </div>
+    </form>
+
+    <p class="lead" role="status">
+      {{ total }} registered account{{ total|pluralize }} &middot; {{ pending }} pending admin request{{ pending|pluralize }}
+      {% if page.paginator.count != total %}&middot; {{ page.paginator.count }} match the filters{% endif %}
+    </p>
+
+    <div class="user-table-wrap">
+      <table class="user-table">
+        <thead>
+          <tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Reviews</th><th>Movies</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for account in page %}
+            <tr>
+              <td>{{ account.pk }}</td>
+              <td>{{ account.username }}</td>
+              <td>{{ account.email }}</td>
+              <td>
+                {% if not account.protected and account.status == 'active' %}
+                  {# The role select and Save button belong to the form at the end of this row. #}
+                  <select name="role" form="role-{{ account.pk }}" aria-label="Role for {{ account.username }}">
+                    {% for value, label in roles %}<option value="{{ value }}" {% if account.role == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                  </select>
+                {% else %}
+                  {{ account.get_role_display }}
+                {% endif %}
+              </td>
+              <td><span class="account-status account-status--{{ account.status }}">{{ account.get_status_display }}</span></td>
+              <td>{{ account.review_total }}</td>
+              <td>{{ account.movie_total }}</td>
+              <td>
+                {% if account.protected %}
+                  {% if account.pk == user.pk %}Your account &mdash; protected{% else %}Protected{% endif %}
+                {% else %}
+                  <div class="user-actions">
+                    {% if account.status == 'pending' %}
+                      {% include 'accounts/_status_button.html' with status='active' label='Approve' style='' %}
+                      <a class="btn btn--small btn--light" href="{% url 'user_delete' account.pk %}?next={{ request.get_full_path|urlencode }}">Reject</a>
+                    {% else %}
+                      {% if account.status == 'active' %}
+                        <form method="post" action="{% url 'user_role' account.pk %}" id="role-{{ account.pk }}">
+                          {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                          <button type="submit" class="btn btn--small btn--light">Save role</button>
+                        </form>
+                        {% include 'accounts/_status_button.html' with status='deactivated' label='Deactivate' style='btn--light' %}
+                      {% else %}
+                        {% include 'accounts/_status_button.html' with status='active' label='Reactivate' style='btn--light' %}
+                      {% endif %}
+                      <a class="btn btn--small" href="{% url 'user_delete' account.pk %}?next={{ request.get_full_path|urlencode }}">Delete</a>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="8">No accounts match these filters.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include 'includes/pagination.html' %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/ajax.js' %}" defer></script>
+  <script src="{% static 'js/username-check.js' %}" defer></script>
+  <script src="{% static 'js/manage-users.js' %}" defer></script>
+{% endblock %}

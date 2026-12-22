@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Access denied{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+{% block main_class %} class="form-page"{% endblock %}
+
+{% block content %}
+<div class="form-box denied">
+  <p class="code">403</p>
+  <h1>Access denied</h1>
+  <p>{% if reason %}{{ reason }}{% else %}You don't have permission to open this page. It may be for admins only, or for another role.{% endif %}</p>
+  <a class="btn" href="{% url 'home' %}">Back to home</a>
+</div>
+{% endblock %}

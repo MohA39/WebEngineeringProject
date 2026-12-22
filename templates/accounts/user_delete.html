@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% if account.status == 'pending' %}Reject request{% else %}Delete account{% endif %}{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+  <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'manage_users' %}">Manage users</a> / {% if account.status == 'pending' %}Reject request{% else %}Delete account{% endif %}</p>
+    <span class="tag tag--sand">Super Admin only</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="confirm-box" role="alert">
+      {% if account.status == 'pending' %}
+        <h2>Reject {{ account.username }}&rsquo;s admin request?</h2>
+        <p>The request and the account are removed. They can sign up again later.</p>
+      {% else %}
+        <p class="confirm-box__warning">&#9888; Warning: this action is permanent</p>
+        <h2>Delete {{ account.username }}?</h2>
+        <p>This deletes the account and {{ reviews }} review{{ reviews|pluralize }} written by them.
+          {% if movies %}Their {{ movies }} movie{{ movies|pluralize }} will be handed over to you.{% endif %}
+          This cannot be undone.</p>
+      {% endif %}
+      <div class="confirm-facts">
+        <p><strong>Username:</strong> {{ account.username }}</p>
+        <p><strong>Email:</strong> {{ account.email }}</p>
+        <p><strong>Role:</strong> {{ account.get_role_display }}</p>
+        <p><strong>Status:</strong> {{ account.get_status_display }}</p>
+      </div>
+      <form method="post" class="form-actions">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn--danger">{% if account.status == 'pending' %}Reject request{% else %}Delete account{% endif %}</button>
+        <a href="{{ next }}" class="btn btn--light">Cancel</a>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

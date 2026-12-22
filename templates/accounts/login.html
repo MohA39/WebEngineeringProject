@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Log in{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+{% block main_class %} class="form-page"{% endblock %}
+
+{% block content %}
+<div class="form-box">
+  <h1>Log in</h1>
+  <p>Welcome back! Log in to rate movies and check on your reviews.</p>
+
+  {% for error in form.non_field_errors %}
+    <p class="form-message form-message--error" role="alert">{{ error }}</p>
+  {% endfor %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include 'includes/field.html' with field=form.username %}
+    {% include 'includes/field.html' with field=form.password %}
+    <button type="submit" class="btn">Log in</button>
+  </form>
+
+  <p class="link">New here? <a href="{% url 'signup' %}">Create an account</a></p>
+</div>
+{% endblock %}
