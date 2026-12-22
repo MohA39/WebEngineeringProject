@@ -28,7 +28,6 @@
         <p><strong>Release year:</strong> {{ movie.release_year }}</p>
         <p><strong>Director:</strong> {{ movie.director }}</p>
       </div>
-      {# Deleting changes data, so it is a POST form with a CSRF token, never a plain link. #}
       <form method="post" class="form-actions">
         {% csrf_token %}
         <button type="submit" class="btn btn--danger">Yes, delete this movie</button>

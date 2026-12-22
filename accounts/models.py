@@ -1,9 +1,8 @@
-
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
+
 class User(AbstractUser):
-    """Django's built-in user (username, hashed password, login) plus our role and status."""
 
     class Role(models.TextChoices):
         USER = "user", "User"
@@ -27,13 +26,11 @@ class User(AbstractUser):
         default=Status.ACTIVE
     )
 
+    # the super admin can do everything an admin can
     @property
     def is_admin(self):
-        """Admin pages are open to admins and the Super Admin."""
-        return self.role in {self.Role.ADMIN, self.Role.SUPERADMIN}
+        return self.role in [self.Role.ADMIN, self.Role.SUPERADMIN]
 
     @property
     def is_superadmin(self):
-        """Super Admin pages are open only to the Super Admin."""
         return self.role == self.Role.SUPERADMIN
-    

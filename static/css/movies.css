@@ -362,9 +362,7 @@
 
 
 
-/* ---- elements created by JavaScript ---- */
-
-/* movies that have no poster image */
+/* movies without a poster */
 .poster-placeholder {
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -410,7 +408,7 @@
 .page-number--current { background:var(--sand); }
 .page-label { font-size:.9rem; color:var(--brown); }
 
-/* Admin movie form: poster preview and checkbox row */
+/* poster in the movie form */
 .poster-preview { max-width: 10rem; margin-top: .8rem; }
 .poster-preview img { width: 100%; display: block; border: 3px solid var(--navy); border-radius: var(--radius); }
 .poster-preview .poster-placeholder { font-size: 3rem; border: 3px solid var(--navy); border-radius: var(--radius); }

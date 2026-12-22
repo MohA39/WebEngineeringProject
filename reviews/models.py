@@ -21,7 +21,7 @@ class Review(models.Model):
 
     class Meta:
         ordering = ['-review_date', '-id']
-        constraints = [  # one review per user per movie
+        constraints = [
             models.UniqueConstraint(fields=['user', 'movie'], name='one_review_per_user_per_movie'),
         ]
 

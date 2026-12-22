@@ -30,7 +30,6 @@
       {% if form.errors %}<p class="form-message form-message--error" role="alert">Please fix the highlighted fields.</p>{% endif %}
       {% for error in form.non_field_errors %}<p class="form-message form-message--error" role="alert">{{ error }}</p>{% endfor %}
 
-      {# enctype is needed for the poster upload; novalidate leaves every check to Django #}
       <form method="post" enctype="multipart/form-data" novalidate>
         {% csrf_token %}
         {% if editing %}

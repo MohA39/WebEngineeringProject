@@ -22,9 +22,18 @@
     <ul class="navbar__links">
       <li><a href="{% url 'home' %}" {% if url_name == 'home' %}aria-current="page"{% endif %}>Home</a></li>
       {% if user_obj.is_authenticated %}
-        {% for item in nav_links %}
-          <li><a href="{{ item.url }}" {% if item.current %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
-        {% endfor %}
+        {% if user_obj.is_admin %}
+          {% if user_obj.is_superadmin %}
+            <li><a href="{% url 'manage_users' %}" {% if url_name == 'manage_users' %}aria-current="page"{% endif %}>Manage users</a></li>
+          {% endif %}
+          <li><a href="{% url 'manage_movies' %}" {% if url_name == 'manage_movies' %}aria-current="page"{% endif %}>Manage movies</a></li>
+          <li><a href="{% url 'movie_add' %}" {% if url_name == 'movie_add' %}aria-current="page"{% endif %}>Add movie</a></li>
+          <li><a href="{% url 'review_queue' %}" {% if url_name == 'review_queue' %}aria-current="page"{% endif %}>Review queue</a></li>
+        {% else %}
+          <li><a href="{% url 'movie_list' %}" {% if url_name == 'movie_list' %}aria-current="page"{% endif %}>Movies</a></li>
+          <li><a href="{% url 'review_submit' %}" {% if url_name == 'review_submit' %}aria-current="page"{% endif %}>Write a review</a></li>
+          <li><a href="{% url 'my_reviews' %}" {% if url_name == 'my_reviews' %}aria-current="page"{% endif %}>My reviews</a></li>
+        {% endif %}
         <li><span class="navbar__user">{{ user_obj.username }}</span></li>
         <li>
           <form method="post" action="{% url 'logout' %}" class="navbar__logout">
@@ -58,12 +67,39 @@
         <p class="footer__brand">review book</p>
         <p>Review book! a website made for film reviewing, written by the people who watched them on repeat.</p>
       </div>
-      {% for column in footer_columns %}
-        <div>
-          <h3>{{ column.title }}</h3>
-          <ul>{% for item in column.links %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul>
-        </div>
-      {% endfor %}
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          {% if user_obj.is_authenticated and not user_obj.is_admin %}
+            <li><a href="{% url 'movie_list' %}">All movies</a></li>
+            <li><a href="{% url 'movie_search' %}">Search</a></li>
+          {% endif %}
+        </ul>
+      </div>
+      <div>
+        {% if not user_obj.is_authenticated %}
+          <h3>Account</h3>
+          <ul>
+            <li><a href="{% url 'login' %}">Log in</a></li>
+            <li><a href="{% url 'signup' %}">Sign up</a></li>
+          </ul>
+        {% elif user_obj.is_admin %}
+          <h3>Admin</h3>
+          <ul>
+            {% if user_obj.is_superadmin %}<li><a href="{% url 'manage_users' %}">Manage users</a></li>{% endif %}
+            <li><a href="{% url 'manage_movies' %}">Manage movies</a></li>
+            <li><a href="{% url 'movie_add' %}">Add movie</a></li>
+            <li><a href="{% url 'review_queue' %}">Review queue</a></li>
+          </ul>
+        {% else %}
+          <h3>Account</h3>
+          <ul>
+            <li><a href="{% url 'review_submit' %}">Write a review</a></li>
+            <li><a href="{% url 'my_reviews' %}">My reviews</a></li>
+          </ul>
+        {% endif %}
+      </div>
     </div>
     <p class="footer__bottom">&copy; 2026 review book &mdash; a student group project. Film titles belong to their respective owners. &gt;_&lt;</p>
   </div>

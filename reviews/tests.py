@@ -1,8 +1,3 @@
-"""Reviews: write, edit, resubmit, delete, My reviews, and the admin queue.  Run with:  python manage.py test reviews
-
-The starter data gives sara_m a Pending review of "10 Things I Hate About You" and a Rejected
-review of "The Princess Diaries"; omar_k and user123 also have Pending reviews.
-"""
 import io
 
 from django.core.management import call_command
@@ -10,7 +5,6 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from accounts.models import User
 from movies.models import Movie
 
 from .models import Review
@@ -61,7 +55,7 @@ class WriteReviewTests(ReviewTestCase):
         return self.client.post(reverse('review_submit'), data)
 
     def test_new_review_is_pending(self):
-        movie = self.movie('The Breakfast Club')  # sara_m hasn't reviewed it yet
+        movie = self.movie('The Breakfast Club')
         response = self.post(movie=movie.pk, rating=5, comment=f'  {COMMENT}  ')
         self.assertRedirects(response, reverse('my_reviews'))
         review = self.review('sara_m', movie.title)
@@ -79,30 +73,27 @@ class WriteReviewTests(ReviewTestCase):
 
     def test_one_review_per_movie(self):
         response = self.post(movie=self.movie('10 Things I Hate About You').pk, rating=3, comment=COMMENT)
-        self.assertIn('You already have a Pending review for this movie.', response.context['form'].errors['movie'][0])
+        self.assertIn('You already have a review for this movie.', response.context['form'].errors['movie'][0])
         self.assertEqual(Review.objects.filter(user__username='sara_m').count(), 2)
 
-    def test_writing_again_after_rejection_resubmits(self):
+    def test_editing_a_rejected_review_resubmits_it(self):
         rejected = self.review('sara_m', 'The Princess Diaries')
-        response = self.post(movie=rejected.movie_id, rating=3, comment=COMMENT)
+        self.login('sara_m')
+        response = self.client.post(reverse('review_edit', args=[rejected.pk]), {'rating': 3, 'comment': COMMENT})
         self.assertRedirects(response, reverse('my_reviews'))
         rejected.refresh_from_db()
         self.assertEqual((rejected.status, rejected.rejection_message, rejected.comment), ('Pending', '', COMMENT))
-        self.assertEqual(Review.objects.filter(user__username='sara_m').count(), 2)  # same review, not a new one
 
-    def test_form_on_details_page(self):
+    def test_details_page_shows_what_the_user_can_do(self):
         self.login('sara_m')
-        movie = self.movie('The Breakfast Club')
-        page = self.client.get(reverse('movie_detail', args=[movie.pk]))
-        self.assertContains(page, 'name="fixed_movie"')
-        bad = self.client.post(reverse('review_submit'), {'fixed_movie': movie.pk, 'rating': 4, 'comment': 'short'})
-        self.assertEqual(bad.status_code, 400)
-        self.assertContains(bad, 'The Breakfast Club', status_code=400)  # errors shown on the details page
-        self.assertIn('comment', bad.context['review_form'].errors)
-        good = self.client.post(reverse('review_submit'), {'fixed_movie': movie.pk, 'rating': 4, 'comment': COMMENT})
-        self.assertRedirects(good, reverse('my_reviews'))
-        page = self.client.get(reverse('movie_detail', args=[movie.pk]))
-        self.assertNotIn('review_form', page.context)
+        new = self.movie('The Breakfast Club')
+        page = self.client.get(reverse('movie_detail', args=[new.pk]))
+        link = f"{reverse('review_submit')}?movie={new.pk}"
+        self.assertContains(page, link)
+        self.assertContains(self.client.get(link), f'<option value="{new.pk}" selected>')
+        page = self.client.get(reverse('movie_detail', args=[self.movie('The Princess Diaries').pk]))
+        self.assertContains(page, 'Edit and resubmit')
+        page = self.client.get(reverse('movie_detail', args=[self.movie('10 Things I Hate About You').pk]))
         self.assertContains(page, 'You already have a')
 
     def test_admins_get_no_review_form(self):
@@ -115,7 +106,7 @@ class EditDeleteTests(ReviewTestCase):
     def test_editing_an_approved_review_sends_it_back_to_pending(self):
         review = self.review('malak_a', 'Tune in for Love')
         self.login('malak_a')
-        other = self.movie('The Breakfast Club').pk  # a sneaky attempt to move the review to another movie
+        other = self.movie('The Breakfast Club').pk
         self.client.post(reverse('review_edit', args=[review.pk]), {'rating': 2, 'comment': COMMENT, 'movie': other})
         review.refresh_from_db()
         self.assertEqual((review.status, review.rating, review.movie.title), ('Pending', 2, 'Tune in for Love'))
@@ -148,8 +139,8 @@ class QueueTests(ReviewTestCase):
         self.assertEqual((len(statuses), response.context['pending'], response.context['total']), (5, 3, 8))
 
     def test_approve(self):
-        response = self.client.post(reverse('review_approve', args=[self.pending.pk]), {'next': '/reviews/queue/?page=2'})
-        self.assertRedirects(response, '/reviews/queue/?page=2')
+        response = self.client.post(reverse('review_approve', args=[self.pending.pk]))
+        self.assertRedirects(response, reverse('review_queue'))
         self.pending.refresh_from_db()
         self.assertEqual(self.pending.status, 'Approved')
 
@@ -160,11 +151,7 @@ class QueueTests(ReviewTestCase):
         rejected = self.review('sara_m', 'The Princess Diaries')
         self.client.post(reverse('review_approve', args=[rejected.pk]))
         rejected.refresh_from_db()
-        self.assertEqual(rejected.status, 'Rejected')  # unchanged
-
-    def test_unsafe_next_is_ignored(self):
-        response = self.client.post(reverse('review_approve', args=[self.pending.pk]), {'next': 'https://evil.example/'})
-        self.assertRedirects(response, reverse('review_queue'))
+        self.assertEqual(rejected.status, 'Rejected')
 
     def test_reject_needs_a_reason(self):
         url = reverse('review_reject', args=[self.pending.pk])

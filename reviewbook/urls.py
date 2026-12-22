@@ -6,7 +6,7 @@ from . import views
 
 urlpatterns = [
     path('', views.home, name='home'),
-    path('', include('accounts.urls')),   # /signup/  /login/  /logout/
+    path('', include('accounts.urls')),
     path('movies/', include('movies.urls')),
     path('reviews/', include('reviews.urls')),
 ]

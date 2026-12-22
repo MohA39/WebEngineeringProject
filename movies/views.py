@@ -1,31 +1,20 @@
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
-from django.views.decorators.http import require_http_methods
+from django.template.defaultfilters import pluralize
 
 from accounts.decorators import deny, not_found, role_required
 from accounts.models import User
-from reviews.forms import ReviewForm
 from reviews.models import Review
 
 from .forms import MovieForm, MovieSearchForm
 from .models import GENRES, Movie
 
-PAGE_SIZE = 6
-USER, ADMIN = User.Role.USER, User.Role.ADMIN  # ADMIN includes the Super Admin
+MOVIES_PER_PAGE = 6
 
 
-def query_without(request, *names):
-    """The current ?query string minus some keys, for links that change one thing (page, genre)."""
-    params = request.GET.copy()
-    for name in names:
-        params.pop(name, None)
-    return params.urlencode()
-
-
-def get_movie(request, pk):
-    """The movie with its rating, or None (the caller then shows the 'not found' page)."""
-    return Movie.objects.with_ratings().select_related('created_by').filter(pk=pk).first()
+def get_movie(pk):
+    return Movie.objects.with_ratings().filter(pk=pk).first()
 
 
 def movie_not_found(request):
@@ -34,115 +23,121 @@ def movie_not_found(request):
                      back, 'Back to movies')
 
 
-# ---------- users: browse and search ----------
+# ---------- users ----------
 
-def browse(request, search_page):
-    """Shared by the Movies page and the Search results page: filters, genre chips, 6 per page."""
+# the Movies page and the Search page show the same list
+def show_movies(request, search_page):
     form = MovieSearchForm(request.GET)
-    results = form.filter(Movie.objects.with_ratings()).order_by('id')  # a fixed order, so pages never repeat a movie
-    page = Paginator(results, PAGE_SIZE).get_page(request.GET.get('page'))
-    selected = form.cleaned_data.get('genre', '')
-    others = query_without(request, 'genre', 'page')
-    chips = [{'label': g or 'All genres', 'active': g == selected,
-              'query': '&'.join(part for part in [others, f'genre={g}' if g else ''] if part)}
-             for g in [''] + GENRES]
+    movies = form.filter(Movie.objects.with_ratings()).order_by('id')
+    page = Paginator(movies, MOVIES_PER_PAGE).get_page(request.GET.get('page'))
 
-    only_genre = selected and not any(form.cleaned_data.get(n) for n in form.fields if n != 'genre')
-    heading = f'{selected} movies' if only_genre else ('Search results' if form.is_filtered else 'All movies')
+    used_filters = [name for name in form.fields if form.cleaned_data.get(name)]
+    selected_genre = form.cleaned_data.get('genre', '')
+    if used_filters == ['genre']:
+        heading = f'{selected_genre} movies'
+    elif used_filters:
+        heading = 'Search results'
+    else:
+        heading = 'All movies'
+
+    # keep the filters in the page links
+    params = request.GET.copy()
+    params.pop('page', None)
+
     return render(request, 'movies/movie_list.html', {
-        'form': form, 'page': page, 'chips': chips, 'heading': heading,
-        'is_filtered': form.is_filtered, 'total': Movie.objects.count(),
-        'page_query': query_without(request, 'page'), 'search_page': search_page,
+        'form': form,
+        'page': page,
+        'page_query': params.urlencode(),
+        'genres': GENRES,
+        'selected_genre': selected_genre,
+        'heading': heading,
+        'is_filtered': bool(used_filters),
+        'total': Movie.objects.count(),
+        'search_page': search_page,
     })
 
 
-@role_required(USER)
+@role_required(User.Role.USER)
 def movie_list(request):
-    return browse(request, search_page=False)
+    return show_movies(request, search_page=False)
 
 
-@role_required(USER)
+@role_required(User.Role.USER)
 def movie_search(request):
-    return browse(request, search_page=True)
+    return show_movies(request, search_page=True)
 
 
-# ---------- users and admins: one movie ----------
-
-@role_required(USER, ADMIN)
+@role_required(User.Role.USER, User.Role.ADMIN)
 def movie_detail(request, pk):
-    return movie_detail_page(request, pk)
-
-
-def movie_detail_page(request, pk, review_form=None):
-    """The details page. Users also get their review: its status, or the form to write/resubmit it.
-    `review_form` is a form that failed validation, so its errors show under the movie."""
-    movie = get_movie(request, pk)
+    movie = get_movie(pk)
     if movie is None:
         return movie_not_found(request)
-    context = {'movie': movie, 'can_manage': movie.can_be_managed_by(request.user),
-               'reviews': movie.reviews.filter(status=Review.Status.APPROVED).select_related('user')}
-    if request.user.role == USER:
-        mine = movie.reviews.filter(user=request.user).first()
-        context['my_review'] = mine
-        if mine is None or mine.status == Review.Status.REJECTED:
-            context['review_form'] = review_form or ReviewForm(user=request.user, movie=movie, instance=mine)
-    return render(request, 'movies/movie_detail.html', context, status=400 if review_form else 200)
+    return render(request, 'movies/movie_detail.html', {
+        'movie': movie,
+        'can_manage': movie.can_be_managed_by(request.user),
+        'reviews': movie.reviews.filter(status=Review.Status.APPROVED).select_related('user'),
+        'my_review': movie.reviews.filter(user=request.user).first(),
+    })
 
 
-# ---------- admins: manage, add, edit, delete ----------
+# ---------- admins ----------
 
-@role_required(ADMIN)
+@role_required(User.Role.ADMIN)
 def manage_movies(request):
     movies = Movie.objects.select_related('created_by')
-    page = Paginator(movies, PAGE_SIZE).get_page(request.GET.get('page'))
+    page = Paginator(movies, MOVIES_PER_PAGE).get_page(request.GET.get('page'))
     for movie in page:
         movie.mine = movie.can_be_managed_by(request.user)
-    return render(request, 'movies/manage_movies.html', {'page': page, 'page_query': query_without(request, 'page')})
+    return render(request, 'movies/manage_movies.html', {'page': page})
 
 
-@role_required(ADMIN)
+@role_required(User.Role.ADMIN)
 def movie_add(request):
-    form = MovieForm(request.POST if request.method == 'POST' else None, request.FILES or None)
-    if form.is_valid():
-        movie = form.save(commit=False)
-        movie.created_by = request.user  # set on the server, never taken from the form
-        movie.save()
-        messages.success(request, f'“{movie.title}” was added.')
-        return redirect('manage_movies')
-    return render(request, 'movies/movie_form.html', {'form': form, 'editing': None})
+    if request.method == 'POST':
+        form = MovieForm(request.POST, request.FILES)
+        if form.is_valid():
+            movie = form.save(commit=False)
+            movie.created_by = request.user
+            movie.save()
+            messages.success(request, f'“{movie.title}” was added.')
+            return redirect('manage_movies')
+    else:
+        form = MovieForm()
+    return render(request, 'movies/movie_form.html', {'form': form})
 
 
-@role_required(ADMIN)
+@role_required(User.Role.ADMIN)
 def movie_edit(request, pk):
-    movie = get_movie(request, pk)
+    movie = get_movie(pk)
     if movie is None:
         return movie_not_found(request)
     if not movie.can_be_managed_by(request.user):
         return deny(request, 'You can only edit the movies you added. The Super Admin can edit all of them.')
-    form = MovieForm(request.POST if request.method == 'POST' else None, request.FILES or None, instance=movie)
-    if form.is_valid():
-        form.save()
-        messages.success(request, f'“{movie.title}” was updated.')
-        return redirect('manage_movies')
-    # A failed form has already put the unsaved values on `movie`, so show the stored movie instead.
-    return render(request, 'movies/movie_form.html', {'form': form, 'editing': get_movie(request, pk)})
+    if request.method == 'POST':
+        form = MovieForm(request.POST, request.FILES, instance=movie)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f'“{movie.title}” was updated.')
+            return redirect('manage_movies')
+        movie = get_movie(pk)  # the form changed the movie, so get the saved one again
+    else:
+        form = MovieForm(instance=movie)
+    return render(request, 'movies/movie_form.html', {'form': form, 'editing': movie})
 
 
-@role_required(ADMIN)
-@require_http_methods(['GET', 'POST'])
+@role_required(User.Role.ADMIN)
 def movie_delete(request, pk):
-    movie = get_movie(request, pk)
+    movie = get_movie(pk)
     if movie is None:
         return movie_not_found(request)
     if not movie.can_be_managed_by(request.user):
         return deny(request, 'You can only delete the movies you added. The Super Admin can delete all of them.')
-    review_total = movie.reviews.count()  # every status, as the warning says
+    review_total = movie.reviews.count()
     if request.method == 'POST':
-        title = movie.title
         if movie.poster:
-            movie.poster.delete(save=False)
-        movie.delete()  # its reviews go with it (on_delete=CASCADE)
-        messages.success(request, f'“{title}” was deleted together with {review_total} '
-                                  f'review{"" if review_total == 1 else "s"}.')
+            movie.poster.delete(save=False)  # deletes the image file
+        movie.delete()
+        messages.success(request, f'“{movie.title}” was deleted together with '
+                                  f'{review_total} review{pluralize(review_total)}.')
         return redirect('manage_movies')
     return render(request, 'movies/movie_delete.html', {'movie': movie, 'review_total': review_total})

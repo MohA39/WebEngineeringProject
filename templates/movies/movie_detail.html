@@ -54,17 +54,12 @@
       {% if user.role == 'user' %}
         <div class="review-form-mount" id="your-review">
           <h3>Your review</h3>
-          {% if review_form %}
-            <div class="form-panel">
-              {% if my_review.status == 'Rejected' %}
-                <div class="rejection-note"><strong>Your review was rejected:</strong><p>{{ my_review.rejection_message }}</p></div>
-              {% endif %}
-              <form method="post" action="{% url 'review_submit' %}#your-review" novalidate>
-                {% csrf_token %}
-                <input type="hidden" name="fixed_movie" value="{{ movie.pk }}">
-                {% include 'reviews/_review_fields.html' with form=review_form %}
-              </form>
-            </div>
+          {% if not my_review %}
+            <p>You haven't reviewed this movie yet.</p>
+            <p><a class="btn" href="{% url 'review_submit' %}?movie={{ movie.pk }}">Write a review</a></p>
+          {% elif my_review.status == 'Rejected' %}
+            <div class="rejection-note"><strong>Your review was rejected:</strong><p>{{ my_review.rejection_message }}</p></div>
+            <p><a class="btn" href="{% url 'review_edit' my_review.pk %}">Edit and resubmit</a></p>
           {% else %}
             <p class="form-message">
               You already have a {% include 'reviews/_status.html' with status=my_review.status %} review for this movie.

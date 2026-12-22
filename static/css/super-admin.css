@@ -69,5 +69,4 @@
 .add-admin summary::-webkit-details-marker { display: none; }
 .add-admin form { margin-top: 1rem; max-width: none; }
 
-/* Phase 3: keep the ID and the status badge on one line in the narrow table */
 .user-table td:first-child, .account-status { white-space: nowrap; }

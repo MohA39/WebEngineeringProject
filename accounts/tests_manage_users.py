@@ -1,8 +1,3 @@
-"""Manage users (Super Admin).  Run with:  python manage.py test accounts
-
-Starter data: "admin" (Active, owns all 14 movies), "nour_admin" (Pending admin request),
-four Active users, and the Super Admin.
-"""
 import io
 
 from django.core.management import call_command
@@ -62,7 +57,7 @@ class ListTests(ManageUsersTestCase):
         self.assertEqual(rows[0].username, 'nour_admin')
         self.assertEqual((response.context['total'], response.context['pending']), (7, 1))
         self.assertEqual(next(r for r in rows if r.username == 'admin').movie_total, 14)
-        page2 = self.client.get(reverse('manage_users'), {'page': 2})  # 6 per page; the Super Admin is 7th
+        page2 = self.client.get(reverse('manage_users'), {'page': 2})
         self.assertContains(page2, 'Your account &mdash; protected')
 
     def test_filters(self):
@@ -77,8 +72,8 @@ class ListTests(ManageUsersTestCase):
 
 class StatusTests(ManageUsersTestCase):
     def test_approve_a_request(self):
-        response = self.post('user_status', 'nour_admin', status=ACTIVE, next='/users/?status=pending')
-        self.assertRedirects(response, '/users/?status=pending')
+        response = self.post('user_status', 'nour_admin', status=ACTIVE)
+        self.assertRedirects(response, reverse('manage_users'))
         self.assertEqual(self.account('nour_admin').status, ACTIVE)
         self.assertTrue(self.client.login(username='nour_admin', password='Admin1234'))
 
@@ -95,7 +90,7 @@ class StatusTests(ManageUsersTestCase):
         self.assertFalse(other.get(reverse('home')).context['user'].is_authenticated)
 
     def test_steps_that_are_not_allowed(self):
-        response = self.post('user_status', 'nour_admin', status=DEACTIVATED)  # Pending -> Deactivated
+        response = self.post('user_status', 'nour_admin', status=DEACTIVATED)
         self.assertEqual(self.message(response), 'That status change is not allowed.')
         self.post('user_status', 'omar_k', status='banana')
         self.assertEqual(self.account('omar_k').status, ACTIVE)
@@ -114,7 +109,7 @@ class RoleTests(ManageUsersTestCase):
     def test_rules(self):
         self.assertEqual(self.message(self.post('user_role', 'sara_m', role=User.Role.USER)), 'sara_m is already User.')
         self.post('user_role', 'sara_m', role=User.Role.SUPERADMIN)
-        self.post('user_role', 'nour_admin', role=User.Role.USER)  # pending: not active
+        self.post('user_role', 'nour_admin', role=User.Role.USER)  # still pending
         self.assertEqual((self.account('sara_m').role, self.account('nour_admin').role), ('user', 'admin'))
 
 
@@ -137,10 +132,6 @@ class DeleteAndAddTests(ManageUsersTestCase):
         response = self.post('user_delete', 'nour_admin')
         self.assertEqual(self.message(response), 'nour_admin’s admin request was rejected and removed.')
 
-    def test_cancel_link_stays_on_this_site(self):
-        url = reverse('user_delete', args=[self.account('omar_k').pk])
-        self.assertEqual(self.client.get(url, {'next': 'https://evil.example/'}).context['next'], reverse('manage_users'))
-
     def test_add_admin_is_active_at_once(self):
         data = {'username': 'lina_admin', 'email': 'lina@example.com', 'password1': 'Strong1234', 'password2': 'Strong1234'}
         self.assertRedirects(self.client.post(reverse('user_add_admin'), data), reverse('manage_users'))
@@ -152,5 +143,4 @@ class DeleteAndAddTests(ManageUsersTestCase):
         response = self.client.post(reverse('user_add_admin'), data)
         self.assertEqual(response.status_code, 400)
         self.assertTrue(response.context['add_open'])
-        # password2 also gets Django's own checks ("too short", "too common")
         self.assertEqual(set(response.context['add_form'].errors), {'username', 'email', 'password1', 'password2'})

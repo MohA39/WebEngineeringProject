@@ -10,6 +10,8 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
+import sys
+import tempfile
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -49,7 +51,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
-    'accounts.middleware.ActiveAccountMiddleware',   # logs out accounts that are no longer Active
+    'accounts.middleware.ActiveAccountMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -66,7 +68,6 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'accounts.navigation.navigation',   # navbar + footer links for the current role
             ],
         },
     },
@@ -124,10 +125,13 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static',]
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
-TEST_RUNNER = 'reviewbook.test_runner.TempMediaRunner'   # tests never write to media/
+
+# tests save their posters in a temp folder, not in media/
+if 'test' in sys.argv:
+    MEDIA_ROOT = Path(tempfile.mkdtemp())
 
 # Accounts
-AUTH_USER_MODEL = 'accounts.User'     # switched on in step 2, together with the model
+AUTH_USER_MODEL = 'accounts.User'
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "login"

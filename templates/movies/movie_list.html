@@ -75,8 +75,9 @@
     </div>
 
     <div class="genre-chips" aria-label="Filter by genre">
-      {% for chip in chips %}
-        <a class="genre-chip{% if chip.active %} genre-chip--active{% endif %}" href="?{{ chip.query }}" {% if chip.active %}aria-current="true"{% endif %}>{{ chip.label }}</a>
+      <a class="genre-chip{% if not selected_genre %} genre-chip--active{% endif %}" href="?">All genres</a>
+      {% for genre in genres %}
+        <a class="genre-chip{% if genre == selected_genre %} genre-chip--active{% endif %}" href="?genre={{ genre|urlencode }}">{{ genre }}</a>
       {% endfor %}
     </div>
 

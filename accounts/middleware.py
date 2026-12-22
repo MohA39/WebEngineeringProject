@@ -5,8 +5,7 @@ from .models import User
 
 
 class ActiveAccountMiddleware:
-    """Logs out anyone whose account stopped being Active while they were logged in
-    (for example the Super Admin deactivated it). Runs on every request."""
+    """Logs out a user if the super admin deactivates them while they are logged in."""
 
     def __init__(self, get_response):
         self.get_response = get_response

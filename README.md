@@ -104,21 +104,18 @@ the meantime is still refused.
 |---|---|
 | Clicks **Approve** | The card's badge turns to Approved, its buttons disappear, “Review #17 approved.” and the pending count drops by one. |
 | Opens **Reject**, writes a reason, confirms | The badge turns to Rejected, the reason appears on the card and the count drops. |
-| Confirms a rejection with an empty reason | “A rejection message is required.” under the box; nothing is saved (400). |
+| Confirms a rejection with an empty reason | “A rejection message is required.” on the card; nothing is saved (400). |
 | Another admin already decided that review | “This review does not exist or is no longer Pending…” (409); nothing changes. |
 | Session ended or account deactivated meanwhile | “Your session has ended. Log in again and retry.” (401) |
 | A user (not an admin) sends the request | 403, nothing changes |
 | Server can't be reached | Could not reach the server. Check your connection and try again. |
 
-There is also a small non-Ajax script, `static/js/manage-users.js`. It keeps **Save role**
-disabled until a different role is chosen.
-
 ## Project layout
 
 | Folder | What it holds |
 |---|---|
-| `accounts/` | The user model (role and status) and the sign-up and login forms. Also: the page guards (`decorators.py`), the middleware that logs out deactivated accounts, the Manage users rules (`services.py`) and the navbar/footer links for each role (`navigation.py`). |
+| `accounts/` | The user model (role and status) and the sign-up and login forms. Also: the page guards (`decorators.py`), the middleware that logs out deactivated accounts and the Manage users pages. |
 | `movies/` | The movie model, the browse/search/details pages and add/edit/delete with ownership checks. Also: the poster upload and the `seed_demo` command. |
 | `reviews/` | The review model and the review pages: write/edit/resubmit/delete, My reviews and the review queue. |
 | `reviewbook/` | The project settings, the URLs and the home page with the admin dashboards. |
-| `templates/`, `static/` | The HTML templates, the Phase 2 CSS and the scripts above. |
+| `templates/`, `static/` | The HTML templates (the navbar for each role is in `base.html`), the Phase 2 CSS and the scripts above. |

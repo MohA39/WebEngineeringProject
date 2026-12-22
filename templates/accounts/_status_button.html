@@ -1,7 +1,5 @@
-{# One status-change button (Approve / Deactivate / Reactivate) as a small POST form. #}
 <form method="post" action="{% url 'user_status' account.pk %}">
   {% csrf_token %}
-  <input type="hidden" name="next" value="{{ request.get_full_path }}">
   <input type="hidden" name="status" value="{{ status }}">
   <button type="submit" class="btn btn--small {{ style }}">{{ label }}</button>
 </form>

@@ -35,9 +35,8 @@
       </div>
       <form method="post" class="form-actions">
         {% csrf_token %}
-        <input type="hidden" name="next" value="{{ next }}">
         <button type="submit" class="btn btn--danger">{% if account.status == 'pending' %}Reject request{% else %}Delete account{% endif %}</button>
-        <a href="{{ next }}" class="btn btn--light">Cancel</a>
+        <a href="{% url 'manage_users' %}" class="btn btn--light">Cancel</a>
       </form>
     </div>
   </div>

@@ -25,7 +25,18 @@
       {% endif %}
       <form method="post" novalidate>
         {% csrf_token %}
-        {% include 'reviews/_review_fields.html' %}
+        {% for error in form.non_field_errors %}<p class="form-message form-message--error" role="alert">{{ error }}</p>{% endfor %}
+        {% if form.movie %}
+          {% include 'includes/form_row.html' with field=form.movie %}
+        {% else %}
+          <div class="form-row"><strong>Movie: </strong>{{ review.movie.title }}</div>
+        {% endif %}
+        {% include 'includes/form_row.html' with field=form.rating %}
+        {% include 'includes/form_row.html' with field=form.comment %}
+        <div class="form-actions">
+          <button type="submit" class="btn">{% if review.status == 'Rejected' %}Resubmit review{% elif review %}Save changes{% else %}Submit review{% endif %}</button>
+          <a class="btn btn--light" href="{% url 'my_reviews' %}">My reviews</a>
+        </div>
       </form>
     </div>
   </div>

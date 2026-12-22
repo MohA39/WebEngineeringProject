@@ -161,13 +161,6 @@ input, select, textarea {
 
 
 
-/* =========================================
-   Shared pieces used by the JavaScript
-========================================= */
-
-/* hide a guarded page until auth.js has approved the visitor (see js/auth.js) */
-html[data-guard]:not(.guard-ok) body { visibility: hidden; }
-
 .navbar__user {
   font-family: var(--font-display); font-weight: 800; font-size: .9rem;
   background: var(--sand); padding: .2rem .7rem; border-radius: 3px; color: var(--navy);
@@ -208,9 +201,6 @@ dialog h2 { font-size: 1.8rem; }
 /* stars on cards */
 .stars { color: var(--red); letter-spacing: .1em; }
 
-/* =========================================
-   Django templates (Phase 3)
-========================================= */
 .messages { padding-top: 1rem; }
 .messages .form-message { margin: 0 0 .5rem; }
 .navbar__logout { margin: 0; }

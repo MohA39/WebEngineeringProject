@@ -1,4 +1,3 @@
-"""Run with:  python manage.py test accounts"""
 from django.http import HttpResponse
 from django.test import TestCase, override_settings
 from django.urls import path, reverse
@@ -7,7 +6,7 @@ from .decorators import role_required
 from .models import User
 
 
-# Three tiny pages, used only by these tests, to check the role guards.
+# simple pages to test role_required
 @role_required(User.Role.USER)
 def user_page(request):
     return HttpResponse('user page')
@@ -68,7 +67,7 @@ class SignUpTests(TestCase):
         form = self.post(username='SARA_M', email='not-an-email', password2='Different1234').context['form']
         self.assertIn('That username is already taken.', form.errors['username'])
         self.assertIn('Enter a valid email address.', form.errors['email'])
-        self.assertTrue(form.errors['password2'])  # the two passwords don't match
+        self.assertTrue(form.errors['password2'])
         form = self.post(username='a!', password1='alllowercase1', password2='alllowercase1').context['form']
         self.assertIn('Use 3-20 letters, digits or underscores.', form.errors['username'])
         self.assertTrue(any('uppercase' in e for e in form.errors['password1']))
@@ -90,9 +89,16 @@ class LoginTests(TestCase):
         make('sara_m')
         self.assertRedirects(self.login('sara_m'), reverse('home'))
         self.assertEqual(self.client.get(reverse('home')).context['user'].username, 'sara_m')
-        self.assertEqual(self.client.get(reverse('logout')).status_code, 405)  # logout only by POST
+        self.assertEqual(self.client.get(reverse('logout')).status_code, 405)
         self.assertRedirects(self.client.post(reverse('logout')), reverse('login'))
         self.assertFalse(self.client.get(reverse('home')).context['user'].is_authenticated)
+
+    def test_next_only_inside_our_site(self):
+        make('sara_m')
+        data = {'username': 'sara_m', 'password': 'Strong1234x'}
+        self.assertRedirects(self.client.post(reverse('login') + '?next=/movies/', data), '/movies/')
+        self.client.logout()
+        self.assertRedirects(self.client.post(reverse('login') + '?next=https://evil.example/', data), reverse('home'))
 
     def test_username_is_case_insensitive(self):
         make('sara_m')
@@ -108,7 +114,6 @@ class LoginTests(TestCase):
         make('gone', status=User.Status.DEACTIVATED)
         self.assertIn('waiting for Super Admin approval', self.error(self.login('nour')))
         self.assertIn('deactivated', self.error(self.login('gone')))
-        # A wrong password never reveals the status.
         self.assertEqual(self.error(self.login('nour', 'wrong')), 'Invalid username or password')
 
     def test_deactivated_while_logged_in_is_logged_out(self):

@@ -1,4 +1,4 @@
-{% load movie_tags %}{# Header, meta and text of a review in the admin pages. #}
+{% load movie_tags %}
 <div class="review-card__head"><h2>{{ review.movie.title }}</h2>{% include 'reviews/_status.html' with status=review.status %}</div>
 <p class="review-card__meta">Review #{{ review.pk }} &middot; by {{ review.user.username }} &middot; Submitted {{ review.review_date|date:'j M Y' }}</p>
 <p class="review-card__meta"><span class="stars">{{ review.rating|stars }}</span> {{ review.rating }} / 5</p>

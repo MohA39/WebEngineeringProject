@@ -1,8 +1,8 @@
 """
-python manage.py seed_demo          loads the demo accounts, movies and reviews (same data as Phase 2)
-python manage.py seed_demo --reset  deletes all accounts, movies and reviews first, then loads them again
+Demo data for the site.
 
-Demo logins: superadmin / Super1234, admin / Admin1234, sara_m / User1234 (nour_admin is a pending admin).
+python manage.py seed_demo          loads the data
+python manage.py seed_demo --reset  deletes everything first, then loads it again
 """
 from datetime import date
 from pathlib import Path
@@ -30,7 +30,7 @@ USERS = [
     ('superadmin', 'superadmin@reviewbook.com', 'Super1234', Role.SUPERADMIN, Status.ACTIVE),
 ]
 
-# title, genre, year, director, description, poster file (or None). All created by "admin".
+# title, genre, year, director, description, poster
 MOVIES = [
     ('The Breakfast Club', 'Comedy', 1985, 'John Hughes',
      'Five high-school students from different social circles spend a Saturday in detention together. '
@@ -101,12 +101,11 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--reset', action='store_true', help='Delete existing data first.')
 
-    @transaction.atomic  # all or nothing: a failure leaves the database unchanged
+    @transaction.atomic
     def handle(self, *args, **options):
         if options['reset']:
-            posters = [movie.poster for movie in Movie.objects.exclude(poster='')]
-            # Remove the old poster files too, but only once the new data is safely saved.
-            transaction.on_commit(lambda: [p.storage.delete(p.name) for p in posters])
+            for movie in Movie.objects.exclude(poster=''):
+                movie.poster.delete(save=False)  # deletes the image file
             Review.objects.all().delete()
             Movie.objects.all().delete()
             User.objects.all().delete()
@@ -116,8 +115,8 @@ class Command(BaseCommand):
         users = {}
         for username, email, password, role, status in USERS:
             user = User(username=username, email=email, role=role, status=status)
-            user.set_password(password)  # stored hashed, never as plain text
-            user.full_clean()            # rejects a role or status the model doesn't allow
+            user.set_password(password)
+            user.full_clean()
             user.save()
             users[username] = user
 
@@ -127,8 +126,8 @@ class Command(BaseCommand):
                           description=description, created_by=users['admin'])
             if poster:
                 with open(POSTERS / poster, 'rb') as image:
-                    movie.poster.save(poster, File(image), save=False)  # copies it into media/posters/
-            movie.full_clean()  # same validation the forms will use
+                    movie.poster.save(poster, File(image), save=False)
+            movie.full_clean()
             movie.save()
             movies[title] = movie
 

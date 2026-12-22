@@ -1,8 +1,7 @@
-"""The two Ajax features (see README.md).  Run with:  python manage.py test reviewbook"""
 import io
 
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 
 from accounts.models import User
@@ -50,7 +49,7 @@ class UsernameCheckTests(AjaxTestCase):
 class QueueAjaxTests(AjaxTestCase):
     def setUp(self):
         self.client.login(username='admin', password='Admin1234')
-        self.review = Review.objects.get(user__username='user123')  # Pending
+        self.review = Review.objects.get(user__username='user123')
 
     def approve(self, **extra):
         return self.client.post(reverse('review_approve', args=[self.review.pk]), **{**AJAX, **extra})
@@ -66,7 +65,7 @@ class QueueAjaxTests(AjaxTestCase):
     def test_reject_and_its_validation(self):
         response = self.reject('   ')
         self.assertEqual(response.status_code, 400)
-        self.assertEqual(response.json()['errors']['message'], ['A rejection message is required.'])
+        self.assertEqual(response.json()['message'], 'A rejection message is required.')
         data = self.reject('Please explain your rating.').json()
         self.assertEqual((data['review']['status'], data['review']['rejection_message']),
                          ('Rejected', 'Please explain your rating.'))
@@ -91,7 +90,6 @@ class QueueAjaxTests(AjaxTestCase):
         self.assertEqual(self.approve().status_code, 401)
 
     def test_csrf_is_required(self):
-        from django.test import Client
         strict = Client(enforce_csrf_checks=True)
         strict.login(username='admin', password='Admin1234')
         response = strict.post(reverse('review_approve', args=[self.review.pk]), **AJAX)

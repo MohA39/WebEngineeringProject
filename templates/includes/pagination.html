@@ -1,4 +1,4 @@
-{# Previous / page numbers / Next. Needs `page` (a Django Page) and `page_query` (the other filters, kept in every link). #}
+{# page_query keeps the filters when changing the page #}
 {% if page.paginator.num_pages > 1 %}
 <nav class="movie-pagination" aria-label="Pagination">
   {% if page.has_previous %}<a class="btn btn--small btn--light" href="?{% if page_query %}{{ page_query }}&{% endif %}page={{ page.previous_page_number }}">&larr; Previous</a>{% endif %}

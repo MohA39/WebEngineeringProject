@@ -5,7 +5,6 @@
 
 {% block content %}
 {% if not is_admin %}
-  {# Visitors and users get the banner; admins land on their dashboard instead. #}
   <section class="hero">
     <div class="container">
       <p class="tag tag--cream">Your movie diary starts here</p>
@@ -13,8 +12,8 @@
       <p class="lead">Find your next favourite film, revisit the classics, and explore the stories everyone's talking about.</p>
       <div class="hero__actions">
         {% if user.is_authenticated %}
-          <a class="btn" href="{{ browse_url }}">Browse movies</a>
-          <a class="btn btn--light" href="{{ write_url }}">Write a review</a>
+          <a class="btn" href="{% url 'movie_list' %}">Browse movies</a>
+          <a class="btn btn--light" href="{% url 'review_submit' %}">Write a review</a>
         {% else %}
           <a class="btn" href="{% url 'login' %}">Log in to browse</a>
           <a class="btn btn--light" href="{% url 'signup' %}">Join the club</a>
@@ -43,9 +42,14 @@
         {% endfor %}
       </div>
       <div class="dashboard-links">
-        {% for item in dashboard_links %}
-          <a class="btn{% if not item.primary %} btn--light{% endif %}" href="{{ item.url }}">{{ item.label }}</a>
-        {% endfor %}
+        <a class="btn{% if not pending_reviews %} btn--light{% endif %}" href="{% url 'review_queue' %}">Review queue{% if pending_reviews %} ({{ pending_reviews }}){% endif %}</a>
+        <a class="btn btn--light" href="{% url 'manage_movies' %}">Manage movies</a>
+        <a class="btn btn--light" href="{% url 'movie_add' %}">Add a movie</a>
+        {% if pending_admins %}
+          <a class="btn" href="{% url 'manage_users' %}?status=pending">Manage users ({{ pending_admins }} to approve)</a>
+        {% elif user.is_superadmin %}
+          <a class="btn btn--light" href="{% url 'manage_users' %}">Manage users</a>
+        {% endif %}
       </div>
     </div>
   </section>
@@ -58,7 +62,7 @@
       </div>
       <div class="types">
         {% for genre in genres %}
-          <a class="type" href="{{ genre.url }}">
+          <a class="type" href="{% if user.is_authenticated %}{% url 'movie_list' %}?genre={{ genre.name|urlencode }}{% else %}{% url 'login' %}{% endif %}">
             <span class="{{ genre.name|genre_tag }}">{{ genre.name }}</span>
             <p>{{ genre.blurb }}</p>
             <small>{{ genre.count }} film{{ genre.count|pluralize }}</small>
@@ -87,25 +91,23 @@
   <div class="container">
     <div class="section-head">
       <h2>Featured films</h2>
-      {% if see_all_url %}<a class="btn btn--small" href="{{ see_all_url }}">{% if is_admin %}Manage movies{% else %}See all{% endif %}</a>{% endif %}
+      {% if is_admin %}
+        <a class="btn btn--small" href="{% url 'manage_movies' %}">Manage movies</a>
+      {% else %}
+        <a class="btn btn--small" href="{% if user.is_authenticated %}{% url 'movie_list' %}{% else %}{% url 'login' %}{% endif %}">See all</a>
+      {% endif %}
     </div>
     <div class="grid grid--3">
       {% for movie in featured %}
         <article class="card">
-          <a class="card__poster" href="{{ movie.url }}">
-            {% if movie.poster %}
-              <img src="{{ movie.poster.url }}" alt="Poster for {{ movie.title }}">
-            {% else %}
-              <div class="poster-placeholder" role="img" aria-label="No poster for {{ movie.title }}"><span>{{ movie.title|first|upper }}</span></div>
-            {% endif %}
+          <a class="card__poster" href="{% if user.is_authenticated %}{% url 'movie_detail' movie.pk %}{% else %}{% url 'login' %}{% endif %}">
+            {% include 'includes/poster.html' %}
           </a>
           <div class="card__body">
             <h3>{{ movie.title }}</h3>
             <p class="card__meta">{{ movie.release_year }} &middot; {{ movie.genre }} &middot; {{ movie.director }}</p>
-            <p><span class="rating">
-              {% if movie.avg_rating is not None %}{{ movie.avg_rating|floatformat:"-1" }} / 5 ({{ movie.review_count }} review{{ movie.review_count|pluralize }}){% else %}No ratings yet{% endif %}
-            </span></p>
-            <a href="{{ movie.url }}">{% if user.is_authenticated %}Read reviews{% else %}Log in to read reviews{% endif %}</a>
+            <p><span class="rating">{% rating_text movie %}</span></p>
+            <a href="{% if user.is_authenticated %}{% url 'movie_detail' movie.pk %}{% else %}{% url 'login' %}{% endif %}">{% if user.is_authenticated %}Read reviews{% else %}Log in to read reviews{% endif %}</a>
           </div>
         </article>
       {% empty %}

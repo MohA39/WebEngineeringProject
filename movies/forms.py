@@ -1,16 +1,10 @@
-"""
-Movie forms. Every rule is checked here on the server (the browser's own checks are switched off
-with `novalidate`), so a request sent around the page still can't save a bad movie.
-"""
 from django import forms
-from django.core.files.uploadedfile import UploadedFile
 from django.core.validators import FileExtensionValidator
 from django.utils import timezone
 
 from .models import GENRES, Movie
 
-POSTER_FORMATS = {'JPEG', 'PNG', 'WEBP'}
-POSTER_MAX_BYTES = 3 * 1024 * 1024
+POSTER_MAX_SIZE = 3 * 1024 * 1024  # 3 MB
 
 
 def next_year():
@@ -34,7 +28,6 @@ class MovieForm(forms.ModelForm):
             'director': forms.TextInput(attrs={'placeholder': 'e.g. Mark Waters'}),
             'description': forms.Textarea(attrs={'rows': 6, 'placeholder': 'Write a short summary of the movie...'}),
             'release_year': forms.NumberInput(attrs={'placeholder': 'e.g. 2004'}),
-            # A plain file box; removing the old poster is the separate checkbox above.
             'poster': forms.FileInput(attrs={'accept': 'image/jpeg,image/png,image/webp'}),
         }
 
@@ -44,7 +37,7 @@ class MovieForm(forms.ModelForm):
         self.fields['release_year'].widget.attrs.update(min=1888, max=next_year())
         self.fields['poster'].validators.append(FileExtensionValidator(['jpg', 'jpeg', 'png', 'webp']))
         if not self.instance.poster:
-            del self.fields['remove_poster']  # nothing to remove when adding, or when there is no poster
+            del self.fields['remove_poster']
 
     def clean_release_year(self):
         year = self.cleaned_data['release_year']
@@ -53,41 +46,36 @@ class MovieForm(forms.ModelForm):
         return year
 
     def clean_poster(self):
-        poster = self.cleaned_data.get('poster')
-        if isinstance(poster, UploadedFile):  # a new upload (not the poster already saved)
-            if poster.size > POSTER_MAX_BYTES:
+        poster = self.cleaned_data['poster']
+        if 'poster' in self.files:
+            if poster.size > POSTER_MAX_SIZE:
                 raise forms.ValidationError('The poster must be smaller than 3 MB.')
-            # Django has already opened it with Pillow; check what the file really is, not its name.
-            if getattr(poster, 'image', None) and poster.image.format not in POSTER_FORMATS:
+            # checks the real type, in case someone renamed another file to .png
+            if poster.image.format not in ['JPEG', 'PNG', 'WEBP']:
                 raise forms.ValidationError('The poster must be a JPG, PNG or WebP image.')
         return poster
 
     def clean(self):
         data = super().clean()
-        title, year = data.get('title'), data.get('release_year')
-        if title and year:
-            duplicate = (Movie.objects.filter(title__iexact=title, release_year=year)
-                         .exclude(pk=self.instance.pk).exists())
-            if duplicate:
-                self.add_error('title', 'A movie with this title and release year already exists.')
+        same_movie = Movie.objects.filter(title__iexact=data.get('title'), release_year=data.get('release_year'))
+        if same_movie.exclude(pk=self.instance.pk).exists():
+            self.add_error('title', 'A movie with this title and release year already exists.')
         return data
 
     def save(self, commit=True):
         movie = super().save(commit=False)
-        new_upload = 'poster' in self.changed_data
-        old = Movie.objects.filter(pk=movie.pk).values_list('poster', flat=True).first() if movie.pk else ''
-        if self.cleaned_data.get('remove_poster') and not new_upload:
+        old_poster = self.initial.get('poster')
+        if self.cleaned_data.get('remove_poster') and 'poster' not in self.files:
             movie.poster = ''
         if commit:
             movie.save()
-            # Delete the old file when it was replaced or removed, so media/ doesn't fill up.
-            if old and old != movie.poster.name:
-                movie.poster.storage.delete(old)
+            # delete the old file if the poster was changed or removed
+            if old_poster and old_poster.name != movie.poster.name:
+                old_poster.storage.delete(old_poster.name)
         return movie
 
 
 class MovieSearchForm(forms.Form):
-    """The search filters. All optional; the ones filled in combine."""
     title = forms.CharField(required=False, max_length=100, label='Movie title',
                             widget=forms.TextInput(attrs={'placeholder': 'e.g. The Breakfast Club'}))
     id = forms.IntegerField(required=False, min_value=1, label='Movie ID',
@@ -98,29 +86,17 @@ class MovieSearchForm(forms.Form):
     director = forms.CharField(required=False, max_length=80,
                                widget=forms.TextInput(attrs={'placeholder': 'e.g. John Hughes'}))
 
-    def __init__(self, data=None, **kwargs):
-        if data is not None:  # accept the genre in any letter case, e.g. ?genre=romance
-            data = data.copy()
-            wanted = data.get('genre', '').strip().lower()
-            data['genre'] = next((g for g in GENRES if g.lower() == wanted), data.get('genre', ''))
-        super().__init__(data, **kwargs)
-
     def filter(self, movies):
-        """Applies the valid filters (an invalid one is shown as an error and skipped)."""
         self.is_valid()
-        f = self.cleaned_data
-        if f.get('id'):
-            movies = movies.filter(pk=f['id'])
-        if f.get('title'):
-            movies = movies.filter(title__icontains=f['title'])
-        if f.get('genre'):
-            movies = movies.filter(genre=f['genre'])
-        if f.get('release_year'):
-            movies = movies.filter(release_year=f['release_year'])
-        if f.get('director'):
-            movies = movies.filter(director__icontains=f['director'])
+        data = self.cleaned_data  # only has the valid fields
+        if data.get('id'):
+            movies = movies.filter(pk=data['id'])
+        if data.get('title'):
+            movies = movies.filter(title__icontains=data['title'])
+        if data.get('genre'):
+            movies = movies.filter(genre=data['genre'])
+        if data.get('release_year'):
+            movies = movies.filter(release_year=data['release_year'])
+        if data.get('director'):
+            movies = movies.filter(director__icontains=data['director'])
         return movies
-
-    @property
-    def is_filtered(self):
-        return any(self.cleaned_data.get(name) for name in self.fields)
