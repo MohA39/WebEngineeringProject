@@ -204,6 +204,15 @@ class EditDeleteTests(MovieTestCase):
         movie.refresh_from_db()
         self.assertIn('new', movie.poster.name)
 
+    def test_failed_edit_still_previews_the_saved_poster(self):
+        movie = self.movie('The Breakfast Club')
+        self.login('admin')
+        data = {**GOOD, 'title': 'Changed', 'description': 'short', 'poster': png('new.png')}
+        response = self.client.post(reverse('movie_edit', args=[movie.pk]), data)
+        self.assertIn('description', response.context['form'].errors)
+        self.assertContains(response, movie.poster.url)
+        self.assertEqual(response.context['editing'].title, 'The Breakfast Club')
+
     def test_delete_asks_first_then_removes_reviews(self):
         movie = self.movie('The Princess Diaries')
         self.login('admin')

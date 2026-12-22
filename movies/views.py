@@ -124,7 +124,8 @@ def movie_edit(request, pk):
         form.save()
         messages.success(request, f'“{movie.title}” was updated.')
         return redirect('manage_movies')
-    return render(request, 'movies/movie_form.html', {'form': form, 'editing': movie})
+    # A failed form has already put the unsaved values on `movie`, so show the stored movie instead.
+    return render(request, 'movies/movie_form.html', {'form': form, 'editing': get_movie(request, pk)})
 
 
 @role_required(ADMIN)
