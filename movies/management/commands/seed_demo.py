@@ -104,6 +104,9 @@ class Command(BaseCommand):
     @transaction.atomic  # all or nothing: a failure leaves the database unchanged
     def handle(self, *args, **options):
         if options['reset']:
+            posters = [movie.poster for movie in Movie.objects.exclude(poster='')]
+            # Remove the old poster files too, but only once the new data is safely saved.
+            transaction.on_commit(lambda: [p.storage.delete(p.name) for p in posters])
             Review.objects.all().delete()
             Movie.objects.all().delete()
             User.objects.all().delete()
