@@ -39,7 +39,7 @@ def movie_not_found(request):
 def browse(request, search_page):
     """Shared by the Movies page and the Search results page: filters, genre chips, 6 per page."""
     form = MovieSearchForm(request.GET)
-    results = form.filter(Movie.objects.with_ratings())
+    results = form.filter(Movie.objects.with_ratings()).order_by('id')  # a fixed order, so pages never repeat a movie
     page = Paginator(results, PAGE_SIZE).get_page(request.GET.get('page'))
     selected = form.cleaned_data.get('genre', '')
     others = query_without(request, 'genre', 'page')
