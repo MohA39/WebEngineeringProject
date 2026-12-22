@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Delete movie{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'manage_movies' %}">Manage movies</a> / Delete movie</p>
+    <span class="tag tag--sand">Admin only</span>
+    <h1>Delete movie</h1>
+    <p class="lead">Please confirm that you want to remove this film from the collection.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="confirm-box" role="alert">
+      <p class="confirm-box__warning">&#9888; Warning: this action is permanent</p>
+      <h2>Delete &ldquo;{{ movie.title }}&rdquo;?</h2>
+      <p>This permanently removes the movie and also deletes all its reviews ({{ review_total }} review{{ review_total|pluralize }}). This cannot be undone.</p>
+      <div class="confirm-facts">
+        <p><strong>Movie ID:</strong> {{ movie.pk }}</p>
+        <p><strong>Genre:</strong> {{ movie.genre }}</p>
+        <p><strong>Release year:</strong> {{ movie.release_year }}</p>
+        <p><strong>Director:</strong> {{ movie.director }}</p>
+      </div>
+      {# Deleting changes data, so it is a POST form with a CSRF token, never a plain link. #}
+      <form method="post" class="form-actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn--danger">Yes, delete this movie</button>
+        <a href="{% url 'manage_movies' %}" class="btn btn--light">Cancel</a>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

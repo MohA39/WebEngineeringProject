@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static movie_tags %}
+{% block title %}{% if search_page %}Search results{% else %}Movies{% endif %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/movies.css' %}">{% endblock %}
+
+{% block content %}
+{% if search_page %}
+  <section class="page-header">
+    <div class="container">
+      <p class="breadcrumb"><a href="{% url 'movie_list' %}">Movies</a> / Search results</p>
+      <span class="tag tag--sand">The search shelf</span>
+      <h1>Search results</h1>
+      <p class="lead">Looking for something specific? Refine your search using the filters below.</p>
+    </div>
+  </section>
+{% else %}
+  <section class="hero">
+    <div class="container">
+      <p class="tag tag--sand">Your movie diary starts here</p>
+      <h1>Stories worth<br>rewatching</h1>
+      <p class="lead">Find your next favourite film, revisit the classics, and explore the stories everyone's talking about.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#movie-list">Browse movies</a>
+        <a class="btn btn--light" href="#movie-search">Search movies</a>
+      </div>
+    </div>
+  </section>
+  <div class="swatches">
+    <span style="background:var(--sand)"></span><span style="background:var(--blue)"></span>
+    <span style="background:var(--brown)"></span><span style="background:var(--mint)"></span>
+    <span style="background:var(--red)"></span><span style="background:var(--navy)"></span>
+  </div>
+{% endif %}
+
+<section class="section" id="movie-search">
+  <div class="container">
+    <div class="search-box">
+      <div class="section-head">
+        <div>
+          <span class="tag tag--sand">The movie finder</span>
+          <h2>Search the collection</h2>
+        </div>
+        <p class="lead">Find movies by title, ID, genre, year, or director. Filters combine.</p>
+      </div>
+      <form method="get" action="{% if search_page %}{% url 'movie_search' %}{% else %}{% url 'movie_list' %}{% endif %}" novalidate>
+        <div class="search-grid">
+          {% for field in form %}
+            <div>
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="search-actions">
+          <button type="submit" class="btn">Find movies</button>
+          <a href="{% if search_page %}{% url 'movie_search' %}{% else %}{% url 'movie_list' %}{% endif %}" class="btn btn--light">Clear</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mint" id="movie-list">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>{{ heading }}</h2>
+        <p class="lead" role="status">
+          {% if page.paginator.count %}
+            Showing {{ page.start_index }}&ndash;{{ page.end_index }} of {{ page.paginator.count }} movie{{ page.paginator.count|pluralize }}{% if is_filtered %} (from {{ total }} total){% endif %}.
+          {% elif is_filtered %}No movies match your search.{% else %}There are no movies yet.{% endif %}
+        </p>
+      </div>
+    </div>
+
+    <div class="genre-chips" aria-label="Filter by genre">
+      {% for chip in chips %}
+        <a class="genre-chip{% if chip.active %} genre-chip--active{% endif %}" href="?{{ chip.query }}" {% if chip.active %}aria-current="true"{% endif %}>{{ chip.label }}</a>
+      {% endfor %}
+    </div>
+
+    {% if page.paginator.count %}
+      <div class="movie-grid">
+        {% for movie in page %}
+          <div class="movie-card">
+            <a href="{% url 'movie_detail' movie.pk %}">{% include 'includes/poster.html' %}</a>
+            <div class="movie-card__body">
+              <span class="{{ movie.genre|genre_tag }}">{{ movie.genre }}</span>
+              <h3>{{ movie.title }}</h3>
+              <p class="movie-card__meta">{{ movie.release_year }} &middot; {{ movie.genre }}</p>
+              <p>{{ movie.description|truncatechars:110 }}</p>
+              <p><strong>Director: </strong>{{ movie.director }}</p>
+              <p class="movie-card__rating">
+                {% if movie.avg_rating is not None %}<span class="stars">{{ movie.avg_rating|stars }}</span> {% endif %}{% rating_text movie %}
+              </p>
+              <a class="btn btn--small" href="{% url 'movie_detail' movie.pk %}">See details</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      {% include 'includes/pagination.html' %}
+    {% else %}
+      <div class="empty-state">
+        <h3>No movies found</h3>
+        <p>Nothing matches those filters. Try fewer filters or clear them.</p>
+        <a class="btn" href="{% url 'movie_list' %}">Clear filters</a>
+      </div>
+    {% endif %}
+
+    {% if search_page %}
+      <div style="margin-top: 2rem;"><a href="{% url 'movie_list' %}" class="btn btn--light">Back to all movies</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

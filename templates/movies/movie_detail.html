@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static movie_tags %}
+{% block title %}{{ movie.title }}{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+  <link rel="stylesheet" href="{% static 'css/reviews.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb">
+      {% if user.is_admin %}<a href="{% url 'manage_movies' %}">Manage movies</a>{% else %}<a href="{% url 'movie_list' %}">Movies</a>{% endif %}
+      / Movie details
+    </p>
+    <h2>Movie details</h2>
+  </div>
+</section>
+
+<div class="container">
+  <section class="movie-detail-card">
+    <div class="movie-detail__poster">{% include 'includes/poster.html' %}</div>
+    <div class="movie-detail__content">
+      <div>
+        <span class="{{ movie.genre|genre_tag }}">{{ movie.genre }}</span>
+        <h2>{{ movie.title }}</h2>
+      </div>
+      <div class="movie-facts">
+        <p><strong>Movie ID: </strong>{{ movie.pk }}</p>
+        <p><strong>Genre: </strong>{{ movie.genre }}</p>
+        <p><strong>Release year: </strong>{{ movie.release_year }}</p>
+        <p><strong>Director: </strong>{{ movie.director }}</p>
+        <p><strong>Average rating: </strong>{% rating_text movie %}</p>
+        {% if user.is_admin %}<p><strong>Created by: </strong>{{ movie.created_by.username|default:'Unknown' }}</p>{% endif %}
+      </div>
+      <div class="movie-summary">
+        <h3>What&rsquo;s the story?</h3>
+        <p>{{ movie.description|linebreaksbr }}</p>
+      </div>
+
+      <div class="movie-reviews" id="approved-reviews">
+        <h3>Reviews</h3>
+        {% for review in reviews %}
+          <div class="movie-review">
+            <span class="stars">{{ review.rating|stars }}</span> <span class="rating">{{ review.rating }} / 5</span>
+            <blockquote>&ldquo;{{ review.comment }}&rdquo;</blockquote>
+            <p class="reviewer">&mdash; {{ review.user.username }} &middot; {{ review.review_date|date:'j M Y' }}</p>
+          </div>
+        {% empty %}
+          <p>No approved reviews yet.</p>
+        {% endfor %}
+      </div>
+
+      {% if user.role == 'user' %}
+        <div class="review-form-mount" id="your-review">
+          <h3>Your review</h3>
+          {% if review_form %}
+            <div class="form-panel">
+              {% if my_review.status == 'Rejected' %}
+                <div class="rejection-note"><strong>Your review was rejected:</strong><p>{{ my_review.rejection_message }}</p></div>
+              {% endif %}
+              <form method="post" action="{% url 'review_submit' %}#your-review" novalidate>
+                {% csrf_token %}
+                <input type="hidden" name="fixed_movie" value="{{ movie.pk }}">
+                {% include 'reviews/_review_fields.html' with form=review_form %}
+              </form>
+            </div>
+          {% else %}
+            <p class="form-message">
+              You already have a {% include 'reviews/_status.html' with status=my_review.status %} review for this movie.
+              <a href="{% url 'review_edit' my_review.pk %}">Edit it</a> or see it in <a href="{% url 'my_reviews' %}">My reviews</a>.
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="movie-actions">
+        {% if user.is_admin %}
+          <a class="btn btn--light" href="{% url 'manage_movies' %}">Back to manage movies</a>
+        {% else %}
+          <a class="btn btn--light" href="{% url 'movie_list' %}">Back to all movies</a>
+        {% endif %}
+        {% if can_manage %}<a class="btn" href="{% url 'movie_edit' movie.pk %}">Edit this movie</a>{% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

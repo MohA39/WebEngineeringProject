@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Manage movies{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/movies.css' %}">
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'home' %}">Home</a> / Manage movies</p>
+    <span class="tag tag--sand">Admin only</span>
+    <h1>Manage movies</h1>
+    <p class="lead">View every film in the collection. You can edit or delete the films you added; the Super Admin can manage all of them.</p>
+    <a class="btn" href="{% url 'movie_add' %}">Add a new movie</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="table-wrap">
+      <table class="movie-table">
+        <caption class="visually-hidden">List of movies</caption>
+        <thead>
+          <tr>
+            <th scope="col">ID</th><th scope="col">Title</th><th scope="col">Genre</th><th scope="col">Year</th>
+            <th scope="col">Director</th><th scope="col">Created by</th><th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for movie in page %}
+            <tr>
+              <td>{{ movie.pk }}</td>
+              <td>{{ movie.title }}</td>
+              <td>{{ movie.genre }}</td>
+              <td>{{ movie.release_year }}</td>
+              <td>{{ movie.director }}</td>
+              <td>{{ movie.created_by.username|default:'Unknown' }}</td>
+              <td>
+                <div class="table-actions">
+                  <a class="btn btn--small btn--light" href="{% url 'movie_detail' movie.pk %}">View</a>
+                  {% if movie.mine %}
+                    <a class="btn btn--small btn--light" href="{% url 'movie_edit' movie.pk %}">Edit</a>
+                    <a class="btn btn--small btn--danger" href="{% url 'movie_delete' movie.pk %}">Delete</a>
+                  {% else %}
+                    <span class="hint">View only</span>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7">There are no movies yet. Use &ldquo;Add a new movie&rdquo; to create one.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include 'includes/pagination.html' %}
+  </div>
+</section>
+{% endblock %}
